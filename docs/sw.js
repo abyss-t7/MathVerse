@@ -1,5 +1,5 @@
 // Cache only the static classroom app, never third-party or private responses.
-const cacheName = "mathverse-14.0.1";
+const cacheName = "mathverse-20.0.0";
 const files = [
   "./",
   "index.html",
@@ -8,6 +8,13 @@ const files = [
   "icon192.png",
   "icon512.png",
   "style.css",
+  "platform.css",
+  "vendor/math.js",
+  "models20.js",
+  "engineering.js",
+  "calculator.js",
+  "campus.js",
+  "platform.js",
   "fonts/Inter_400Regular.woff",
   "fonts/Inter_700Bold.woff",
   "fonts/SpaceGrotesk_700Bold.woff",
@@ -51,20 +58,24 @@ self.addEventListener("activate", (event) =>
   ),
 );
 self.addEventListener("fetch", (event) => {
-  if (
-    event.request.method !== "GET" ||
-    !files.some((x) => new URL(x, self.registration.scope).href === event.request.url)
-  )
-    return;
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  url.hash = "";
+  if (request.mode === "navigate") url.search = "";
+  if (!files.some((path) => new URL(path, self.registration.scope).href === url.href)) return;
   event.respondWith(
-    fetch(event.request)
-      .then(async (r) => {
-        if (r.ok) {
-          let c = await caches.open(cacheName);
-          await c.put(event.request, r.clone());
-        }
-        return r;
-      })
-      .catch(() => caches.match(event.request)),
+    (async () => {
+      const cache = await caches.open(cacheName);
+      const fallback = await cache.match(url.href);
+      if (fallback && request.mode !== "navigate") return fallback;
+      try {
+        const result = await fetch(request);
+        if (result.ok && !result.redirected) await cache.put(url.href, result.clone());
+        return result;
+      } catch (err) {
+        return fallback || Response.error();
+      }
+    })(),
   );
 });

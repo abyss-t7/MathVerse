@@ -143,3 +143,35 @@ test("Selection counts distinguish order and include the empty choice", () => {
   assert.equal(count(3), "336,56");
   assert.equal(count(0), "1,1");
 });
+test("Scientific notation is a number token and Euler e is preserved", () => {
+  near(fn14(tree("1e-3"))({}), 0.001);
+  near(fn14(tree("2E3"))({}), 2000);
+  near(fn14(tree("2*e"))({}), Math.E * 2);
+  near(fn14(der(tree("1e-3*x"), "x"))({ x: 3 }), 0.001);
+  near(fn14(der(tree("asin(x)"), "x"))({ x: 0 }), 1);
+});
+test("Bounds, reciprocal integrals and discontinuity reporting", () => {
+  near(+run("solve", { op: 0, eq0: "x", lox: 0, hix: 20 }).metrics[0][1], 200);
+  near(+run("solve", { op: 0, eq0: "1/x", lox: 1, hix: 2 }).metrics[0][1], Math.LN2);
+  assert.throws(() => run("solve", { op: 0, eq0: "1/x", lox: -1, hix: 1 }), /zero/);
+});
+test("Scale-aware singularity check handles rounding and tiny diagonal matrices", () => {
+  let m = (matrix) => run("solve", { op: 10, matrix });
+  assert.match(m("0.1,0.3,0.3,0.9").body14, /No inverse/);
+  assert.match(m("1,1,1,1.0000000000001").body14, /Ill-conditioned/);
+  assert.doesNotMatch(m("0.0000000001,0,0,0.0000000001").body14, /withheld|No inverse/);
+});
+test("All axis slices use the displayed point when reporting residuals", () => {
+  for (let [view, px, py, pz] of [
+    [2, 0, 4, 0],
+    [3, 4, 0, 0],
+    [4, 4, 0, 0],
+  ]) {
+    const m = run("studio", { expr: "x^2+y^2+z^2=25", view, level: 3, px, py, pz });
+    near(+m.metrics[1][1], 0);
+  }
+});
+test("Old bookmarks still identify original labs, including ode and descent", () => {
+  require("../docs/engineering.js");
+  for (const x of Engineering.labs) assert.equal(Object.hasOwn(labs, x.id), false, x.id);
+});

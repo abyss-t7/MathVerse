@@ -1,0 +1,12 @@
+{
+  "name": "mathverse-20",
+  "version": "20.0.0",
+  "private": true,
+  "description": "MathVerse interactive math and engineering classroom",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test tests/math.test.cjs tests/render.test.cjs tests/studio.test.cjs tests/engineering.test.cjs tests/server.test.cjs",
+    "offline": "node tools/offline.cjs"
+  }
+}

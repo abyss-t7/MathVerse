@@ -32,7 +32,7 @@ const surfaces = [
 function compile(source) {
     const str = source.toLowerCase().replaceAll('π', 'pi').replace(/[·×]/g, '*').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3').trim();
     if (!str || str.length > 100) throw Error('Enter an expression with up to 100 characters.');
-    const tokens = str.match(/\d*\.\d+|\d+\.?|asin|acos|atan|sinh|cosh|tanh|sin|cos|tan|sqrt|cbrt|abs|exp|log10|log|ln|pi|[^\s]/g);
+    const tokens = str.match(/(?:\d*\.\d+|\d+\.?)(?:e[+-]?\d+)?|asin|acos|atan|sinh|cosh|tanh|sin|cos|tan|sqrt|cbrt|abs|exp|log10|log|ln|pi|[^\s]/g);
     if(tokens.some((t,j)=>j>0&&Number.isFinite(+t)&&Number.isFinite(+tokens[j-1])))throw Error('Check your decimal points or insert * between numbers.');
     const funcs = {
         sin,

@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-<title>MathVerse • Interactive Calculus, Physics, Statistics and Algorithms</title>
+<title>MathVerse 20 • Interactive Calculus, Physics, Statistics and Algorithms</title>
 <meta name="theme-color" content="#0c1019">
 <meta name="description" content="Explore Calculus I, II and III, physics, linear algebra, DSA, probability and statistics with interactive visual labs, worked examples and practice questions.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="platform.css">
 </head>
 <body>
 <div id="shell">
 <div id="rail"></div>
-<div id="content"><div id="top"></div><div id="bar"></div><div id="work"></div>
-<div id="legacy">
+<div id="content"><div role="alert" id="saveAlert" hidden>Browser storage unavailable. Export a backup before closing.</div><div id="top"></div><div id="bar"></div><div id="work"></div>
+<div id="legacy" hidden>
 <header><div class="brand"><img src="mark.svg" alt="" width="40" height="40">MathVerse</div>
 <nav id="nav" aria-label="Courses"></nav>
 <div class="userTools"><button id="progress" aria-label="Study progress"></button><button class="icon" id="help" aria-label="How to use MathVerse" title="How to use MathVerse"></button>
@@ -66,5 +67,11 @@
 <script src="plotter.js"></script>
 <script src="v7-labs.js"></script>
 <script src="render.js"></script>
+<script src="vendor/math.js"></script>
+<script src="engineering.js"></script>
+<script src="models20.js"></script>
+<script src="calculator.js"></script>
+<script src="campus.js"></script>
+<script src="platform.js"></script>
 <script src="studio.js"></script>
 </body></html>

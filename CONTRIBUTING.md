@@ -19,3 +19,9 @@ Keep each numerical model independent of the DOM. For a new lesson, add a unique
 ## Workbench changes
 
 For the v14 tools, register each route in docs/studio.js and supply an English and Urdu learning cue. Keep user data out of HTML unless escaped. Test the controls and the model at the initial and final steps. Keep identifiers stable for saved experiments. Update tests/studio.test.cjs and check the standalone file with the browser offline. For changes to the cached files, check docs/sw.js and the versioned cache name.
+
+## MathVerse 20
+
+Define a new numerical model in docs/engineering.js. Give it a unique route, three parameter ranges, units, a formula, assumptions, three outputs and a prerequisite. Add its illustration in docs/models20.js. The first parameter drives the chart. Keep the allowed range meaningful at all endpoints. Reuse existing controls and report generation in docs/platform.js. Never change an older route to give a new lab the same name.
+
+After changes, run npm test and node tools/offline.cjs. Use tests/browser.py for browser checks. Keep third-party code and licenses in docs/vendor. Update docs/sw.js when cached assets change. Do not include a local database or API credentials in a release archive.

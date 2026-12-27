@@ -1,0 +1,27 @@
+MATHVERSE 20   |   QUICK START
+
+1. Extract the ZIP. On Windows, right-click the ZIP and choose Extract All.
+2. Open MathVerse-v20-Offline.html in Chrome, Edge, Firefox or Safari.
+3. Select an engineering department, then choose an experiment.
+4. Drag the diagram. Move a slider and press Record trial. Type a conclusion.
+5. Press Lab report. Open the downloaded HTML and use Print to save as PDF.
+
+Try Civil engineering > Beam bending. Set the span to 6 m and leave the load
+at 1,000 N. The peak moment should be 1,500 N·m. Each support carries 500 N.
+
+Use Calculator in the top bar or press Alt+C. In Graph studio, select the
+keyboard icon next to the equation. On mobile, swipe across the keyboard tabs.
+To find a lab, press Ctrl+K or Command+K. The menu is at the top left.
+
+Account & backups lets you switch interface language or export local data.
+Back up your notes before clearing browser data or moving the offline file.
+
+OPTIONAL ONLINE FEATURES
+Install Node.js 24 LTS or newer. Open a terminal in this extracted folder,
+run node server.cjs and open http://127.0.0.1:4173 in your browser.
+On Windows you can also use Start-Server.cmd after installing Node.
+Keep that terminal open while using the app. Press Ctrl+C to stop it.
+
+Local accounts on this server work on this computer. For shared online access
+you need to deploy the server. The AI tutor also requires an API key on the
+server. No key, database or external account is included. See PUBLISH.md.

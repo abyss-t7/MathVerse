@@ -31,7 +31,9 @@ if (typeof document.querySelector === "function")
     const write = (key, x) => {
       try {
         localStorage.setItem("mv14." + key, JSON.stringify(x));
+        return true;
       } catch {
+        document.getElementById?.("saveAlert")?.removeAttribute("hidden");
         toast("Storage unavailable. Keep an exported copy.");
       }
     };
@@ -153,7 +155,13 @@ if (typeof document.querySelector === "function")
       return i;
     }
     function num(id, title, init, lo = -10, hi = 10, step = 0.1) {
-      const n = (v[id] = lim(Number(def(id, init)) || 0, lo, hi));
+      const raw = Number(def(id, init));
+      const free = key === "solve" && /^(lo|hi|at)[xyz]$/.test(id);
+      const n = (v[id] = free && Number.isFinite(raw) ? raw : lim(raw || 0, lo, hi));
+      if (free) {
+        lo = min(lo, n);
+        hi = max(hi, n);
+      }
       controls +=
         '<div class="mrange"><span>' +
         title +
@@ -352,7 +360,7 @@ if (typeof document.querySelector === "function")
     const funcs14 = {
       sin,
       cos,
-      tan: Math.tan,
+      tan: (x) => (Math.abs(Math.cos(x)) < 1e-14 ? NaN : Math.tan(x)),
       asin: Math.asin,
       acos: Math.acos,
       atan: Math.atan,
@@ -381,7 +389,7 @@ if (typeof document.querySelector === "function")
         .replaceAll("**", "^");
       if (!str.trim() || str.length > 180) throw Error("Enter a formula up to 180 characters.");
       const ts = str.match(
-        /\d*\.\d+|\d+\.?|asin|acos|atan|sinh|cosh|tanh|sin|cos|tan|sqrt|cbrt|abs|exp|log10|log|ln|pi|[^\s]/g,
+        /(?:\d*\.\d+|\d+\.?)(?:e[+-]?\d+)?|asin|acos|atan|sinh|cosh|tanh|sin|cos|tan|sqrt|cbrt|abs|exp|log10|log|ln|pi|[^\s]/g,
       );
       if (ts.some((t, i) => i && isFinite(+t) && isFinite(+ts[i - 1])))
         throw Error("Separate numbers with * or check the decimal point.");
@@ -618,13 +626,31 @@ if (typeof document.querySelector === "function")
       });
       const at = (t) =>
         param ? fun.map((f) => f(0, 0, 0, t)) : [cos(t) * fun[0](0, 0, 0, t), sin(t) * fun[0](0, 0, 0, t)];
+      const locked = mode >= 2 ? mode - 2 : -1;
+      if (locked >= 0) {
+        v["p" + "xyz"[locked]] = z0;
+        controls += hint("Locked to slice · " + "xyz"[locked] + " = " + fix(z0));
+      }
       const sample =
-        param || polar
-          ? num("probe", "Trace t", 1, 0, T, 0.01)
-          : num("px", "Evaluate x", 1, three ? -R : -1000, three ? R : 1000, 0.01);
-      const py = (three && !param) || implicit ? num("py", "Evaluate y", 0, -R, R, 0.01) : 0;
-      const pz = three && implicit ? num("pz", "Evaluate z", 0, -R, R, 0.01) : 0;
-      const evals = fun.map((f) => f(sample, py, pz));
+        locked === 0
+          ? z0
+          : param || polar
+            ? num("probe", "Trace t", 1, 0, T, 0.01)
+            : num("px", "Evaluate x", 1, three ? -R : -1000, three ? R : 1000, 0.01);
+      const py =
+        locked === 1 ? z0 : (three && !param) || implicit ? num("py", "Evaluate y", 0, -R, R, 0.01) : 0;
+      const pz =
+        locked === 2 ? z0 : three && (implicit || locked >= 0) ? num("pz", "Evaluate z", 0, -R, R, 0.01) : 0;
+      const evals = fun.map(
+        (f, i) => f(sample, py, pz) - (locked >= 0 && rows[i].type !== "implicit" ? pz : 0),
+      );
+
+      if (three && !param)
+        controls += hint(
+          "Probe (" +
+            [sample, py, implicit || locked >= 0 ? pz : evals[0]].map((t) => fix(t)).join(", ") +
+            ")",
+        );
       caption = rows.map((r, i) => '<i style="background:' + colors[i] + '"></i>' + esc(r.t)).join("　");
       let found = [];
       const r = R / zoom14;
@@ -669,8 +695,23 @@ if (typeof document.querySelector === "function")
                       y0,
                     );
               squares(slice, P, windowR, C, 0, 156, x0, y0);
+              if (locked >= 0)
+                dot14(...P(mode === 2 ? py : sample, mode === 2 || mode === 3 ? pz : py), 5, A);
             } else if (type === "implicit") squares(f, P, windowR, c, 0, 180, x0, y0);
             else {
+              if (i === 0 && Number.isFinite(v.lower) && Number.isFinite(v.upper)) {
+                const start = v.lower,
+                  end = v.upper,
+                  pts = seq(121, (j) => {
+                    const x = start + ((end - start) * j) / 120;
+                    return P(x, f(x));
+                  });
+                if (pts.every((pt) => pt.every(Number.isFinite))) {
+                  path14([P(start, 0), ...pts, P(end, 0)], "#59e2d477", 1, "#55edc92c");
+                  for (let x of [start, end]) line14(...P(x, y0 - r), ...P(x, y0 + r), C, 1.5, "4 4");
+                  controls += hint("Integration bounds · " + fix(start) + " to " + fix(end));
+                }
+              }
               curve(P, f, x0 - windowR, x0 + windowR, c, 960);
               if (abs(f(sample) - y0) <= r) dot14(...P(sample, f(sample)), 5, c, F);
             }
@@ -701,8 +742,13 @@ if (typeof document.querySelector === "function")
         svg += "</g>";
         plotClick = (x, y) => {
           if (!param && !polar) {
-            v.px = lim(x0 + ((x - 400) / 180) * r, three ? -R : -1000, three ? R : 1000);
-            if (three || implicit) v.py = lim(y0 + ((240 - y) / 180) * r, -R, R);
+            v[mode === 2 ? "py" : "px"] = lim(
+              x0 + ((x - 400) / 180) * r,
+              three ? -R : -1000,
+              three ? R : 1000,
+            );
+            if (three || implicit)
+              v[mode === 2 || mode === 3 ? "pz" : "py"] = lim(y0 + ((240 - y) / 180) * r, -R, R);
           }
         };
       } else {
@@ -714,10 +760,11 @@ if (typeof document.querySelector === "function")
           ce = cos(elv),
           se = sin(elv),
           sc = (zoom14 * 245) / R;
-        const height = num("height", "Vertical scale", 1, 0.1, 3, 0.05);
+        const equal = sel("equal", "Axis scaling", ["Fit surface", "Equal units 1:1:1"]);
+        const height = equal ? 1 : num("height", "Vertical scale", 1, 0.1, 3, 0.05);
         const mesh = sel("mesh", "Surface style", ["Shaded mesh", "Solid", "Wireframe"]);
         let zScale = height;
-        if (!implicit && !param) {
+        if (!equal && !implicit && !param) {
           const maxz = fun
             .flatMap((f) => seq(121, (i) => abs(f((((i % 11) - 5) * R) / 5, ((floor(i / 11) - 5) * R) / 5))))
             .filter(Number.isFinite)
@@ -818,20 +865,44 @@ if (typeof document.querySelector === "function")
             if (svg.length > before) found.push("Gold · shared heights");
           }
         }
+        if (!param && [sample, py, implicit ? pz : evals[0]].every(Number.isFinite))
+          dot14(...xy(sample, py, implicit ? pz : evals[0]), 6, C, F);
       }
       onStep = () => {
         if (rotate) v.az = (v.az + 0.035) % tau;
         else if (param || polar) v.probe = (sample + 0.04) % T;
+        else if (mode === 2) v.py = py >= R ? -R : py + R / 80;
         else v.px = sample >= R ? -R : sample + R / 80;
       };
       measure(
         ["View", mode ? ["", "Contours", "x slice", "y slice", "z slice"][mode] : three ? "3D" : "2D"],
         [
-          param || polar ? "Point" : implicit ? "Residuals" : "Values",
+          param || polar ? "Point" : implicit || locked >= 0 ? "Residuals" : "Values",
           (param || polar ? at(sample) : evals).map((x) => fix(x)).join(" · "),
         ],
         [found.length ? "Intersection" : "Domain", found[0] || "± " + fix(R)],
       );
+      if (!param && !polar && rows.length && key === "studio") {
+        const table = seq(9, (i) => {
+          const u = (R * (i - 4)) / 4;
+          const pt = locked === 0 ? [z0, u, pz] : locked === 1 ? [u, z0, pz] : [u, py, pz];
+          const f = fun[0](...pt);
+          return (
+            "<tr>" +
+            [...pt.slice(0, three ? 3 : implicit ? 2 : 1), f].map((x) => "<td>" + fix(x) + "</td>").join("") +
+            "</tr>"
+          );
+        });
+        body14 +=
+          '<details class="mcard"><summary>Sample table · first layer</summary><div class="table20"><table><thead><tr><th>x</th>' +
+          (three || implicit ? "<th>y</th>" : "") +
+          (three ? "<th>z input</th>" : "") +
+          "<th>" +
+          (implicit ? "Residual" : "Value") +
+          "</th></tr></thead><tbody>" +
+          table.join("") +
+          "</tbody></table></div></details>";
+      }
       if (found.length) controls += hint("First layer crossings • " + found.slice(0, 10).join("  "));
       controls += hint(
         implicit
@@ -894,6 +965,11 @@ if (typeof document.querySelector === "function")
         log: q(1, a),
         sqrt: q(1, m(2, u)),
         abs: q(a, u),
+        asin: q(1, ["sqrt", simp("-", 1, pow14(a, 2))]),
+        acos: q(-1, ["sqrt", simp("-", 1, pow14(a, 2))]),
+        log10: q(1, m(a, Math.LN10)),
+        tanh: q(1, pow14(["cosh", a], 2)),
+        cbrt: q(1, m(3, pow14(u, 2))),
         atan: q(1, simp("+", 1, pow14(a, 2))),
         sinh: ["cosh", a],
         cosh: ["sinh", a],
@@ -969,16 +1045,24 @@ if (typeof document.querySelector === "function")
         let nums = listNum(inp("matrix", "Matrix • row order", "3, 2, 1, 4"), 4, 4),
           [a, b, c, d] = nums,
           h = a * d - b * c;
+        const scale = max(abs(a), abs(b), abs(c), abs(d));
+        const normalized = scale ? (a / scale) * (d / scale) - (b / scale) * (c / scale) : 0;
+        const reliable = abs(normalized) > 1e-12 && Number.isFinite(h) && h !== 0;
+        if (abs(normalized) <= Number.EPSILON * 4) h = 0;
         step("01　Arrange the rows", matrix14([nums.slice(0, 2), nums.slice(2)]));
         step("02　Compute ad − bc", a + " × " + d + " − (" + b + " × " + c + ") = " + fix(h));
         step(
-          "03　Swap the diagonal, negate the other entries and divide by the determinant",
-          h
+          reliable
+            ? "03　Swap the diagonal, negate the other entries and divide by the determinant"
+            : "03　Check invertibility",
+          reliable
             ? matrix14([
                 [d / h, -b / h],
                 [-c / h, a / h],
               ])
-            : "Zero determinant. No inverse.",
+            : h === 0
+              ? "Singular to working precision. No inverse."
+              : "Ill-conditioned matrix. Inverse withheld.",
         );
         measure(["Determinant", fix(h)], ["Trace", fix(a + d)]);
         return;
@@ -1030,10 +1114,15 @@ if (typeof document.querySelector === "function")
             l = min(lo, hi) - 0.5;
             h = max(lo, hi) + 0.5;
           }
-          const U = primitive(a, c);
+          const reciprocal = Array.isArray(a) && a[0] === "/" && a[1] === 1 && a[2] === c;
+          if (reciprocal && min(lo, hi) <= 0 && max(lo, hi) >= 0)
+            throw Error("Undefined integral across zero. Split the interval and examine convergence.");
+          const U = reciprocal ? ["ln", ["abs", c]] : primitive(a, c);
           step(
             "0" + j++ + "　Integrate with respect to " + c,
-            "Treat other variables as constants. Use xⁿ → xⁿ⁺¹/(n+1) for powers, sin → −cos, cos → sin and exp → exp." +
+            (reciprocal
+              ? "For 1/x use ln |x| on either side of zero."
+              : "Treat other variables as constants. Use xⁿ → xⁿ⁺¹/(n+1) for powers, sin → −cos, cos → sin and exp → exp.") +
               mathbox(U),
           );
           a = simp("-", replaceVar(U, c, hi), replaceVar(U, c, lo));
@@ -1188,6 +1277,7 @@ if (typeof document.querySelector === "function")
         '" >MathVerse' +
         tool("menu", "close", "Close sidebar") +
         '</div><div class="scrollnav">' +
+        window.MV20.nav() +
         btn("go:home", "My learning", "dash", key === "home" ? "selected" : "") +
         btn("go:studio", "Graph studio", "graph", key === "studio" ? "selected" : "") +
         btn("go:solve", "Step solver", "solve", key === "solve" ? "selected" : "") +
@@ -1209,6 +1299,7 @@ if (typeof document.querySelector === "function")
         btn("go:exam", "Practice & exams", "quiz", key === "exam" ? "selected" : "") +
         btn("saved", "Saved work", "save") +
         '</div><div class="railbase">' +
+        window.MV20.bottom() +
         btn("feedback", "Send feedback", "chat") +
         btn("prefs", "Settings", "chip") +
         "</div>";
@@ -1223,6 +1314,7 @@ if (typeof document.querySelector === "function")
         esc(lab.title) +
         '</strong><div class="right14">' +
         btn("search", "<span>Find a lab</span><kbd>Ctrl K</kbd>", "search", "search14") +
+        window.MV20.tools() +
         tool("lang", "book", "Language and lesson") +
         tool("theme", "sun", "Light or dark theme") +
         tool("save", "save", "Save experiment") +
@@ -1272,7 +1364,7 @@ if (typeof document.querySelector === "function")
       document.body.classList.remove("focus", "quiet", "drawer");
       let [id, q] = location.hash.slice(1).split("?"),
         params = new URLSearchParams(q?.replaceAll("+", "%2B"));
-      key = Object.hasOwn(labs, id) ? id : "studio";
+      key = Object.hasOwn(labs, id) ? id : !id && labs.departments ? "departments" : "studio";
       lab = labs[key];
       old = !lab.run;
       window.mvActive = !old;
@@ -1296,6 +1388,7 @@ if (typeof document.querySelector === "function")
           toast("Could not read these settings.");
         }
       }
+      if (key === "studio" && Number.isFinite(v.zoom)) zoom14 = lim(v.zoom, 0.25, 5);
       if (key === "studio" && params.get("eq")) v.expr = params.get("eq");
       if (key === "studio" && typeof v.expr !== "string") delete v.expr;
       if (key === "studio" && v.expr && !Object.hasOwn(v, "ycenter")) {
@@ -1313,8 +1406,11 @@ if (typeof document.querySelector === "function")
       } else if (running) setRun(false);
       el("legacy").hidden = !old;
       el("work").hidden = old;
+      window.MV20?.before();
       rail();
       toolbar();
+      el("bar").hidden = !!lab.modern;
+      el("shell").classList.toggle("new20", !!lab.modern);
       el("rail").querySelector(".railLink.selected")?.scrollIntoView({ block: "nearest" });
       el("content").scrollTop = 0;
       if (old) {
@@ -1325,7 +1421,9 @@ if (typeof document.querySelector === "function")
         document.title = lab.title + " · MathVerse";
         draw14();
       }
-      if (!["home", "exam", "notes"].includes(key)) write("last", key);
+      if (key === "data" && v.sampleOnly) toast("Shared view with sample data. Original CSV omitted.");
+      if (!["home", "exam", "notes"].includes(key) && !lab.private) write("last", key);
+      window.MV20?.after();
     }
     function stop() {
       clearInterval(timer);
@@ -1350,6 +1448,10 @@ if (typeof document.querySelector === "function")
     }
     function draw14() {
       if (old) return;
+      if (lab.modern) {
+        window.MV20.show();
+        return;
+      }
       controls = "";
       body14 = "";
       svg = "";
@@ -1432,7 +1534,36 @@ if (typeof document.querySelector === "function")
         });
       const graph = el("viz14");
       if (graph) {
+        if (rotate) {
+          graph.tabIndex = 0;
+          graph.setAttribute(
+            "aria-label",
+            "3D graph. Arrow keys rotate, plus and minus zoom. " + metrics.map((m) => m.join(" ")).join(", "),
+          );
+          graph.onkeydown = (e) => {
+            if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "+", "-", "="].includes(e.key)) return;
+            e.preventDefault();
+            v.az += { ArrowRight: 0.12, ArrowLeft: -0.12 }[e.key] || 0;
+            v.el = lim(v.el + ({ ArrowUp: 0.12, ArrowDown: -0.12 }[e.key] || 0), -1.5, 1.5);
+            if (e.key.length === 1) zoom14 = lim(zoom14 * (e.key === "-" ? 0.85 : 1.18), 0.25, 5);
+            refreshMesh();
+          };
+        }
+        let fingers = new Map(),
+          dist = 0,
+          frame = 0;
+        const queue = () => {
+          if (!frame)
+            frame = requestAnimationFrame(() => {
+              frame = 0;
+              if (graph.isConnected) refreshMesh();
+            });
+        };
         graph.onpointerdown = (e) => {
+          if (rotate) {
+            fingers.set(e.pointerId, [e.clientX, e.clientY]);
+            dist = 0;
+          }
           if (rotate) {
             turn = [e.clientX, e.clientY];
             graph.setPointerCapture(e.pointerId);
@@ -1440,13 +1571,25 @@ if (typeof document.querySelector === "function")
         };
         graph.onpointermove = (e) => {
           if (rotate && turn && e.buttons) {
+            fingers.set(e.pointerId, [e.clientX, e.clientY]);
+            if (fingers.size === 2) {
+              const [a, b] = [...fingers.values()],
+                d = hypot(a[0] - b[0], a[1] - b[1]);
+              if (dist) zoom14 = lim((zoom14 * d) / dist, 0.25, 5);
+              dist = d;
+              queue();
+              return;
+            }
             v.az += (e.clientX - turn[0]) * 0.009;
             v.el = lim(v.el + (e.clientY - turn[1]) * 0.009, -1.5, 1.5);
             turn = [e.clientX, e.clientY];
-            refreshMesh();
+            queue();
           }
         };
-        graph.onpointerup = () => (turn = 0);
+        graph.onpointercancel = graph.onpointerup = (e) => {
+          fingers.delete(e.pointerId);
+          turn = [...fingers.values()][0] || 0;
+        };
         graph.onclick = (e) => {
           if (plotClick) {
             let p = new DOMPoint(e.clientX, e.clientY).matrixTransform(graph.getScreenCTM().inverse());
@@ -1464,7 +1607,11 @@ if (typeof document.querySelector === "function")
       if (el("csv14")) el("csv14").onchange = loadCSV;
     }
     function refreshMesh() {
+      const savedBody = body14,
+        savedActions = actions;
       try {
+        body14 = "";
+        actions = {};
         svg = "";
         controls = "";
         metrics = [];
@@ -1472,6 +1619,9 @@ if (typeof document.querySelector === "function")
         el("viz14").innerHTML = svg;
       } catch {
         turn = 0;
+      } finally {
+        body14 = savedBody;
+        actions = savedActions;
       }
     }
     function guideText() {
@@ -1512,14 +1662,14 @@ if (typeof document.querySelector === "function")
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
-    function legacyValues() {
+    function legacyValues(includeData = true) {
       const out = {};
       el("panel")
         .querySelectorAll('input[type="range"],select,button.switch')
         .forEach((t) => {
           if (typeof s[t.id] === "boolean" || typeof s[t.id] === "number") out[t.id] = s[t.id];
         });
-      for (const k of ["data", "values", "entries"])
+      for (const k of includeData ? ["data", "values", "entries"] : [])
         if (Array.isArray(s[k]) && s[k].every(Number.isFinite)) out[k] = s[k];
       out.pal = s.pal;
       return out;
@@ -1565,24 +1715,30 @@ if (typeof document.querySelector === "function")
         toast("Some saved controls could not be restored.");
       }
     }
-    function snapshot() {
+    function snapshot(includeData = true) {
       if (old)
         return (
           key +
           "?" +
           (tab <= 1 ? "eq=" + encodeURIComponent(activeEquation()) + "&" : "") +
           "controls=" +
-          encodeURIComponent(JSON.stringify(legacyValues()))
+          encodeURIComponent(JSON.stringify(legacyValues(includeData)))
         );
       if (["home", "notes", "exam"].includes(key)) return key;
-      return key + "?state=" + encodeURIComponent(JSON.stringify(v));
+      const values = { ...v };
+      if (key === "studio") values.zoom = zoom14;
+      if (key === "data" && !includeData) {
+        delete values.csv;
+        values.sampleOnly = true;
+      }
+      return lab.private ? key : key + "?state=" + encodeURIComponent(JSON.stringify(values));
     }
     function save14() {
       let title = prompt("Name your saved experiment", key === "studio" ? v.expr : lab.title);
       if (!title) return;
-      saved.unshift([title.slice(0, 120), snapshot()]);
-      saved = saved.slice(0, 80);
-      write("saved", saved);
+      const next = [[title.slice(0, 120), snapshot()], ...saved].slice(0, 80);
+      if (!write("saved", next)) return;
+      saved = next;
       toast("Saved on this device");
     }
     function savedView() {
@@ -1609,7 +1765,17 @@ if (typeof document.querySelector === "function")
         (el("results14").innerHTML =
           Object.values(labs)
             .filter((l) =>
-              (l.title + " " + l.group + " " + (l.tags || ""))
+              (
+                l.title +
+                " " +
+                l.group +
+                " " +
+                l.ur +
+                " " +
+                (l.tags || "") +
+                " " +
+                window.MV20.localized(l.title)
+              )
                 .toLowerCase()
                 .includes(query.value.toLowerCase()),
             )
@@ -1655,6 +1821,7 @@ if (typeof document.querySelector === "function")
       im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(str);
     }
     function ui(cmd) {
+      if (window.MV20?.command(cmd)) return;
       let [a, j] = cmd.split(":");
       const shell = el("shell");
       if (Object.hasOwn(actions, cmd)) {
@@ -1693,7 +1860,7 @@ if (typeof document.querySelector === "function")
           break;
         case "mark":
           marks = marks.includes(key) ? marks.filter((x) => x !== key) : [...marks, key];
-          write("marks", marks);
+          if (!write("marks", marks)) return;
           toast("Bookmarks updated");
           if (el("popup").open) ui("lang");
           else draw14();
@@ -1739,51 +1906,9 @@ if (typeof document.querySelector === "function")
         case "focus":
           document.body.classList.toggle("quiet");
           break;
-        case "keyboard": {
-          let kb = el("keys14");
-          kb.hidden = !kb.hidden;
-          kb.innerHTML = [
-            "²",
-            "³",
-            "^",
-            "√(",
-            "π",
-            "θ",
-            "sin(",
-            "cos(",
-            "tan(",
-            "ln(",
-            "exp(",
-            "abs(",
-            "(",
-            ")",
-            "+",
-            "−",
-            "×",
-            "÷",
-            ";",
-            "∫",
-            "∂",
-            "Σ",
-          ]
-            .map((x, i) => btn("key:" + i, x))
-            .join("");
+        case "keyboard":
+          window.MV20.keyboard();
           break;
-        }
-        case "key": {
-          let x = el("keys14").children[j].textContent;
-          if ("∫∂Σ".includes(x)) {
-            if (x === "Σ") go14("statistics");
-            else go14("solve?state=" + encodeURIComponent(JSON.stringify({ op: x === "∫" ? 0 : 2 })));
-            break;
-          }
-          let input = el("expr14"),
-            start = input.selectionStart,
-            end = input.selectionEnd;
-          input.focus();
-          input.setRangeText(x, start, end, "end");
-          break;
-        }
         case "examples":
           pop(
             "Equations to explore",
@@ -1811,12 +1936,22 @@ if (typeof document.querySelector === "function")
           go14(saved[j][1]);
           break;
         case "remove":
-          saved.splice(+j, 1);
-          write("saved", saved);
+          const remaining = saved.filter((_, i) => i !== +j);
+          if (!write("saved", remaining)) return;
+          saved = remaining;
           savedView();
           break;
         case "share": {
-          const url = location.href.split("#")[0] + "#" + snapshot();
+          let includeData = false;
+          if (key === "data" && v.csv)
+            includeData = confirm(
+              "Share all " +
+                v.csv.split("\n").length +
+                " CSV lines? Anyone with this link can read the data. Preview: " +
+                v.csv.slice(0, 110) +
+                "\nCancel to share a sample dataset instead.",
+            );
+          const url = location.href.split("#")[0] + "#" + snapshot(includeData);
           prompt(
             "Copy this link. It includes the current inputs. Offline links need the same local file path.",
             url,
@@ -1867,9 +2002,10 @@ if (typeof document.querySelector === "function")
               btn("lite", "Reduced detail " + (lite ? "✓" : ""), "bolt") +
               btn("language", lang === "ur" ? "English" : "اردو") +
               hint(
-                "Use Ctrl + K to find a lab. All learning records live in this browser. Reduced detail uses fewer samples for 3D plots.",
+                "Use Ctrl + K to find a lab. Records stay here unless you choose to sync. Reduced detail uses fewer samples for 3D plots.",
               ) +
-              btn("classicIndex", "Original lesson progress"),
+              btn("classicIndex", "Original lesson progress") +
+              btn("go:account", "Language, account & backups"),
           );
           break;
         case "classicIndex":
@@ -1910,6 +2046,20 @@ if (typeof document.querySelector === "function")
           preserve = false;
         } else if (e.type === "change") {
           stop();
+          if (t.type === "number" && (!t.value.trim() || !Number.isFinite(t.valueAsNumber))) {
+            toast("Enter a finite number.");
+            t.value = v[k];
+            return;
+          }
+          if (
+            t.type === "number" &&
+            !/^(lo|hi|at)[xyz]$/.test(k) &&
+            (t.validity.rangeOverflow || t.validity.rangeUnderflow)
+          ) {
+            toast("Allowed range: " + t.min + " to " + t.max);
+            t.value = v[k];
+            return;
+          }
           v[k] = ["number", "select-one"].includes(t.type) ? +t.value : t.value;
           draw14();
         }
@@ -2053,7 +2203,7 @@ if (typeof document.querySelector === "function")
           a[0] = a.at(-1);
           a.pop();
           emit(3, "Extract " + top + " and replace it with the last element.", a, 0);
-          for (let i = 0; 2 * i + 1 < a.length; ) {
+          for (let i = 0; 2 * i + 1 < a.length;) {
             let j = 2 * i + 1;
             if (j + 1 < a.length && sign * (a[j + 1] - a[j]) < 0) j++;
             if (sign * (a[i] - a[j]) <= 0) break;
@@ -4050,7 +4200,36 @@ if (typeof document.querySelector === "function")
         if (parts.length === 2) l.guide = parts[0];
       });
 
+    globalThis.MV20?.attach({
+      labs,
+      reg,
+      graphGroup,
+      read,
+      write,
+      toast,
+      esc,
+      btn,
+      ic,
+      tool,
+      go: go14,
+      plot: plot14,
+      pop,
+      download: download14,
+      tree,
+      math14,
+      der,
+      fn14,
+      vars,
+      draw: draw14,
+      snapshot,
+      ui,
+      state: () => ({ key, v, lab, lite, lang }),
+    });
     init();
-    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol))
+    if (
+      document.currentScript?.src &&
+      "serviceWorker" in navigator &&
+      /^https?:$/.test(location.protocol)
+    )
       navigator.serviceWorker.register("./sw.js").catch(() => {});
   })();

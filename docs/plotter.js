@@ -144,7 +144,7 @@ function bindPoint(){
  };
 }
 function pointView(){
- const node=$('pointValue');
+ const node=$('pointValue'); if(!node)return;
  if(!s.mark){node.textContent='';return}
  const [x,y]=s.mark,z=s.amp*fn(x*s.freq+s.phase,y*s.freq);
  const p=proj(x,y,z);
