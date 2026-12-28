@@ -132,18 +132,7 @@ function create(filename = process.env.MV_DB || path.join(__dirname, "study.sqli
       if (
         !lab ||
         ![0, 1, 2].includes(data.field) ||
-        !Array.isArray(data.params) ||
-        data.params.length !== 3 ||
-        !data.params.every(
-          (x, i) =>
-            Number.isFinite(x) &&
-            x >= lab.inputs[i][3] &&
-            x <= lab.inputs[i][4] &&
-            Math.abs(
-              (x - lab.inputs[i][3]) / lab.inputs[i][5] -
-                Math.round((x - lab.inputs[i][3]) / lab.inputs[i][5]),
-            ) < 1e-6,
-        )
+        !Engineering.validParams(lab,data.params)
       )
         fail(400, "Invalid lab parameters.");
       const code = key().slice(0, 12);
@@ -179,7 +168,7 @@ function create(filename = process.env.MV_DB || path.join(__dirname, "study.sqli
       if (name === "task") return t;
       const expected = Engineering.byId[t.lab].run(...JSON.parse(t.params))[t.field];
       if (!Number.isFinite(data.answer)) fail(400, "Enter a number.");
-      const ok = Math.abs(data.answer - expected) <= Math.max(1e-7, 0.005 * Math.abs(expected));
+      const ok = Engineering.correct(data.answer, expected);
       run(
         "INSERT OR REPLACE INTO grades VALUES(?,?,?,?,?)",
         code,
@@ -265,5 +254,5 @@ module.exports = create;
 if (require.main === module) {
   let port = Number(process.env.PORT || 4173),
     host = process.env.HOST || "127.0.0.1";
-  create().listen(port, host, () => console.log("MathVerse 20  http://" + host + ":" + port));
+  create().listen(port, host, () => console.log("MathVerse 22  http://" + host + ":" + port));
 }

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-<title>MathVerse 20 • Interactive Calculus, Physics, Statistics and Algorithms</title>
+<title>MathVerse 22 • Interactive Calculus, Physics, Statistics and Algorithms</title>
 <meta name="theme-color" content="#0c1019">
-<meta name="description" content="Explore Calculus I, II and III, physics, linear algebra, DSA, probability and statistics with interactive visual labs, worked examples and practice questions.">
+<meta name="description" content="Explore Calculus I, II and III, physics, linear algebra, DSA, probability and statistics. Try engineering labs with worked calculations, measurement comparisons interactive circuits and IPv4 practice.">
 
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NiIgaGVpZ2h0PSI0NCIgdmlld0JveD0iMCAwIDQ2IDQ0IiBmaWxsPSJub25lIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iNSIgeTE9IjkiIHgyPSIzNSIgeTI9IjQwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzk5ZmZkOSIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjMzJlZmQzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTc4Y2ZmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxnIHN0cm9rZT0idXJsKCNhKSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNCI+CjxwYXRoIGQ9Ik0yIDI3IDEzIDZRMTQgNCAxNiA2TDMwIDMwUTMyIDMzIDM0IDMwTDM5IDIwIi8+CjxwYXRoIGQ9Ik01IDMxIDEzIDE2UTE0IDE0IDE2IDE2TDI2IDMzUTMyIDQzIDM3IDMzTDQyIDI1Ii8+CjxwYXRoIGQ9Ik0xMCAzNCAxNC41IDI1IDIyIDM4TTIyIDEyIDI0IDlRMzEgLTEgMzYgMTBMNDQgMjVNMjUgMTggMjkgMTFRMzAgOSAzMSAxMUwzNiAxOU0yOCAyMyAzMCAxOSAzMyAyNCIvPgo8L2c+PC9zdmc+Cg==">
 <style>
@@ -2626,6 +2626,259 @@ body.keys20 #calc20 {
     display: none !important;
   }
 }
+
+/* MathVerse 21. Shared controls use the original palette and focus styles. */
+#shell { --mark21:#fab1eb; }
+#shell.day { --mark21:#95246b; }
+#stage20 [hidden] { display:none !important; }
+#stage20 label.heroRange21 {
+  display:grid; grid-template-columns:1fr auto; gap:8px;
+  color:#d1dfef; pointer-events:auto; max-width:355px; margin:0 0 20px;
+}
+.heroRange21 strong {color:#69efd9; font-variant-numeric:tabular-nums}
+#stage20 :is(#angle21,#cursor21,#maskRange21) {
+  display:block; width:100%; height:19px; min-width:0;
+  grid-column:1/-1; accent-color:var(--accent); cursor:pointer; appearance:auto; background:none;
+}
+#stage20 #angle21 {accent-color:#67e7d2}
+.launch21 {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:16px 0 26px}
+#stage20 .launch21 button {
+  border:1px solid var(--edge); background:var(--sheet14); border-radius:12px;
+  display:flex; flex-direction:column; gap:6px; text-align:left; align-items:start;
+  position:relative; justify-content:center; padding:15px 34px 15px 17px;
+  color:var(--fg); min-height:82px; line-height:1.35; font:15px/1.3 var(--f20);
+}
+#stage20 .launch21 small {font:700 10px Inter; letter-spacing:1.05px; color:var(--accent);text-transform:uppercase}
+.launch21 svg {width:17px;position:absolute;right:12px;top:calc(50% - 9px);color:var(--accent)}
+#stage20 .launch21 button:hover {border-color:var(--accent)}
+#stage20 :is(.tools21 button,.launch21 button,input,select,textarea,summary):focus-visible {
+  outline:2px solid var(--accent); outline-offset:3px;
+}
+#bench21 {align-items:stretch}
+#bench21 .panel20 {min-width:0}
+#bench21 small, #ip21 small {color:var(--muted);line-height:1.55}
+#bench21 .over20 {margin-bottom:6px}
+#bench21 p, #stage20 #ip21 p {font-size:13px}
+.pair21 {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair21>* {min-width:0}
+#stage20 .pair21 select {padding-inline:8px;font-size:13px}
+#chart20 svg {cursor:crosshair; touch-action:pan-y}
+#stage20 #cursor21 {width:82%;margin:-6px 3% 15px 15%}
+.reading21 {font-size:14px;background:var(--tint);color:var(--accent);padding:11px 14px;border-radius:8px;line-height:1.45;font-weight:700;font-variant-numeric:tabular-nums}
+#stage20 .tools21 {display:flex;gap:4px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid var(--edge)}
+#stage20 .tools21 button {
+  padding:8px 9px; min-height:36px; flex:auto; font:bold 12px Inter;
+  border:1px solid transparent;border-radius:8px;background:none;color:var(--muted);line-height:1.4;
+}
+#stage20 .tools21 button[aria-pressed=true] {background:var(--tint);color:var(--accent)}
+#stage20 .tools21 button:hover {border-color:var(--accent)}
+#stage20 button:disabled {cursor:default;opacity:.52}
+#stage20 .steps21 {list-style:none;counter-reset:steps;margin:7px 0 12px;padding:0}
+.steps21 li {position:relative;padding:13px 0 13px 40px;font-size:13px;line-height:1.45;counter-increment:steps}
+.steps21 li+li {border-top:1px solid var(--edge)}
+.steps21 li:before {
+  content:counter(steps);position:absolute;inset:14px auto auto 0;
+  background:var(--chip);color:var(--accent);border-radius:50%;width:26px;height:26px;
+  display:grid;place-items:center;font-weight:700;
+}
+.steps21 li div {color:var(--muted);margin-top:4px;font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}
+.steps21 strong,#solution21 strong {color:var(--accent)}
+#stage20 .prompt21 {background:var(--base);padding:14px;border-radius:9px;margin-top:18px}
+#stage20 .prompt21 summary {margin:0;line-height:1.55}
+#stage20 .prompt21 p {margin-bottom:0}
+#fit21,#solution21,#ipIssue21,#planIssue21,#checkMsg21 {font-size:14px;line-height:1.6;margin:12px 0}
+#fit21 .table20 {max-height:240px}
+#stage20 [aria-invalid=true] {border-color:var(--mark21)}
+@media(max-width:1160px) {
+  #bench21 .panel20 {padding:16px}
+  #stage20 .tools21 button {flex:1 1 45%}
+}
+@media(max-width:700px) {
+  .launch21 {grid-template-columns:minmax(0,1fr);gap:7px}
+  #stage20 .launch21 button {min-height:58px;padding:10px 30px 10px 15px;gap:3px}
+  #bench21 .panel20 {padding:15px}
+  #stage20 .pair21 select {font-size:12px}
+}
+@media(max-width:410px) {
+  .graph21 .pair21 {grid-template-columns:1fr;gap:0}
+  #stage20 .graph21 label:last-child {margin-top:0}
+}
+@media(prefers-reduced-motion: reduce) {
+  #shell *,#shell *::before,#shell *::after {animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}
+}
+
+.ipEntry21 {display:grid;grid-template-columns:1fr 100px 1fr;gap:18px}
+#stage20 .ipEntry21 label {margin-top:0}
+#stage20 #maskRange21 {margin:16px 0}
+#stage20 #presets21 button[aria-pressed=true] {border-color:var(--accent);color:var(--accent)}
+#ip21 a {color:var(--accent)}
+#ip21 .split20 {align-items:stretch}
+#ip21 .panel20 {min-width:0}
+#ip21 .table20 :is(th,td):first-child {text-align:left}
+.bitKey21 {display:flex;gap:10px;margin:24px 0 14px;font-size:12px}
+.bitKey21 b {padding:6px 10px;border-radius:5px}
+.octets21 {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;text-align:center}
+.octets21>div {min-width:0}
+.octets21 strong {font:700 21px var(--f20)}
+.binary21 {display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin:10px 0}
+.binary21 span {border-radius:4px;font:bold clamp(14px,1.3vw,19px) monospace;padding-block:9px}
+.net21 {background:var(--tint);color:var(--accent)}
+.host21 {background:#ffb76e19;color:#ffc78b}
+.day .host21 {color:#954402;background:#fff1df}
+@media(max-width:880px) {
+  .octets21 {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+}
+@media(max-width:620px) {
+  .ipEntry21 {grid-template-columns:minmax(0,1fr) 90px;gap:6px 12px}
+  .ipEntry21 label:last-child {grid-column:1/-1}
+  #stage20 #maskRange21 {margin:10px 0}
+  #ip21 .panel20 {padding:14px}
+  #ip21 .pair21 {grid-template-columns:1fr;gap:0}
+  #ip21 #ipRows21 td {white-space:normal;overflow-wrap:normal;padding:9px 4px}
+}
+
+#stage20 #prediction21 {
+  margin-top:18px; padding-top:17px; border-top:1px solid var(--edge);
+}
+#stage20 #prediction21 p {margin:6px 0 9px}
+#stage20 #prediction21 p:empty {display:none}
+#stage20 #prediction21 button[aria-pressed=true] {border-color:var(--accent);color:var(--accent);background:var(--tint)}
+#stage20 #prediction21 #verdict21 {color:var(--fg)}
+#stage20 :is(.analysis21,.graph21,#ip21) p, #stage20 .steps21 li div {font-size:1rem;line-height:1.55}
+#stage20 .tools21 button,#stage20 .steps21 li,#stage20 :is(.analysis21,.graph21,#ip21) label,
+#stage20 :is(.analysis21,.graph21,#ip21) .mvb {font-size:.875rem}
+#stage20 .tools21 button {padding-inline:6px}
+#stage20 .launch21 button {padding-right:15px}
+#stage20 .launch21 small,#stage20 .graph21 .over20,#stage20 #prediction21 .over20 {font-size:.75rem;letter-spacing:1px}
+#stage20 .graph21 select {font-size:.875rem;padding-right:28px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) center,calc(100% - 10px) center;background-size:5px 5px;background-repeat:no-repeat}
+#stage20 .graph21 select {direction:ltr}
+#stage20 #bench21 {align-items:start}
+@media(min-width:961px) and (max-width:1250px) {#stage20 .graph21 .pair21 {grid-template-columns:1fr;gap:0}}
+@media(max-width:560px) {#stage20 .graph21 .pair21 {grid-template-columns:1fr;gap:0}}
+
+</style>
+<style>/* MathVerse 22 • circuit board and measurements */
+#featured22 {
+  background:linear-gradient(115deg,#10243a,#0c192a 72%);
+  border:1px solid #2c4961;
+  border-radius:18px;
+  display:grid;
+  grid-template-columns:45% 55%;
+  color:#f0f8ff;
+  overflow:hidden;
+  align-items:center;
+}
+#featured22>div:first-child{padding:clamp(20px,2.2vw,38px) 0 clamp(20px,2.2vw,38px) clamp(20px,2.6vw,44px);z-index:1}
+#stage20 #featured22 h2 {font-size:clamp(30px,3vw,46px);letter-spacing:-1.3px;margin:12px 0}
+#stage20 #featured22 p {color:#c8daea;font-size:1rem;line-height:1.55;max-width:370px}
+#featured22 .over20 {font-size:.75rem;color:#70e9d5}
+.dcStats {display:flex;flex-wrap:wrap;gap:12px 32px;margin:16px 0 23px}
+.dcStats span{font-size:.83rem;color:#afc3dc}
+.dcStats strong{display:block;font:700 1.38rem var(--f20);margin-top:4px;color:#73efdb}
+.dcStats span+span strong{color:#ffcf85}
+.dcPreview {min-width:0;padding:16px;position:relative}
+.dcPreview svg {width:100%;height:auto;display:block;max-height:360px}
+#featured22 #toggleHero22 {color:#e1edfa;background:#1c354d;border-color:#37506c}
+#stage20 .robot22 {margin:26px 0}
+#dc22 {font-size:1rem}
+#dc22 .over20 {font-size:.75rem;line-height:1.4;letter-spacing:1.1px}
+.dcTitle,.dcFoot,.dcTop,.dcRow {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dcTitle,.dcFoot,.dcTop {justify-content:space-between}
+.dcTitle {margin-bottom:21px}
+#dc22 .dcTitle h1 {margin:0}
+#dc22 .dcTitle select {width:auto;max-width:100%;min-height:40px;margin:0}
+#dc22 :is(button,select,input:not([type=checkbox])) {min-height:38px}
+#dc22 button.mvb,#featured22 button.mvb {font-size:.875rem;margin:0}
+#dc22 .dcRow {gap:7px}
+#dc22 select {
+  appearance:none;padding-right:32px;direction:ltr;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 17px) center,calc(100% - 12px) center;
+  background-size:5px 5px;background-repeat:no-repeat;
+}
+.dcLayout {display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,24vw,330px);gap:16px;align-items:start}
+.dcAside {display:grid;gap:14px;min-width:0}
+.dcCard {background:var(--sheet14);border:1px solid var(--edge);border-radius:15px;padding:19px;min-width:0;overflow-wrap:anywhere}
+#dc22>.dcCard{margin-top:16px;padding:clamp(16px,2vw,30px)}
+#dc22 h2,#dc22 h3 {margin:0;line-height:1.28}
+#dc22 h3{font:700 1.12rem/1.32 var(--f20)}
+#dc22 p,#dc22 li {font-size:1rem;line-height:1.6;color:var(--muted)}
+#dc22 li{margin-block:8px}
+#dc22 ol{padding-left:22px}
+.dcTools,.dcTabs {display:flex;gap:5px;flex-wrap:wrap}
+#dc22 :is(.dcTools,.dcTabs) button {
+  display:inline-flex;align-items:center;justify-content:center;flex:1 0 auto;
+  font:600 .875rem/1.35 Inter,sans-serif;gap:6px;background:var(--base);color:var(--muted);border:1px solid var(--edge);border-radius:8px;padding:9px;
+}
+#dc22 :is(.dcTools,.dcTabs) button:hover {color:var(--fg);border-color:var(--muted)}
+#dc22 :is(.dcTools,.dcTabs) button[aria-pressed=true] {color:var(--accent);border-color:var(--accent);background:var(--tint)}
+.dcTools svg {width:21px;height:21px}
+#help22,#status22,#probeMsg22,#editMsg22,#fileMsg22,#counts22 {font-size:.875rem;color:var(--muted);line-height:1.55}
+#help22 {margin:13px 0;min-height:22px}
+#status22 {border-top:1px solid var(--edge);padding-top:13px;margin-top:14px}
+#status22.problem22,#editMsg22:not(:empty) {font-weight:600;color:#ffa497}
+.day #status22.problem22,.day #editMsg22:not(:empty) {color:#a63424}
+#window22 {width:100%;overflow:auto;border-radius:12px;position:relative;border:1px solid #30475e;background:#0c192a}
+#board22 {width:100%;min-width:460px}
+#board22.enlarge22 {width:140%;min-width:780px}
+#board22 svg {display:block;width:100%;height:auto;user-select:none;touch-action:manipulation}
+#board22 [role=button] {cursor:pointer;outline:none}
+#board22 [role=button]:is(:hover,:focus-visible) .dcSocket {fill:#385b78;stroke:#fff;stroke-width:3px}
+#board22 [role=button]:is(:hover,:focus-visible) .dcHit {stroke:#d3eafb36}
+#dc22 .dcFoot {margin-top:13px;gap:12px}
+#dc22 .dcFoot label {display:flex;align-items:center;gap:5px;margin:0;font-size:.875rem;cursor:pointer}
+#dc22 .dcFoot input[type=checkbox]{appearance:auto;width:16px;height:16px;padding:0;margin:0 3px;accent-color:var(--accent)}
+#dc22 .dcCard label {font-size:.875rem}
+#dc22 .dcScreen {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;background:#081522;color:#aecadf;border:1px solid #2a4658;border-radius:10px;padding:14px;font-size:.8rem;font-variant-numeric:tabular-nums}
+#dc22 .dcScreen strong {text-align:right;color:#76f3d3;font:700 clamp(16px,1.45vw,22px)/1.35 var(--f20)}
+#dc22 #meterI22 {color:#ffd18c}
+.dcProbes {display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px}
+#dc22 .dcProbes .mvb {margin-bottom:10px}
+#dc22 .dcProbes label {min-width:0}
+.dcProbes label:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#ef6767}
+.dcProbes label:last-child:before{background:#121722;border:1px solid #a8bfff}
+#dc22 #value22 {flex:1 1 70px;width:100px;margin:6px 0}
+#dc22 #range22 {appearance:auto;min-height:20px;margin:5px 0;width:100%;accent-color:var(--accent)}
+#dc22 .dcInspect small {display:block;color:var(--muted);margin-block:2px 13px;line-height:1.5}
+#dc22 #remove22 {color:#ffad9e}
+.day #dc22 #remove22 {color:#ae2a1f}
+#dc22 #editMsg22{margin:8px 0}
+.dcTabs {margin:17px 0 21px}
+.dcLaw {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.dcLaw>div {min-width:0}
+.dcLaw>div+div{border-left:1px solid var(--edge);padding-left:26px}
+.dcEquation,.dcMath {font-variant-numeric:tabular-nums}
+.dcEquation {border-left:3px solid var(--accent);background:var(--base);padding:13px 15px;line-height:1.6;border-radius:7px;margin:10px 0;color:var(--accent)}
+#dc22 .dcMath li {color:var(--fg)}
+#dc22 .dcLaw .dcRow,#dc22 #fileMsg22:not(:empty){margin-top:15px}
+#dc22 :is(.dcCard,.dcTitle) :is(button,select,input):focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#dc22 .table20 table {font-size:.875rem}
+@media(max-width:1240px){
+  #dc22 .dcTools button {flex:1 0 28%}
+  .dcCard {padding:14px}
+}
+@media(max-width:1030px){
+  .dcLayout {grid-template-columns:minmax(0,1fr)}
+  .dcAside {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #featured22 {grid-template-columns:1fr}
+  #featured22>div:first-child {padding:22px 20px 0}
+  .dcLaw {grid-template-columns:1fr;gap:16px}
+  .dcLaw>div+div{border:0;padding:0}
+  #dc22 .dcTabs button {flex:1 0 42%}
+}
+@media(max-width:620px){
+  .dcAside {grid-template-columns:minmax(0,1fr)}
+  #dc22 .dcTools button {font-size:.8rem;flex-direction:column;gap:3px}
+  #dc22 .dcTitle .dcRow {width:100%}
+  #dc22 .dcTitle select {width:100%}
+  #board22 {min-width:0}
+  #board22.enlarge22 {min-width:640px}
+  #dc22 .dcMain {padding:10px}
+  #dc22 .dcFoot .mvb {padding:7px 9px}
+}
+
 </style>
 </head>
 <body>
@@ -8885,7 +9138,10 @@ globalThis.Engineering = (() => {
   const labs = [];
   const add = (d, id, title, args, out, formula, note, run, prior) => {
     const inputs = args.split("|").map((s) => s.split(":").map((q, i) => (i < 2 ? q : +q)));
-    const outputs = out.split("|").map((x) => x.split(":"));
+    const outputs = out.split("|").map((x) => x.split(":").slice(0,2).map(q=>q.trim()));
+    // Round off trigonometric cancellation at exact axes on the teaching grid.
+    // Keep tiny genuine convergence errors in the numerical and ML models.
+    const trig = ["arm","vector","torque","scope"].includes(id);
     const lab = {
       d,
       id,
@@ -8894,7 +9150,7 @@ globalThis.Engineering = (() => {
       outputs,
       formula,
       note,
-      run,
+      run: trig ? (...args)=>run(...args).map(x=>Math.abs(x)<1e-12 ? 0 : x) : run,
       prior,
       defaults: inputs.map((i) => i[2]),
     };
@@ -9210,7 +9466,9 @@ globalThis.Engineering = (() => {
     (n, e, a) => {
       let w = 0;
       for (let i = 0; i < n; i++) w -= ((e * 28) / 3) * (w - a);
-      return [(14 / 3) * (w - a) ** 2, w, 4 * w];
+      // Compute residual directly to avoid cancelling two nearly equal slopes.
+      const error = a * pow(1-(28*e)/3,n);
+      return [(14 / 3) * error ** 2, w, 4 * w];
     },
     "Slope and squared error",
   );
@@ -9236,7 +9494,7 @@ globalThis.Engineering = (() => {
     (a, b, l) => {
       let x = l * (cos(a * rad) + cos((a + b) * rad)),
         y = l * (sin(a * rad) + sin((a + b) * rad));
-      return [y, x, hypot(x, y)];
+      return [y, x, 2*l*cos(b*rad/2)];
     },
     "Trigonometry and vectors",
   );
@@ -9276,7 +9534,14 @@ globalThis.Engineering = (() => {
     },
     "Geometric sequences",
   );
-  return { dept, labs, byId: Object.fromEntries(labs.map((l) => [l.id, l])) };
+  const validParams = (lab,row) => Array.isArray(row) && row.length === lab.inputs.length &&
+    lab.inputs.every(([,,,lo,hi,step],i)=>{
+      const x=row[i], k=(x-lo)/step;
+      return Number.isFinite(x) && x>=lo && x<=hi && Math.abs(k-Math.round(k))<1e-6;
+    });
+  const correct = (answer,expected) => Number.isFinite(answer) && Number.isFinite(expected) &&
+    Math.abs(answer-expected) <= (expected===0 ? 1e-10 : 0.005*Math.abs(expected));
+  return { dept, labs, validParams, correct, byId: Object.fromEntries(labs.map((l) => [l.id, l])) };
 })();
 
 </script>
@@ -10604,7 +10869,7 @@ globalThis.Campus20 = (() => {
   }
   function restore(obj) {
     if (obj?.version !== 20 || !obj.data || typeof obj.data !== "object" || Array.isArray(obj.data))
-      throw Error("Choose a MathVerse 20 backup.");
+      throw Error("Choose a MathVerse backup in format 20 (versions 20–22).");
     const data = obj.data,
       raw = JSON.stringify(data);
     if (raw.length > 2e6 || Object.keys(data).some((k) => ![...names, "completed"].includes(k)))
@@ -10634,7 +10899,7 @@ globalThis.Campus20 = (() => {
             !Array.isArray(rows) ||
             rows.length > 12 ||
             rows.some(
-              (row) => !Array.isArray(row) || row.length !== 3 || row.some((x) => !Number.isFinite(x)),
+              (row) => !Engineering.validParams(Engineering.byId[id], row),
             ),
         )
       )
@@ -10651,6 +10916,10 @@ globalThis.Campus20 = (() => {
         v.some((pair) => !Array.isArray(pair) || pair.length !== 2 || pair.some((x) => typeof x !== "string"))
       )
         throw Error("Invalid exam records.");
+      if (["reflections20","explanations20"].includes(k) &&
+          Object.entries(v).some(([id,value])=>!Object.hasOwn(Engineering.byId,id) ||
+            typeof value !== "string" || value.length > (k==="reflections20"?1600:1200)))
+        throw Error("Invalid lab note.");
       if (k === "notes" && typeof v !== "string") throw Error("Invalid notes.");
       if (k === "last" && !Object.hasOwn(A.labs, v)) throw Error("Unknown route.");
       if (
@@ -10951,7 +11220,7 @@ globalThis.Campus20 = (() => {
   async function command(k) {
     switch (k) {
       case "backup":
-        A.download("MathVerse-20-backup.json", JSON.stringify(backup(), null, 2), "application/json");
+        A.download("MathVerse-22-backup.json", JSON.stringify(backup(), null, 2), "application/json");
         break;
       case "login":
       case "register":
@@ -11020,9 +11289,9 @@ globalThis.Campus20 = (() => {
         break;
       }
       case "submit": {
-        let input = $("answer20").value.trim().replace(",", ".");
-        if (!input) throw Error("Enter your answer.");
-        const r = await request("submit", { code: task.code, answer: +input, notes: $("reason20").value });
+        const input = Experiments.parseNumber($("answer20").value);
+        if (!Number.isFinite(input)) throw Error("Enter a number in the stated unit.");
+        const r = await request("submit", { code: task.code, answer: input, notes: $("reason20").value });
         warn(r.ok ? "Correct. Saved to class." : "Saved. Review units and try again.");
         break;
       }
@@ -11091,10 +11360,1438 @@ globalThis.Campus20 = (() => {
 
 </script>
 <script>
+// MathVerse experiment engine. All numeric work uses the same models as the lab.
+globalThis.Experiments = (() => {
+  "use strict";
+  const fmt = n => n === 0 ? "0" : String(+n.toPrecision(6));
+  const near = (a,b) => Math.abs(a-b) <= 64 * Number.EPSILON * Math.max(Math.abs(a), Math.abs(b));
+  const label = ([n,u]) => u.trim() ? n + " (" + u.trim() + ")" : n;
+  const parseNumber = text => {
+    const s = String(text).trim().replace("−","-").replace(",",".");
+    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return NaN;
+    const value = Number(s);
+    return Math.abs(value) <= 1e100 ? value : NaN;
+  };
+  function series(lab,values,i,j) {
+    const [,,,min,max,step] = lab.inputs[i], copy = [...values];
+    const n = Math.round((max-min)/step);
+    const rows = Array.from({length:n+1}, (_,k) => {
+      const x = +(min+k*step).toFixed(9);
+      copy[i] = x;
+      return [x,lab.run(...copy)[j]];
+    });
+    let low = Infinity, high = -Infinity;
+    for (const [,y] of rows) { low = Math.min(low,y); high = Math.max(high,y); }
+    return {rows, low, high, flat:near(low,high)};
+  }
+  // Enumeration remains valid for digital signals and non-monotonic response curves.
+  function solve(s,goal,current) {
+    if (!Number.isFinite(goal)) throw Error("Enter a finite target in the displayed unit.");
+    const outside = goal < s.low && !near(goal,s.low) || goal > s.high && !near(goal,s.high);
+    const bounded = Math.max(s.low,Math.min(goal,s.high));
+    let best = Infinity, chosen = null, count = 0;
+    for (const [x,y] of s.rows) {
+      const dist = Math.abs(y-bounded);
+      const tied = chosen && (near(dist,best) || (near(y,bounded) && near(chosen.y,bounded)));
+      if (tied) {
+        count++;
+        if (Math.abs(x-current) < Math.abs(chosen.x-current)) chosen = {x,y};
+      } else if (dist < best) {
+        best = dist;
+        count = 1;
+        chosen = {x,y};
+      }
+    }
+    return {...chosen, outside, count, exact:near(goal,chosen.y), error:chosen.y-goal};
+  }
+  function measure(lab,values,i,j,source) {
+    const lines = source.trim().split(/\r?\n/);
+    if (!source.trim() || lines.length>200) throw Error("Enter 1 to 200 rows of two numbers each.");
+    const [name,,,lo,hi,step] = lab.inputs[i], copy = [...values];
+    const rows = lines.map((line,k) => {
+      const err = message => { throw Error("Row "+(k+1)+" — "+message); };
+      const parts = line.trim().split(line.includes(";") ? ";" : line.includes("\t") ? "\t" : ",");
+      const [x,observed] = parts.map(parseNumber);
+      if (parts.length!==2 || ![x,observed].every(Number.isFinite)) err("Use two numbers. Skip column headings.");
+      if (x<lo || x>hi) err(name+" must be between "+lo+" and "+hi+".");
+      // Physical observations need not fall on a slider stop. Counts and bits do.
+      if (["step","turns","teeth","count","bit","bytes"].includes(lab.inputs[i][1]) && !Number.isInteger((x-lo)/step))
+        err("Use whole values for "+name.toLowerCase()+".");
+      copy[i]=x;
+      const predicted=lab.run(...copy)[j];
+      return [x,observed,predicted,observed-predicted];
+    });
+    const mean = f => rows.reduce((sum,r)=>sum+f(r[3]),0)/rows.length;
+    return {rows,rmse:Math.sqrt(mean(r=>r*r)),mae:mean(Math.abs),bias:mean(r=>r)};
+  }
+
+  // @0..2 are inputs. #0..2 are calculated outputs. Expressions are for display only.
+  // Rows may be reordered to teach intermediate quantities before the final result.
+  const notes = {
+    filter: [
+      "1:1000 / (2π × @1 × @2)|0:1 / √(1 + (@0 / #1)²)|2:−atan(@0 / #1) × 180/π",
+      "What happens to the cutoff if you double the capacitance?",
+      "It halves. A larger capacitor takes longer to charge through the same resistor. At cutoff the gain is about 0.707."
+    ],
+    ac: [
+      "1:2π × @0 × @2 / 1000|0:√(@1² + #1²)|2:atan(#1 / @1) × 180/π",
+      "Why is the impedance smaller than resistance plus reactance?",
+      "The two voltage components are 90° apart. They form perpendicular sides of a triangle, so use its hypotenuse."
+    ],
+    scope: [
+      "2:1000 / @1|0:@2 × sin(2π × @1 × @0 / 1000)|1:@2 / √2",
+      "At 100 Hz, what should the voltage be at 2.5 ms?",
+      "One period is 10 ms. A quarter of a cycle after a rising zero crossing, the sine wave reaches its positive peak. RMS uses the entire cycle."
+    ],
+    transformer: [
+      "1:@0 / @1|0:@2 × @0 / @1|2:@1 / @0",
+      "If the voltage doubles, can the current also double?",
+      "For fixed input power in an ideal transformer, doubling voltage halves current. Check that the two ratios multiply to one."
+    ],
+    gears: [
+      "2:@0 × @1 / 60|0:@0 × @1 / @2|1:@2 / @1",
+      "What stays equal at the contact point of the two gears?",
+      "The same number of teeth pass each second. A gear with twice as many teeth turns half as fast, with twice the ideal torque."
+    ],
+    torque: [
+      "1:@0 × sin(@2°)|0:@1 × #1|2:@0 × cos(@2°)",
+      "Can a large force produce zero torque?",
+      "Yes. At 0° or 180° the line of action passes through the pivot. The entire force is radial and the tangential component is zero."
+    ],
+    engine: [
+      "2:π × @0² / 400|1:π × @0² × @1 / 4000|0:@2 × #1",
+      "Which matters more for displacement, a 10% increase in bore or in stroke?",
+      "Bore enters the area squared, so a 10% wider bore gives 21% more displacement. A 10% longer stroke gives 10% more."
+    ],
+    heat: [
+      "0:100 × (1 − @1 / @0)|1:@2 × (1 − @1 / @0)|2:@2 − #1",
+      "If you double heat input at fixed temperatures, what happens to efficiency?",
+      "It stays the same. Work and rejected heat both double. Use temperatures on the Kelvin scale."
+    ],
+    beam: [
+      "1:@1 / 2|0:#1 × (@0 / 2)|2:@1 × @0³ / (48 × @2)",
+      "Double the span from 4 m to 8 m. Which result grows eightfold?",
+      "Deflection scales with span cubed. Peak moment only doubles, and the two reactions remain equal to half the load. Changing EI affects deflection alone."
+    ],
+    bridge: [
+      "2:@0 × @1|1:#2 / 2|0:@1 × @0² / (8 × @2)",
+      "Why can extra girders lower their individual moments without changing the end reactions?",
+      "Girders share the load. The supports still carry the same total weight, and the reported end reaction covers all girders together."
+    ],
+    truss: [
+      "2:@0 / 2|1:#2 × @1 / @2|0:√(#1² + #2²)",
+      "Does a shallower triangle reduce tie tension?",
+      "It increases tension. The horizontal component must be larger for a shallow strut to carry the same vertical load."
+    ],
+    stress: [
+      "0:1000 × @0 / @1|1:1000 × #0 / @2|2:#1 / 1000",
+      "What changes when the material becomes twice as stiff under the same stress?",
+      "Strain and extension halve. One MPa equals one N/mm². Dividing MPa by GPa requires a factor of 1/1000 before converting strain to microstrain."
+    ],
+    cpu: [
+      "2:@2 × @1|0:#2 / @0|1:1000 × @0 / @1",
+      "Can a 2 GHz CPU beat a 3 GHz CPU for the same instruction count?",
+      "At CPI 1 the first completes 2000 million instructions per second. At CPI 2 the second completes 1500. Both clock rate and CPI matter."
+    ],
+    cache: [
+      "1:100 − @0|2:#1 × @2 / 100|0:@1 + #2",
+      "At a 95% hit rate, how much does an 80 ns miss penalty add on average?",
+      "Five accesses per hundred miss. They add 5 × 80 / 100 = 4 ns per access on average, on top of the hit time."
+    ],
+    adder: [
+      "2:@0 + @1 + @2|0:#2 mod 2|1:floor(#2 / 2)",
+      "Where does the extra one go when all three inputs are one?",
+      "Three is 11 in binary. The low bit remains in this column. The high bit carries a value of two into the next column."
+    ],
+    bus: [
+      "1:@0 × @2|0:#1 × @1 / 1000|2:1000 / @0",
+      "Does a wider bus shorten a clock cycle?",
+      "No. It moves more bytes per transfer. A faster clock shortens the cycle. Peak bandwidth ignores idle cycles and protocol overhead."
+    ],
+    lift: [
+      "1:0.5 × 1.225 × @0²|0:#1 × @1 × @2|2:#0 / 9.81",
+      "Why does doubling speed give four times the lift in this model?",
+      "Dynamic pressure scales with speed squared. Density, lift coefficient and wing area are held constant. Supported mass assumes lift balances weight."
+    ],
+    drag: [
+      "2:0.5 × 1.225 × @0²|0:#2 × @1 × @2|1:#0 × @0 / 1000",
+      "At fixed drag coefficient, how much more power is needed at twice the speed?",
+      "The drag force quadruples. Multiplying by twice the speed makes the power eight times as large."
+    ],
+    orbit: [
+      "2:@0 + @1|0:√(@2 / #2)|1:2π × #2 / (60 × #0)",
+      "Why does a higher circular orbit take longer?",
+      "Its circumference grows while its orbital speed falls. Measure orbital radius from the center of the body."
+    ],
+    glide: [
+      "0:@0 × @1 / 1000|2:@2 / @1|1:@0 / (60 × #2)",
+      "At a fixed glide ratio, does higher horizontal speed extend range?",
+      "Range stays the same because the vertical speed increases in proportion. Time aloft decreases. Real glide ratio varies with speed."
+    ],
+    surface: [
+      "0:@2 × (@0² − @1²)|1:2 × @2 × @0|2:−2 × @2 × @1",
+      "Why can both slopes vanish at the origin without a minimum?",
+      "Along x the surface rises from the origin. Along y it falls. The origin is a saddle point and both first derivatives are zero there."
+    ],
+    "decay-ode": [
+      "0:@2 × exp(−@1 × @0)|1:−@1 × #0|2:ln(2) / @1",
+      "What fraction remains after two half-lives?",
+      "Each half-life removes half of what remains. After two, the remaining fraction is ½ × ½ = ¼, regardless of the initial value."
+    ],
+    numeric: [
+      "1:@2 × @1³ / 3|2:@2 × @1³ / (6 × @0²)|0:#1 + #2",
+      "How many times smaller is the error when you double the interval count?",
+      "For this quadratic, the trapezoid error is proportional to 1/n². Doubling n reduces the error to one quarter. The secants lie above the curve."
+    ],
+    vector: [
+      "1:@1 × cos(@0°)|0:#1 × @2|2:@1 × @2 × sin(@0°)",
+      "At what angle does the dot product vanish while cross magnitude peaks?",
+      "At 90° the projection along B is zero. The parallelogram has its largest possible area for these two lengths."
+    ],
+    neuron: [
+      "1:@0 × @1 + @2|0:1 / (1 + exp(−1 × #1))|2:#0 × (1 − #0)",
+      "Where is a sigmoid most sensitive to its weighted input?",
+      "At z = 0 the activation is 0.5 and its slope is 0.25. Far from zero the activation saturates and the slope approaches zero."
+    ],
+    "gradient-lab": [
+      "1:@2 × (1 − 2 × @1)^@0|2:2 × #1|0:#1²",
+      "What happens at learning rates 0.5, 1 and 1.05?",
+      "For this loss, 0.5 reaches zero in one update. At 1 the sign flips with constant loss. At 1.05 the magnitude grows each step."
+    ],
+    training: [
+      "1:@2 × [1 − (1 − 28 × @1 / 3)^@0]|0:(14 / 3) × [@2 × (1 − 28 × @1 / 3)^@0]²|2:4 × #1",
+      "How can the slope cross the true value and still improve?",
+      "The error multiplies by (1 − 28η/3) each epoch. A negative multiplier with magnitude below one alternates sides while shrinking the error."
+    ],
+    precision: [
+      "0:100 × @0 / (@0 + @1)|1:100 × @0 / (@0 + @2)|2:200 × @0 / (2 × @0 + @1 + @2)",
+      "If you reduce false positives alone, does recall change?",
+      "Recall uses true positives and false negatives. Fewer false alarms improve precision while leaving recall unchanged."
+    ],
+    arm: [
+      "1:@2 × [cos(@0°) + cos((@0 + @1)°)]|0:@2 × [sin(@0°) + sin((@0 + @1)°)]|2:√(#1² + #0²)",
+      "If only the shoulder turns, why does the distance from the base stay fixed?",
+      "The whole arm rotates with the same bend at the elbow. Horizontal and vertical projections change, but the two links keep the same triangle."
+    ],
+    sensor: [
+      "2:@0 − @2|1:331 + 0.6 × @1|0:#1 × #2 / 20",
+      "Why divide by 20 when converting sound speed and milliseconds to centimetres?",
+      "The conversion from m/s times ms to cm divides by ten. The pulse travels out and back, so divide by two again."
+    ],
+    drive: [
+      "1:(@0 + @1) / 2|0:(@1 − @0) / @2|2:2 × #0 × 180/π",
+      "How can the robot move straight without stopping?",
+      "Equal positive wheel speeds give zero difference and a positive average. Swapping unequal speeds reverses the turn while preserving forward speed."
+    ],
+    control: [
+      "1:@2 × (1 − @1)^@0|0:@2 − #1|2:@1 × #1",
+      "Why does the position overshoot when the gain exceeds one?",
+      "Each correction removes more than the current error. The next error changes sign. For gains between one and two its magnitude still shrinks."
+    ]
+  };
+  function explain(lab, values) {
+    const [expressions, question, answer] = notes[lab.id], output = lab.run(...values);
+    const steps = expressions.split("|").map(line=>{
+      const [ix, template] = line.split(":");
+      const equation = template.replace(/([@#])(\d)/g, (_,symbol,index)=>{
+        const n = (symbol==="@" ? values : output)[index];
+        return n < 0 ? "("+fmt(n)+")" : fmt(n);
+      });
+      return {title:lab.outputs[ix][0],equation,result:(fmt(output[ix])+" "+lab.outputs[ix][1]).trim()};
+    });
+    return {steps,question,answer};
+  }
+  return {fmt,label,parseNumber,series,solve,measure,explain,near};
+})();
+
+</script>
+<script>
+// Lab workspace. Only model inputs and selected axes go in the shared URL.
+// Raw readings and pinned trials stay in this view until the student leaves it.
+globalThis.Workbench = (() => {
+  "use strict";
+  const {label,fmt,explain,series,solve,measure,parseNumber,near} = Experiments;
+  const $ = id => document.getElementById(id);
+  function mount({lab,A,get,set,stop,table}) {
+    const {inputs,outputs} = lab, state = A.state().v, esc=A.esc;
+    const validAxis = v => [0,1,2].includes(v) ? v : 0;
+    let i = validAxis(state.axisX), j = validAxis(state.axisY);
+    let pin = null, data = null, cacheKey = "", sweep, candidate, sourceTag = "";
+    const drafts = new Map();
+    const unit = () => outputs[j][1].trim();
+    const reading = n => fmt(n)+" "+unit();
+    const options = items => items.map((item,n)=>`<option value="${n}">${esc(label(item))}</option>`).join("");
+    const action = (id,text,cls="")=>`<button type="button" class="mvb ${cls}" id="${id}">${text}</button>`;
+    const lesson = explain(lab,get());
+    const views = [["steps","Worked steps"],["goal","Find a target"],["compare","Compare"],["measure","Measurements"]];
+    $("bench21").innerHTML=`
+      <section class="panel20 graph21">
+        <div class="over20">Live experiment</div>
+        <h2 id="chartTitle21"></h2>
+        <div class="pair21">
+          <label>Change<select id="input21">${options(inputs)}</select></label>
+          <label>Observe<select id="output21">${options(outputs)}</select></label>
+        </div>
+        <div id="chart20"></div>
+        <input type="range" id="cursor21" aria-label="Move along the graph">
+        <div class="reading21" id="reading21"></div>
+        <p id="trend21"></p>
+        <div class="row20">${action("pin21","Pin current trial")}${action("csv21","Export sweep CSV")}</div>
+        <details><summary>View sample table</summary><div id="data20"></div></details>
+      </section>
+      <section class="panel20 analysis21">
+        <div class="tools21" role="group" aria-label="Experiment tools">${views.map(([id,name])=>`<button type="button" data-view="${id}" aria-controls="${id}21">${name}</button>`).join("")}</div>
+        <section id="steps21">
+          <h2>How the results are calculated</h2>
+          <ol class="steps21" id="substitution21"></ol>
+          <small>Values are rounded for display. Calculations use full precision.</small>
+          <section id="prediction21">
+            <div class="over20">Make a prediction</div>
+            <p id="whatIf21"></p>
+            <div class="choices21">
+              ${action("up21","Higher")}${action("same21","Unchanged")}${action("down21","Lower")}
+            </div>
+            <p id="verdict21" role="status"></p>
+            ${action("try21","Test this change","primary")}
+          </section>
+          <details class="prompt21"><summary>${esc(lesson.question)}</summary><p>${esc(lesson.answer)}</p></details>
+        </section>
+        <section id="goal21" hidden>
+          <h2>Work backwards from a result</h2>
+          <p id="domain21"></p>
+          <label><span id="goalLabel21"></span><input id="wanted21" type="text" maxlength="35" autocomplete="off" placeholder="Enter a target"></label>
+          <div id="solution21" role="status"></div>
+          ${action("apply21","Apply setting","primary")}
+          <p>Every slider setting is checked. When several match, the closest to your current input wins.</p>
+        </section>
+        <section id="compare21" hidden>
+          <h2>Before and after</h2>
+          <p>Pin a trial, then change any parameter. The difference is the current value minus the pinned value.</p>
+          <div id="comparison21"></div>
+          ${action("restore21","Restore pinned trial")}${action("remove21","Remove pin")}
+        </section>
+        <section id="measure21" hidden>
+          <h2>Test the model with your readings</h2>
+          <p>Paste two columns without headings, up to 200 rows. Use commas or tabs. For decimal commas, separate columns with a semicolon.</p>
+          <label><span id="measureLabel21"></span><textarea id="paste21" maxlength="16000" rows="4" spellcheck="false"></textarea></label>
+          ${action("sample21","Try sample data")}${action("erase21","Clear")}
+          <div id="fit21" role="status"></div>
+          ${action("results21","Export residuals CSV")}
+          <p>Residual = reading − model. RMSE gives more weight to larger misses. MAE is the mean absolute error. Bias is the mean signed error.</p>
+          <small>Readings for this graph appear in your lab report. Export before leaving the lab. They stay out of links and backups.</small>
+        </section>
+      </section>`;
+    function select(view) {
+      for(const [id] of views) {
+        $(id+"21").hidden = id!==view;
+        document.querySelector('[data-view="'+id+'"]').setAttribute("aria-pressed", String(id===view));
+      }
+      if(view==="goal") target();
+    }
+    for(const button of $("bench21").querySelectorAll("[data-view]"))
+      button.onclick = ()=> {stop(); select(button.dataset.view);};
+    $("input21").value=i;
+    $("output21").value=j;
+    function axes() {
+      i=+ $("input21").value;
+      j=+ $("output21").value;
+      state.axisX=i;
+      state.axisY=j;
+      const [name,u,,min,max,step] = inputs[i];
+      const draft=drafts.get(i+"-"+j);
+      $("paste21").value=draft?.text||"";
+      sourceTag=draft?.tag||"";
+      $("wanted21").value="";
+      $("goalLabel21").textContent="Target · "+label(outputs[j]);
+      $("measureLabel21").textContent=label(inputs[i])+"  →  "+label(outputs[j]);
+      $("sweepLabel21").textContent="Play changes "+name.toLowerCase()+". Select another input on the graph.";
+      $("chartTitle21").textContent=outputs[j][0]+" vs "+name.toLowerCase();
+      Object.assign($("cursor21"),{min,max,step});
+      $("cursor21").setAttribute("aria-label","Graph control for "+label(inputs[i]));
+      update();
+    }
+    $("input21").onchange=$("output21").onchange=()=>{stop();axes();};
+    function change(x) {
+      const values = [...get()];
+      values[i]=x;
+      set(values);
+    }
+    $("cursor21").oninput=e=>change(+e.target.value);
+    $("chart20").onclick=e=>{
+      const svg=$("chart20").querySelector("svg");
+      if(!svg)return;
+      const pos = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      const k=Math.round((pos.x-84)/424*(sweep.rows.length-1));
+      if(sweep.rows[k])change(sweep.rows[k][0]);
+    };
+    // A prediction uses a real slider stop and keeps the other two inputs fixed.
+    let prediction;
+    function ask() {
+      const [,u,,lo,,step] = inputs[i];
+      const current=get()[i], at=Math.round((current-lo)/step), last=sweep.rows.length-1;
+      const shift=Math.max(1,Math.round(last/4));
+      const k=at+shift<=last ? at+shift : at-shift;
+      const [next,future]=sweep.rows[k], now=sweep.rows[at][1];
+      const direction = near(now,future) || fmt(now)===fmt(future) ? 0 : Math.sign(future-now);
+      prediction={next,future,now,direction};
+      $("whatIf21").textContent=`${inputs[i][0]} changes from ${current} to ${next} ${u}. What happens to ${outputs[j][0].toLowerCase()} at the displayed precision?`;
+      $("verdict21").textContent="";
+      $("try21").hidden=true;
+      for(const id of ["up21","same21","down21"]) $(id).setAttribute("aria-pressed","false");
+    }
+    for(const [id,choice] of [["up21",1],["same21",0],["down21",-1]]) {
+      $(id).onclick=()=>{
+        stop();
+        const {now,future,direction}=prediction;
+        const change=direction===0?"stays the same":direction===1?"increases":"decreases";
+        $("verdict21").textContent=(choice===direction?"Correct. ":"Check the two readings. ")+
+          outputs[j][0]+" "+change+" · "+reading(now)+" → "+reading(future)+".";
+        $("try21").hidden=false;
+        for(const key of ["up21","same21","down21"])$(key).setAttribute("aria-pressed",String(key===id));
+      };
+    }
+    $("try21").onclick=()=>{
+      if(!pin)pin=[...get()];
+      change(prediction.next);
+      $("cursor21").focus({preventScroll:true});
+      $("reading21").scrollIntoView({block:"nearest"});
+    };
+    function compare() {
+      $("restore21").hidden=$("remove21").hidden=!pin;
+      $("pin21").textContent=pin ? "Replace pin" : "Pin current trial";
+      if(!pin){$("comparison21").innerHTML="<p>No trial pinned. Use the pin button below the graph.</p>";return;}
+      const a=[...pin,...lab.run(...pin)], b=[...get(),...lab.run(...get())];
+      $("comparison21").innerHTML=table(["Quantity","Pinned","Now","Change","% change"],[...inputs,...outputs].map((item,k)=>{
+        const delta=near(a[k],b[k]) ? 0 : b[k]-a[k];
+        return [label(item),fmt(a[k]),fmt(b[k]),fmt(delta),a[k]===0?"—":fmt(100*delta/Math.abs(a[k]))+"%"];
+      }))+"<p>Percent change uses the magnitude of the pinned value. A dash means the baseline was zero.</p>";
+    }
+    $("pin21").onclick=()=>{stop();pin=[...get()];select("compare");compare();};
+    $("restore21").onclick=()=>{if(pin)set([...pin]);};
+    $("remove21").onclick=()=>{pin=null;compare();};
+    function target() {
+      const field=$("wanted21"), goal=parseNumber(field.value);
+      const [name,u]=inputs[i];
+      const apply=$("apply21"), out=$("solution21");
+      apply.disabled=true;
+      candidate=null;
+      $("domain21").textContent=`Changing ${name.toLowerCase()} gives ${fmt(sweep.low)} to ${reading(sweep.high)} with the other inputs fixed.`;
+      if(sweep.flat) {
+        out.textContent="This output stays at "+reading(sweep.low)+". Change the input or output selected on the graph.";
+        return;
+      }
+      if(!Number.isFinite(goal)) {
+        out.textContent=field.value.trim()?"Use a number in the displayed unit. Example — 2.5 or 2,5.":"";
+        return;
+      }
+      const m=solve(sweep,goal,get()[i]);
+      candidate=m.x;
+      const kind=m.exact?"Match":m.outside?"Outside the range · closest setting":"Closest slider setting";
+      out.innerHTML=`<strong>${kind}</strong><p>${esc(name)} = ${fmt(m.x)} ${esc(u)} gives ${reading(m.y)}. ${m.exact?"":"Difference from target = "+reading(m.error)+"."} ${m.count>1?m.count+" settings tie.":""}</p>`;
+      apply.disabled=m.x===get()[i];
+    }
+    $("wanted21").oninput=target;
+    $("apply21").onclick=()=>{if(candidate!==null)change(candidate);};
+    function csv(suffix,head,rows){
+      // Only static labels and computed numbers are exported, never pasted strings.
+      const header=head.map(c=>'"'+c.replaceAll('"','""')+'"').join(",");
+      const body=rows.map(row=>row.join(",")).join("\r\n");
+      A.download(lab.id+"-"+suffix+".csv","\uFEFF"+header+"\r\n"+body+"\r\n","text/csv;charset=utf-8");
+    }
+    const allLabels=[...inputs,...outputs].map(label);
+    $("csv21").onclick=()=>{
+      const v=[...get()];
+      csv("sweep",allLabels,sweep.rows.map(([x])=>{
+        v[i]=x;
+        return [...v,...lab.run(...v)];
+      }));
+    };
+    const headers=()=>[label(inputs[i]),"Observed "+label(outputs[j]),"Model","Residual"];
+    $("results21").onclick=()=>{
+      if(data)csv(sourceTag?"sample-residuals":"residuals",[...headers(),...inputs.filter((_,k)=>k!==i).map(label)],
+        data.rows.map(row=>[...row,...get().filter((_,k)=>k!==i)]));
+    };
+    function fit() {
+      data=null;
+      $("results21").hidden=true;
+      const area=$("paste21"), box=$("fit21");
+      box.textContent="";
+      area.removeAttribute("aria-invalid");
+      if(!area.value.trim())return;
+      try {
+        data=measure(lab,get(),i,j,area.value);
+        const {rmse,mae,bias,rows}=data;
+        box.innerHTML=`<p>${sourceTag}${rows.length} readings · ${esc(label(outputs[j]))}</p><div class="reading21">RMSE ${fmt(rmse)} · MAE ${fmt(mae)} · Bias ${fmt(bias)}</div>`+
+          table(headers(),rows.map(r=>r.map(fmt)));
+        $("results21").hidden=false;
+      } catch(error) {
+        area.setAttribute("aria-invalid","true");
+        box.textContent=error.message;
+      }
+    }
+    function edit(tag="") {
+      sourceTag=tag;
+      drafts.set(i+"-"+j,{text:$("paste21").value,tag});
+      fit();graph();
+    }
+    $("paste21").oninput=()=>edit(sourceTag && $("paste21").value.trim() ? "Edited sample · " : "");
+    $("erase21").onclick=()=>{$("paste21").value="";edit();};
+    $("sample21").onclick=()=>{
+      if($("paste21").value.trim()&&!confirm("Replace the current readings with a simulated dataset?"))return;
+      const n=Math.min(6,sweep.rows.length);
+      $("paste21").value=Array.from({length:n},(_,k)=>{
+        const [x,y]=sweep.rows[Math.round(k*(sweep.rows.length-1)/(n-1))];
+        const measured=lab.id==="adder"? y : y+(.02*(sweep.high-sweep.low || Math.abs(y)))*Math.sin(k*4+1);
+        return x+","+fmt(measured);
+      }).join("\n");
+      edit("Simulated sample · ");
+    };
+    function graph() {
+      const {rows,low,high,flat}=sweep, samples=data?.rows||[];
+      const [,u,,min,max]=inputs[i];
+      const a=Math.min(low,...samples.map(r=>r[1])), b=Math.max(high,...samples.map(r=>r[1]));
+      const x=n=>84+424*(n-min)/(max-min), y=n=>near(a,b)?106:185-158*(n-a)/(b-a);
+      const abs=get()[i], val=lab.run(...get())[j];
+      const short=n=>String(+n.toPrecision(4)), pt=n=>n.toFixed(2);
+      const title=esc($("chartTitle21").textContent);
+      const ticks=[0,.25,.5,.75,1];
+      const current=`${abs} ${u}  →  ${reading(val)}`;
+      const discrete=["step","count","bit","turns","teeth","bytes"].includes(inputs[i][1]);
+      const curve=discrete ? rows.map(([v,w])=>`<circle cx="${pt(x(v))}" cy="${pt(y(w))}" r="${rows.length>45?1.9:3.2}" fill="var(--accent)"/>`).join("") :
+        `<polyline points="${rows.map(([v,w])=>pt(x(v))+","+pt(y(w))).join(" ")}" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`;
+      $("chart20").innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 228" role="img" aria-label="${title}. ${esc(current)}">
+        <g fill="currentColor" font-size="13" font-family="Arial, sans-serif">
+        ${(near(a,b)?[.5]:ticks).map(t=>`<path d="M84 ${185-158*t}h424" stroke="currentColor" opacity=".2"/><text x="76" text-anchor="end" y="${190-158*t}">${short(a+t*(b-a))}</text>`).join("")}
+        ${(discrete && (rows.length%2===0) ? [0,1] : [0,.5,1]).map(t=>`<text x="${84+424*t}" y="209" text-anchor="middle">${short(min+t*(max-min))}</text>`).join("")}
+        </g>${curve}
+        <path d="M${x(abs)} 20V185" stroke="currentColor" stroke-dasharray="4 4"/>
+        <circle cx="${x(abs)}" cy="${y(val)}" r="6" stroke="var(--base)" fill="#ffab51" stroke-width="2"/>
+        ${samples.map(([v,w,m])=>`<path d="M${x(v)} ${y(w)}V${y(m)}" stroke="#c47dca"/><path transform="translate(${x(v)} ${y(w)})" d="M-4 -4L4 4M-4 4L4 -4" stroke="var(--mark21)" stroke-width="2.5"/>`).join("")}</svg>`;
+      $("cursor21").value=abs;
+      $("cursor21").setAttribute("aria-valuetext",current);
+      $("reading21").textContent=current;
+      $("trend21").textContent=(flat ? "This output stays constant for the selected input. " : "Tap the graph or move its slider to inspect a setting. ")+
+        (data ? "Crosses show "+(sourceTag?"sample":"observed")+" readings. " : "")+
+        rows.length+" settings · "+inputs.map(([n,u],k)=>k===i?"":n+" "+get()[k]+" "+u).filter(Boolean).join(" · ");
+    }
+    function update() {
+      // Moving along a curve changes the cursor, not the sweep or measurement fit.
+      const key = [i,j,...get().filter((_,k)=>k!==i)].join(",");
+      if(cacheKey!==key) {
+        cacheKey=key;
+        sweep=series(lab,get(),i,j);
+        const {rows}=sweep;
+        $("data20").innerHTML=table([label(inputs[i]),label(outputs[j])],
+          rows.filter((_,k)=>k===rows.length-1||k%Math.ceil(rows.length/10)===0).map(r=>r.map(fmt)));
+        fit();
+      }
+      const steps=explain(lab,get()).steps;
+      $("substitution21").innerHTML=steps.map(s=>`<li><b>${esc(s.title)}</b><div>${esc(s.equation)} ≈ <strong>${esc(s.result)}</strong></div></li>`).join("");
+      graph();compare();target();ask();
+    }
+    function report() {
+      return `<h2>${esc($("chartTitle21").textContent)}</h2>${$("chart20").innerHTML}<p>${esc(label(inputs[i]))} → ${esc(label(outputs[j]))} · ${esc($("reading21").textContent)}</p>
+        <h2>Worked calculations</h2><ol>${$("substitution21").innerHTML}</ol>
+        ${candidate!==null?"<h2>Design target</h2><p>"+esc(label(outputs[j]))+" · "+fmt(parseNumber($("wanted21").value))+"</p>"+$("solution21").innerHTML:""}
+        ${$("verdict21").textContent?"<h2>Prediction</h2><p>"+esc($("whatIf21").textContent)+"</p><p>"+esc($("verdict21").textContent)+"</p>":""}
+        ${pin?"<h2>Pinned comparison</h2>"+$("comparison21").innerHTML:""}
+        ${data?"<h2>Readings and residuals</h2>"+$("fit21").innerHTML:""}`;
+    }
+    select("steps");
+    axes();
+    return {update,report,x:()=>i,y:()=>j};
+  }
+  return {mount};
+})();
+
+</script>
+<script>
+// Local IPv4 arithmetic only. No network access or interface discovery.
+globalThis.Subnets = (() => {
+  "use strict";
+  const octets=n=>[24,16,8,0].map(shift=>(n>>>shift)&255);
+  const dotted=n=>octets(n).join(".");
+  const count=n=>n.toLocaleString("en-US");
+  function ip(text) {
+    const fields=text.trim().split(".");
+    if(fields.length!==4 || fields.some(s=>!/^(0|[1-9]\d{0,2})$/.test(s)||Number(s)>255))
+      throw Error("Enter four decimal numbers from 0 to 255 without leading zeros. Try 10.0.0.130.");
+    return fields.reduce((n,s)=>n*256+Number(s),0);
+  }
+  function block(n,p) {
+    if(!Number.isSafeInteger(n)||n<0||n>=2**32)throw Error("Address outside IPv4.");
+    if(!Number.isInteger(p)||p<0||p>32)throw Error("IPv4 has 32 bits. Use /0 through /32.");
+    const h=32-p,size=2**h,base=Math.floor(n/size)*size,end=base+size-1,ordinary=p<=30;
+    return {n,p,h,size,base,end,mask:2**32-size,broadcast:ordinary?end:null,
+      first:ordinary?base+1:base,last:ordinary?end-1:end,capacity:ordinary?size-2:size};
+  }
+  // Allocate largest first. Power-of-two blocks align automatically in a CIDR parent.
+  function plan(parent,text) {
+    const fields=text.split(/[,;\n]/).map(x=>x.trim());
+    if(fields.length>40||fields.some(x=>!/^[1-9]\d{0,9}$/.test(x)||+x>4294967294))
+      throw Error("Use 1 to 40 positive whole host counts, separated by commas.");
+    let cursor=parent.base;
+    const requests=fields.map((s,k)=>({id:k+1,need:+s})).sort((a,b)=>b.need-a.need);
+    return requests.map(({id,need})=>{
+      const bits=Math.max(2,Math.ceil(Math.log2(need+2)));
+      if(cursor+2**bits>parent.end+1)throw Error("Group "+id+" needs a /"+(32-bits)+
+        " block. Only "+count(parent.end+1-cursor)+" addresses remain. Try a shorter parent prefix or smaller groups.");
+      const part=block(cursor,32-bits);
+      cursor+=part.size;
+      return {...part,id,need};
+    });
+  }
+  function open({A,header,table}) {
+    const $=id=>document.getElementById(id);
+    const btn=(id,text,cls="")=>`<button type="button" id="${id}" class="mvb ${cls}">${text}</button>`;
+    const range=b=>dotted(b.first)+(b.first===b.last?"":" – "+dotted(b.last));
+    const network=b=>dotted(b.base)+"/"+b.p;
+    $("stage20").innerHTML=header("Computer engineering  /  Networking","IPv4 subnetting",
+      "Move the prefix boundary and see what happens to the address range.")+`
+      <div id="ip21">
+        <section class="panel20">
+          <div class="ipEntry21">
+            <label>IPv4 address<input id="ipAddress21" autocomplete="off" maxlength="24" inputmode="text" spellcheck="false" value="10.0.0.130"></label>
+            <label>Prefix<input type="number" id="prefix21" min="0" max="32" value="25" step="1"></label>
+            <label>Network bits<input type="range" id="maskRange21" min="0" max="32" step="1" value="25"></label>
+          </div>
+          <div class="row20" id="presets21">${[0,16,24,25,26,30,31,32].map(p=>btn("mask"+p,"/"+p)).join("")}</div>
+          <div id="ipIssue21" role="alert"></div>
+          <div id="ipBits21"></div>
+        </section>
+        <div class="split20" id="ipDetails21">
+          <section class="panel20"><h2>Read the subnet</h2><div id="ipRows21"></div>
+            <label>Is a second address in this block?<input id="peer21" value="10.0.0.45" maxlength="15" spellcheck="false"></label>
+            <div id="peerResult21" class="reading21" role="status"></div>
+          </section>
+          <section class="panel20"><h2>How to solve it on paper</h2><ol class="steps21" id="reason21"></ol>
+            <details class="prompt21"><summary>What changes from /24 to /25?</summary>
+              <p>One host bit becomes a network bit. A 256-address block splits into two blocks of 128. The last octet of 10.0.0.130 starts with a 1 in binary, so it belongs to the upper half, from .128 to .255.</p>
+            </details>
+          </section>
+        </div>
+        <section class="panel20" id="plan21">
+          <div class="over20">Design exercise</div><h2>Plan a network for several groups</h2>
+          <p>Variable-length subnet masking (VLSM) gives each group a block that fits. Start with the largest group. Include any gateway in its host count. This exercise reserves a network and a broadcast address for every LAN.</p>
+          <label><span id="parent21"></span><input id="needs21" value="50, 25, 10" maxlength="480" spellcheck="false"></label>
+          <div id="planIssue21" role="status"></div><div id="alloc21"></div>${btn("planCSV21","Download plan CSV")}
+        </section>
+        <section class="panel20">
+          <div class="over20">Practice</div><h2 id="exercise21"></h2>
+          <div class="pair21"><label>Network address<input id="answerNet21" autocomplete="off" maxlength="15" placeholder="Four octets"></label>
+          <label>Usable hosts<input id="answerHosts21" type="number" min="0" step="1"></label></div>
+          ${btn("checkNet21","Check answer","primary")}${btn("hintNet21","Hint")}${btn("nextNet21","Next question")}
+          <div id="checkMsg21" role="status"></div>
+        </section>
+        <p>Counts describe address blocks. Special-use addresses and local reservations can reduce availability. For more detail, see RFC 4632 on CIDR and RFC 3021 on point-to-point /31 links.</p>
+      </div>`;
+    let current, rows;
+    function peer(){
+      const box=$("peerResult21");
+      try {
+        const other=block(ip($("peer21").value),current.p);
+        box.textContent=(current.base===other.base?"Same block. ":"Different block. ")+
+          "The second address belongs to "+network(other)+".";
+      }catch(e){box.textContent=e.message;}
+    }
+    const cols=["Group","Needed","Subnet","Mask","First host","Last host","Broadcast","Spare hosts"];
+    function allocate() {
+      $("planCSV21").hidden=true;
+      $("alloc21").textContent="";
+      $("parent21").textContent="Host counts in "+network(current);
+      try {
+        const parts=plan(current,$("needs21").value);
+        rows=parts.map(b=>[b.id,b.need,network(b),dotted(b.mask),dotted(b.first),dotted(b.last),dotted(b.end),b.capacity-b.need]);
+        $("alloc21").innerHTML=table(cols,rows);
+        const remaining=current.end-parts.at(-1).end;
+        $("planIssue21").textContent=count(remaining)+" unallocated addresses"+(remaining?" starting at "+dotted(current.end-remaining+1):"")+".";
+        $("planCSV21").hidden=false;
+      }catch(e){$("planIssue21").textContent=e.message;}
+    }
+    $("planCSV21").onclick=()=>A.download("subnet-plan.csv",[cols,...rows].map(row=>row.join(",")).join("\r\n"),"text/csv;charset=utf-8");
+    function update() {
+      let b;
+      try {
+        const raw=$("ipAddress21").value.trim(), cidr=raw.match(/^([\d.]+)\/(\d{1,2})$/);
+        if(cidr) $("prefix21").value=cidr[2];
+        b=block(ip(cidr?cidr[1]:raw),$("prefix21").valueAsNumber);
+      }catch(e) {
+        $("ipIssue21").textContent=e.message;
+        for (const id of ["ipBits21","ipDetails21","plan21"])$(id).hidden=true;
+        return;
+      }
+      current=b;
+      $("maskRange21").value=b.p;
+      for (const id of ["ipBits21","ipDetails21","plan21"])$(id).hidden=false;
+      for (const button of $("presets21").children)button.setAttribute("aria-pressed",String(button.id==="mask"+b.p));
+      $("ipIssue21").textContent="";
+      const bits=octets(b.n).map((byte,k)=>{
+        const bin=byte.toString(2).padStart(8,"0"),m=octets(b.mask)[k],r=octets(b.base)[k];
+        return `<div><strong>${byte}</strong><div class="binary21">${[...bin].map((bit,i)=>`<span class="${k*8+i<b.p?"net21":"host21"}">${bit}</span>`).join("")}</div>
+          <small>${byte} AND ${m} = ${r}</small></div>`;
+      }).join("");
+      $("ipBits21").innerHTML=`<div class="bitKey21"><b class="net21">${b.p} network bits</b><b class="host21">${b.h} host bits</b></div>
+         <div class="octets21" dir="ltr" role="img" aria-label="${dotted(b.n)} in binary, ${b.n.toString(2).padStart(32,"0")}. First ${b.p} network bits.">${bits}</div>`;
+      const kind=b.p===32?"Single host route":b.p===31?"Point-to-point link":b.n===b.base?"Network address":b.n===b.end?"Broadcast address":"Host address";
+      $("ipRows21").innerHTML=table(["Property","Value"],[
+        ["Network",network(b)],["Subnet mask",dotted(b.mask)],["Wildcard mask",dotted(b.size-1)],["Address count",count(b.size)],
+        [b.p>=31?"Endpoints":"Usable hosts",count(b.capacity)],["Range in use",range(b)],["Broadcast",b.broadcast===null?"None":dotted(b.end)],["Your input",kind]
+      ]);
+      const index=Math.floor(b.p/8);
+      const grouping=b.p===32?"Every bit is fixed. The network is the address itself.":
+        `In octet ${index+1} the block size is 256 − ${octets(b.mask)[index]} = ${256-octets(b.mask)[index]}. Round ${octets(b.n)[index]} down to a multiple of that size to get ${octets(b.base)[index]}. Set any later octets to zero.`;
+      const steps=[
+        ["Count the host bits",`32 − ${b.p} = ${b.h}. A mask starts with ${b.p} ones followed by ${b.h} zeros, giving ${dotted(b.mask)}.`],
+        ["Find the first address",grouping],
+        ["Find the last address",`2^${b.h} = ${count(b.size)} addresses. Add ${count(b.size-1)} to ${dotted(b.base)} to reach ${dotted(b.end)}.`],
+        ["Count usable addresses",b.p===32?"A /32 identifies a single address.":b.p===31?"On a /31 point-to-point link both addresses are endpoints. There is no directed broadcast.":`Reserve the first and last addresses. ${count(b.size)} − 2 = ${count(b.capacity)} potential hosts.`]
+      ];
+      $("reason21").innerHTML=steps.map(([a,c])=>`<li><b>${a}</b><div>${c}</div></li>`).join("");
+      peer(); allocate();
+    }
+    for(const button of $("presets21").children)button.onclick=()=>{$("prefix21").value=button.id.slice(4);update();};
+    $("ipAddress21").oninput=update;
+    $("ipAddress21").onchange=e=>{
+      // Do not remove the slash while a user is still typing a two-digit prefix.
+      const m=e.target.value.trim().match(/^([\d.]+)\/(\d{1,2})$/);
+      if(m){e.target.value=m[1]; $("prefix21").value=m[2];}
+      update();
+    };
+    $("prefix21").oninput=update;
+    $("maskRange21").oninput=e=>{$("prefix21").value=e.target.value;update();};
+    $("peer21").oninput=peer;
+    $("needs21").oninput=allocate;
+    let challenge,round=0;
+    function question(){
+      const p=[26,27,20,29,23,28,18,30][round++%8];
+      challenge=block(ip("10.0.0.0")+Math.floor(Math.random()*2**24),p);
+      $("exercise21").textContent="Find the network and usable hosts for "+dotted(challenge.n)+"/"+p;
+      $("answerHosts21").value=$("answerNet21").value=$("checkMsg21").textContent="";
+    }
+    $("nextNet21").onclick=question;
+    $("hintNet21").onclick=()=>$("checkMsg21").textContent="Keep the first "+challenge.p+" bits. Zero out the last "+challenge.h+" bits. Subtract two from 2^"+challenge.h+" for the host count.";
+    $("checkNet21").onclick=()=>{
+      try {
+        const net=ip($("answerNet21").value), n=$("answerHosts21").valueAsNumber;
+        if(!Number.isInteger(n)||n<0)throw Error("Enter the host count as a whole number.");
+        $("checkMsg21").textContent=(net===challenge.base?"Correct network. ":"Check the network boundary with mask "+dotted(challenge.mask)+". ")+
+          (n===challenge.capacity?"Correct host count.":"Check the number of host bits and reserve two addresses.");
+      }catch(e){$("checkMsg21").textContent=e.message;}
+    };
+    update();question();
+  }
+  return {ip,dotted,block,plan,open};
+})();
+
+</script>
+<script>
+// Ideal DC networks. An edge is [kind, first terminal, second terminal, value].
+// Positive current goes from first to second. A source is positive at its first pin.
+globalThis.DC22 = (() => {
+  "use strict";
+  const pins = [..."ABCDEFGHIJKLMNOPQRST"];
+  const kinds = {R:"Resistor", V:"Battery", W:"Wire", S:"Switch"};
+  function position(pin) {
+    const i = pins.indexOf(pin);
+    return [i%5, Math.floor(i/5)];
+  }
+  function parts(rows) {
+    if (!Array.isArray(rows) || rows.length>31) throw Error("Choose a circuit with up to 31 branches.");
+    const seq = {R:0,V:0,S:0,W:0}, used = new Set();
+    return rows.map((row,i)=>{
+      if (!Array.isArray(row) || row.length!==4) throw Error("Invalid branch record.");
+      const [kind,a,b,value]=row;
+      if (!pins.includes(a) || !pins.includes(b) || typeof kind!=="string" || !Object.hasOwn(kinds,kind))
+        throw Error("Choose valid terminals and a component.");
+      const [x,y]=position(a), [u,v]=position(b);
+      if (Math.abs(x-u)+Math.abs(y-v)!==1) throw Error("Choose two neighboring pins horizontally or vertically.");
+      if (used.has(a+b)) throw Error("This space is occupied. Select the existing part to change it.");
+      used.add(a+b); used.add(b+a);
+      if (!Number.isFinite(value) || !(kind==="R" ? value>=1 && value<=1e6 : kind==="V" ? value>=0.1 && value<=100 :
+        kind==="S" ? value===1 || value===0 : value===0)) throw Error("Use 1 to 1,000,000 Ω or 0.1 to 100 V. Check switch and wire values.");
+      return {kind,a,b,value,i,name:kind+(++seq[kind]),link:kind==="W" || (kind==="S" && value===1),open:kind==="S" && !value};
+    });
+  }
+  // A wire run creates a junction at every crossed grid point. No hidden crossings.
+  function insert(rows,kind,a,b,value) {
+    if(!pins.includes(a)||!pins.includes(b)||a===b)throw Error("Choose two different pins.");
+    const next=rows.slice();
+    if(kind==="W"){
+      const [x,y]=position(a),[u,v]=position(b);
+      if(x!==u && y!==v) throw Error("Wires run straight. Add one run to the corner, then a second run.");
+      const delta=Math.sign(u-x)+5*Math.sign(v-y);
+      for(let i=pins.indexOf(a); pins[i]!==b;i+=delta) next.push(["W",pins[i],pins[i+delta],0]);
+    } else next.push([kind,a,b,value]);
+    parts(next);
+    return next;
+  }
+  function sample(name,...items){
+    let rows=[];
+    for (const item of items) rows=insert(rows,item[0],item[1],item[2],Number(item.slice(3)));
+    return {name,rows};
+  }
+  const examples = [
+    sample("Mixed network","VFK12","WFA","RAB100","WBC","RHM300","WCH","WCD","SDE1","RJO600","WEJ","WOT","WTP","WPK","WMR"),
+    sample("Series divider","VFK12","WFA","RAB100","WBD","RDE200","WET","WTP","WPK"),
+    sample("Parallel branches","VFK9","WFA","WAE","WCH","RHM300","WMR","WEJ","RJO600","WOT","WTP","WPK"),
+    sample("Open switch","VFK6","WFA","RAB150","WBD","SDE0","WET","WTP","WPK"),
+    sample("Bridge circuit","VFK10","WFA","WAE","RBG100","RGL200","WLQ","RDI100","RIN300","WNS","RGH50","WHI","WSP","WPK"),
+    sample("Opposing batteries","VFK12","WFA","RAB300","WBE","WEJ","VJO3","WOT","WTP","WPK"),
+    sample("Blank board")
+  ];
+
+  function sets() {
+    const parent=Object.fromEntries(pins.map(p=>[p,p]));
+    const find=p=>parent[p]===p?p:(parent[p]=find(parent[p]));
+    function join(a,b) {
+      a=find(a); b=find(b);
+      if(a===b)return false;
+      parent[b]=a;
+      return true;
+    }
+    return {find,join};
+  }
+  // Each non-tree branch closes one independent loop.
+  function forest(edges) {
+    const net=sets(), tree=Object.fromEntries(pins.map(p=>[p,[]])), loops=[];
+    function path(a,b,prev){
+      if(a===b)return [];
+      for(const step of tree[a])if(step.to!==prev){
+        const rest=path(step.to,b,a);
+        if(rest)return [step,...rest];
+      }
+    }
+    for(const e of edges){
+      if(net.join(e.a,e.b)){
+        tree[e.a].push({e,to:e.b,sign:1});
+        tree[e.b].push({e,to:e.a,sign:-1});
+      }else{
+        const steps=[{e,to:e.b,sign:1},...path(e.b,e.a)];
+        if(!steps.some(t=>t.e.kind==="R")){
+          const emf=steps.reduce((sum,t)=>sum+(t.e.kind==="V"?t.sign*t.e.value:0),0);
+          const trace=e.a+" → "+steps.map(t=>t.to).join(" → ");
+          throw Error((Math.abs(emf)>1e-10 ?
+            "Short circuit or conflicting sources. A loop has a net voltage with no resistance. " :
+            "Indeterminate current. This loop contains only ideal connections or cancelling batteries. ")+
+            trace+". Remove a link or add a series resistor.");
+        }
+        loops.push({steps,route:[e.a,...steps.map(t=>t.to)]});
+      }
+    }
+    return {net,tree,loops};
+  }
+
+  // Scaled partial pivoting. Retain each equivalent equation for the walkthrough.
+  function eliminate(matrix) {
+    const m=matrix.map(r=>r.slice()), n=m.length, history=[];
+    const record=(op,row,by,factor)=>history.push({op,row,by,factor,eq:m[row].slice()});
+    for(let k=0;k<n;k++){
+      let pivot=-1, top=0;
+      for(let r=k;r<n;r++){
+        const scale=Math.max(...m[r].slice(k,n).map(Math.abs));
+        const score=scale?Math.abs(m[r][k])/scale:0;
+        if(score>top){top=score;pivot=r;}
+      }
+      if(pivot<0||top<1e-13)throw Error("No unique numerical solution. Check sources and connections.");
+      if(k!==pivot){[m[k],m[pivot]]=[m[pivot],m[k]];record("swap",k,pivot,1);}
+      const div=m[k][k];
+      if(div!==1){
+        for(let c=k;c<=n;c++)m[k][c]/=div;
+        record("scale",k,null,div);
+      }
+      for(let r=0;r<n;r++)if(r!==k && m[r][k]!==0){
+        const factor=m[r][k];
+        for(let c=k;c<=n;c++)m[r][c]-=factor*m[k][c];
+        m[r][k]=0;
+        record("subtract",r,k,factor);
+      }
+    }
+    return {history,solution:m.map(r=>r[n])};
+  }
+
+  function solve(rows){
+    const edges=parts(rows), links=edges.filter(e=>e.link), nodes=sets();
+    const vars=edges.filter(e=>e.kind==="V"||e.kind==="R");
+    const sources=vars.filter(e=>e.kind==="V");
+    const {net,tree,loops}=forest([...links,...sources,...vars.filter(e=>e.kind==="R")]);
+    links.forEach(e=>nodes.join(e.a,e.b));
+    const all=pins.filter(p=>edges.some(e=>e.a===p||e.b===p));
+    const refs=new Map();
+    for(const p of [...sources.map(e=>e.b),...all]) if(!refs.has(net.find(p)))refs.set(net.find(p),p);
+    const groups=[...new Set(all.map(nodes.find))].map(root=>{
+      const members=all.filter(p=>nodes.find(p)===root);
+      const terms=vars.flatMap(e=>[
+        ...(members.includes(e.a)?[{e,sign:1}]:[]),
+        ...(members.includes(e.b)?[{e,sign:-1}]:[])
+      ]);
+      return {members,terms,ref:members.includes(refs.get(net.find(root)))};
+    });
+    const matrix=[];
+    for(const g of groups)if(!g.ref){
+      g.row=vars.map(e=>Number(g.members.includes(e.a))-Number(g.members.includes(e.b))).concat(0);
+      matrix.push(g.row);
+    }
+    for(const loop of loops){
+      const row=Array(vars.length+1).fill(0);
+      for(const {e,sign} of loop.steps){
+        if(e.kind==="R")row[vars.indexOf(e)]+=sign*e.value;
+        if(e.kind==="V")row[vars.length]-=sign*e.value;
+      }
+      loop.row=row;
+      matrix.push(row);
+    }
+    if(matrix.length!==vars.length)throw Error("Check circuit connectivity.");
+    const {history,solution}=eliminate(matrix);
+    const balance=Object.fromEntries(all.map(p=>[p,0]));
+    vars.forEach((e,i)=>{
+      e.current=solution[i];
+      e.drop=e.kind==="V"?e.value:e.value*e.current;
+      balance[e.a]+=e.current;balance[e.b]-=e.current;
+    });
+    // On each tree of ideal wires the current into a subtree equals its net demand.
+    function distribute(p,prev){
+      let out=balance[p];
+      for(const {e,to,sign} of tree[p])if(e.link&&to!==prev){
+        const demand=distribute(to,p);
+        out+=demand;
+        e.current=sign*demand;
+        e.drop=0;
+      }
+      return out;
+    }
+    groups.forEach(g=>distribute(g.members[0]));
+    const volts={};
+    function visit(p,prev,v){
+      volts[p]=v;
+      for(const {e,to,sign} of tree[p])if(to!==prev)visit(to,p,v-sign*e.drop);
+    }
+    for(const p of refs.values())visit(p,null,0);
+    const voltage=(a,b)=>all.includes(a)&&all.includes(b)&&net.find(a)===net.find(b)?volts[a]-volts[b]:null;
+    edges.forEach(e=>{
+      if(e.open){e.current=0;e.drop=voltage(e.a,e.b);}
+      e.power=e.drop===null?0:e.current*e.drop;
+    });
+    const sum=(steps,key)=>steps.reduce((s,t)=>s+t.sign*t.e[key],0);
+    for(const g of groups)g.error=sum(g.terms,"current");
+    for(const loop of loops)loop.error=sum(loop.steps,"drop");
+    const loss=vars.filter(e=>e.kind==="R").reduce((s,e)=>s+e.power,0);
+    const powerError=vars.reduce((s,e)=>s+e.power,0);
+    if(!Number.isFinite(loss)||loops.some(l=>Math.abs(l.error)>1e-6)||groups.some(g=>Math.abs(g.error)>1e-7))
+      throw Error("Precision limit reached. Try less extreme component values.");
+    return {edges,vars,groups,loops,matrix,solution,history,volts,voltage,loss,powerError,refs:[...refs.values()]};
+  }
+  return {pins,position,kinds,parts,insert,examples,solve};
+})();
+
+</script>
+<script>
+globalThis.CircuitLab = (() => {
+  "use strict";
+  const {kinds,pins,position,insert,examples,parts,solve}=DC22;
+  const $=id=>document.getElementById(id);
+  const magnitude=n=>Math.abs(n)<1e-12?0:+n.toPrecision(6);
+  const num=n=>String(magnitude(n)).replace(/^-/,"−");
+  const V=n=>n==null?"—":num(n)+" V";
+  const I=n=>n==null?"—":num(1000*n)+" mA";
+  const P=n=>n==null?"—":num(1000*n)+" mW";
+  const signed=xs=>xs.map((x,k)=>(x.n<0?(k?" − ":"−"):(k?" + ":""))+x.label).join("")||"0";
+  const pair=e=>e.a+" → "+e.b;
+  const desc=e=>e.kind==="V"?V(e.value):e.kind==="R"?num(e.value)+" Ω":e.kind==="S"?(e.open?"Open":"Closed"):"Wire";
+  const coord=p=>{const [x,y]=position(p);return [61+x*155,53+y*110];};
+  const colors={W:"#73e5cf",S:"#a7e789",R:"#ffd082",V:"#96bcff"};
+  const icon={
+    W:'<path d="M3 17H8L16 7H21"/><circle cx="3" cy="17" r="2"/><circle cx="21" cy="7" r="2"/>',
+    R:'<path d="M1 12H4L6 7 10 17 14 7 18 17 20 12H23"/>',
+    V:'<path d="M2 12H10M10 3V21M15 7V17M15 12H22M3 5H7M5 3V7"/>',
+    S:'<path d="M1 15H5M6 14L17 7M19 15H23"/><circle cx="6" cy="15" r="1.6"/><circle cx="18" cy="15" r="1.6"/>',
+    probe:'<circle cx="12" cy="12" r="9"/><path d="M8 8L12 17 16 8"/>',
+    select:'<path d="M5 3L20 13 13 14 9 21Z"/>'
+  };
+  const glyph=k=>`<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icon[k]}</svg>`;
+  function board(edges,{picked=-1,first,red,black,highlight,marked=[],mini=false,flow=true,solution,showV=false}={}){
+    const bg="#0c192a",wire="#70e2ce";
+    const text=(x,y,s,color,size=14)=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="600" text-anchor="middle" stroke="${bg}" stroke-width="4" paint-order="stroke">${s}</text>`;
+    const control=(key,name)=>mini?"":`role="button" tabindex="0" aria-label="${name}" ${key}`;
+    let traces="",labels="";
+    for(const e of edges){
+      const [x,y]=coord(e.a),[u,v]=coord(e.b), vertical=x===u;
+      const length=vertical?110:155, angle=vertical?(v>y?90:-90):(u>x?0:180);
+      const offset = x>600 ? -52 : 52;
+      const selected=e.i===picked&&!highlight,lit=highlight?.includes(e.i);
+      const color=colors[e.kind], dim=highlight&&!lit?"0.32":"1", center=length/2;
+      let shape="",gap=0;
+      if(e.kind==="R"){
+        gap=28;
+        shape='<path d="M-28 0h4l4 -10 8 20 8 -20 8 20 8 -20 8 20 4 -10h4"/>';
+      }else if(e.kind==="V"){
+        gap=6;
+        shape='<path d="M-6 -18V18 M6 -9V9 M-23 -16h10m-5 -5v10m31 -5h10"/>';
+      }else if(e.kind==="S"){
+        gap=21;
+        shape=`<circle cx="-21" r="4" fill="${bg}"/><circle cx="21" r="4" fill="${bg}"/><path d="M-17 0L17 ${e.open?-22:0}"/>`;
+      }
+      const pointer=flow && e.current!=null && Math.abs(e.current)>1e-12 && !e.open ?
+        `<path transform="translate(${e.kind==="W"?0:vertical?-34:-48} 0) scale(${e.current>0?1:-1} 1)" d="M-5 -5L5 0 -5 5Z" fill="#fff" stroke="#0c192a" stroke-width="1"/>`:"";
+      traces+=`<g ${control('data-edge="'+e.i+'"',e.name+" "+kinds[e.kind]+" "+pair(e)+" "+desc(e))} opacity="${dim}" transform="translate(${(x+u)/2} ${(y+v)/2})">
+        <title>${e.name} · ${desc(e)} · ${pair(e)} · ${I(e.current)}</title>
+        <g transform="rotate(${angle})" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M${-center+14} 0H${center-14}" stroke="${lit?"#45e9cc44":selected?"#ffd18629":"transparent"}" stroke-width="34" class="dcHit"/>
+          <path d="M${-center} 0H${-gap}M${gap} 0H${center}" stroke="${wire}" stroke-width="3.5"/>
+          <g stroke="${color}" stroke-width="3.4">${shape}</g>${pointer}
+        </g>
+        ${e.kind!=="W"?text(vertical?offset:0,vertical?-4:e.open?-30:-22,e.name,color,mini?19:15)+text(vertical?offset:0,vertical?15:29,desc(e),"#f0f5ff",mini?18:14):""}
+      </g>`;
+    }
+    for(const pin of pins){
+      const [x,y]=coord(pin), taken=edges.some(e=>e.a===pin||e.b===pin);
+      if(mini&&!taken)continue;
+      const volt=solution?.volts[pin];
+      const ring=first===pin?"#ffdf7b":red===pin?"#ff8088":black===pin?"#a8bfff":marked.includes(pin)?"#8affde":null;
+      labels+=`<g transform="translate(${x} ${y})" ${control('data-pin="'+pin+'"',"Pin "+pin+(volt!=null?" "+V(volt):""))}>
+        <title>${pin}${volt==null?"":" · "+V(volt)}</title>
+        <circle r="23" fill="transparent"/><circle r="${ring?17:14}" fill="${taken?"#153446":"#0f2135"}" stroke-width="${ring?3:1.6}" stroke="${ring|| (taken?"#6ecfc3":"#39516d")}" class="dcSocket"/>
+        <text text-anchor="middle" y="5" font-size="14" font-weight="700" fill="${ring||(taken?"#dcfff7":"#98aecb")}">${pin}</text>
+        ${showV&&volt!=null?text(-32,-20,V(volt),"#b6d9ff",13):""}
+      </g>`;
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 756 434" aria-label="DC circuit board" role="group" font-family="Inter, Arial, sans-serif">
+      <defs><pattern id="dots22" width="15.5" height="13.75" x="14.5" y="11.75" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.95" fill="#384f68"/></pattern></defs>
+      <rect width="756" height="434" fill="${bg}" rx="11"/><rect width="756" height="434" fill="url(#dots22)" rx="11"/>${traces}${labels}</svg>`;
+  }
+
+  function variable(e){return "I("+e.name+")";}
+  function equation(row,vars){
+    const terms=[];
+    vars.forEach((e,i)=>{
+      const n=magnitude(row[i]);
+      if(n)terms.push({n,label:(Math.abs(n)===1?"":num(Math.abs(n))+" × ")+variable(e)});
+    });
+    return signed(terms)+" = "+num(row.at(-1));
+  }
+  function sumValues(terms,key,factor){
+    return signed(terms.map(({e,sign})=>{
+      const n=magnitude(e[key]*sign*factor);
+      return {n,label:num(Math.abs(n))};
+    }));
+  }
+  const symbols=terms=>signed(terms.map(({e,sign})=>({n:sign,label:variable(e)})));
+  function lawText(item,isLoop){
+    if(isLoop){
+      const drops=item.steps.filter(t=>!t.e.link);
+      const names=signed(drops.map(({e,sign})=>({n:sign,label:e.kind==="V"?V(e.value):num(e.value)+" × "+variable(e)})));
+      return `<b>${item.route.join(" → ")}</b>
+        <p>Walk the marked loop. Add each drop in the direction of travel. Crossing a battery from − to + counts as a rise.</p>
+        <div class="dcEquation">${names} = 0</div>
+        <p>Use V = I × R, with current in amperes. Ideal wires and closed switches drop zero volts.</p>
+        <div class="dcEquation">${sumValues(drops,"drop",1)} ≈ ${num(item.error)} V</div>`;
+    }
+    return `<b>One electrical node · ${item.members.join(", ")}</b>
+      <p>Ideal wires and closed switches join these pins. Count outward reference currents as positive and inward ones as negative.</p>
+      <div class="dcEquation">${symbols(item.terms)} = 0</div>
+      <p>Substitute the signed currents. A negative current actually travels opposite to its reference arrow.</p>
+      <div class="dcEquation">${sumValues(item.terms,"current",1000)} ≈ ${num(1000*item.error)} mA</div>`;
+  }
+  function rowStep(s){
+    const row="Row "+(s.row+1),other="row "+(s.by+1);
+    return s.op==="swap"?`Swap ${other} with ${row.toLowerCase()} for a pivot.`:
+      s.op==="scale"?`Divide ${row.toLowerCase()} by ${num(s.factor)} to make the pivot 1.`:
+      `${row} ← ${row.toLowerCase()} − (${num(s.factor)}) × ${other}. This removes a current from the equation.`;
+  }
+  const outputTable=d=>d.edges.map(e=>[e.name,desc(e),pair(e),V(e.drop),I(e.current),P(e.power)]);
+  const headings=["Part","Setting","Reference","Drop","Current","Power"];
+  function report(d,table){
+    const nodes=d.groups.filter(g=>g.terms.length);
+    return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>MathVerse 22 · DC circuit report</title><style>body{max-width:850px;margin:auto;padding:24px;color:#152942;font:16px/1.5 system-ui}h2{color:#066760}svg{display:block;max-width:650px;margin:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid #ccd5de;font-size:13px}.dcEquation{color:#036760;font-weight:bold}section,tr{break-inside:avoid}.table20{overflow:auto}@media print{svg{width:75%}body{font-size:12px}}</style>
+      <body><h1>DC circuit report</h1><p>MathVerse 22 · Ideal steady-state model · ${new Date().toLocaleDateString()}</p>
+      ${board(d.edges,{mini:true})}
+      <p>White arrows show conventional current. The table uses signed references. Positive power is absorbed. A dash indicates no common voltage reference.</p>
+      ${table(headings,outputTable(d))}<h2>1. Kirchhoff’s current law</h2>
+      ${nodes.map(g=>"<section>"+lawText(g,false)+"</section>").join("")||"No active junction equations."}
+      <h2>2. Kirchhoff’s voltage law</h2>
+      ${d.loops.map(l=>"<section>"+lawText(l,true)+"</section>").join("")||"No closed conducting loop."}
+      <h2>3. Solve for branch currents</h2><p>Use amperes, ohms and volts. Omit one redundant node equation per connected network.</p>
+      <ol>${d.matrix.map(row=>"<li>"+equation(row,d.vars)+"</li>").join("")}</ol>
+      ${d.history.map((s,k)=>`<p>${k+1}. ${rowStep(s)}<br>${equation(s.eq,d.vars)}</p>`).join("")}
+      <h2>4. Verify the power balance</h2><p>Resistor dissipation ${P(d.loss)}. Net signed power ${P(d.powerError)}.</p>
+      <p>Displayed values are rounded. The solver uses unrounded values. These calculations describe ideal DC components.</p></body></html>`;
+  }
+  function feature(A){
+    let closed=true;
+    const container=$("featured22");
+    function draw(){
+      const rows=examples[0].rows.map(r=>r[0]==="S"?[...r.slice(0,3),+closed]:r);
+      const d=solve(rows);
+      container.innerHTML=`<div><div class="over20">Electrical engineering &nbsp; / &nbsp; New in 22</div>
+        <h2>Circuit laboratory</h2>
+        <p>What happens to the battery current when you disconnect the 600 Ω branch?</p>
+        <div class="dcStats"><span>Battery current <strong>${I(-d.vars[0].current)}</strong></span><span>Switch S1 <strong>${closed?"Closed":"Open"}</strong></span></div>
+        <div class="dcRow">${A.btn("go:circuit-lab?state="+encodeURIComponent(JSON.stringify({circuit:JSON.stringify(rows)})),"Open circuit lab","","primary")}
+        <button class="mvb" type="button" id="toggleHero22">${closed?"Open":"Close"} switch</button></div></div>
+        <div class="dcPreview">${board(d.edges,{mini:true})}</div>`;
+      $("toggleHero22").onclick=()=>{closed=!closed;draw();$("toggleHero22").focus({preventScroll:true});};
+    }
+    draw();
+  }
+
+  function open(A,table){
+    const state=A.state().v;
+    let rows=examples[0].rows, selected=1, tool="select", first=null, red="H",black="M";
+    let active="kcl", step=0, groupIndex=0, loopIndex=0, zoom=false,showV=false,flow=true;
+    let model, edges=[],error="",initialNote="",highlight=null,marked=[];
+    const undo=[],redo=[];
+    function decode(text){
+      const list=JSON.parse(text);
+      parts(list);
+      return list;
+    }
+    if(typeof state.circuit==="string"){
+      try{rows=decode(state.circuit);}catch{initialNote="Invalid circuit link. Loaded the mixed example.";}
+    }
+    selected=Math.max(0,rows.findIndex(e=>e[0]==="R"));
+    if(!rows.length)selected=-1;
+    const tools={select:"Select",W:"Wire",R:"Resistor",V:"Battery",S:"Switch",probe:"Probe"};
+    const btn=(id,text,cls="")=>`<button type="button" id="${id}" class="mvb ${cls}">${text}</button>`;
+    const pinOptions=pins.map(p=>"<option>"+p+"</option>").join("");
+    const tabs={kcl:"1 · Junctions",kvl:"2 · Loops",solve:"3 · Solve",check:"4 · Verify"};
+    const root=$("stage20");
+    root.innerHTML=`<div id="dc22">
+      <div class="dcTitle">
+        <div><div class="over20">Electrical engineering &nbsp; / &nbsp; Direct current</div><h1>Circuit laboratory</h1></div>
+        <div class="dcRow"><select id="examples22" aria-label="Load an example"><option value="">Load example</option>${examples.map((x,i)=>`<option value="${i}">${x.name}</option>`).join("")}</select>
+        ${btn("blank22","New circuit")}${btn("report22","Lab report","primary")}</div>
+      </div>
+      <div class="dcLayout">
+        <section class="dcCard dcMain">
+          <div class="dcTools" role="group" aria-label="Circuit tools">${Object.entries(tools).map(([k,t])=>`<button type="button" data-tool22="${k}">${glyph(k)}${t}</button>`).join("")}</div>
+          <div id="help22" role="status"></div>
+          <div id="window22"><div id="board22"></div></div>
+          <div class="dcFoot"><div class="dcRow">${btn("undo22","Undo")}${btn("redo22","Redo")}${btn("zoom22","Enlarge")}</div>
+          <div class="dcRow"><label><input type="checkbox" id="flow22" checked> Flow arrows</label><label><input type="checkbox" id="volts22"> Pin volts</label></div></div>
+          <div id="status22" role="status"></div>
+        </section>
+        <div class="dcAside">
+          <section class="dcCard dcMeter">
+            <div class="over20">Live multimeter</div>
+            <div class="dcScreen" aria-live="polite"><span>DC voltage</span><strong id="meterV22"></strong><span id="meterIName22">Current</span><strong id="meterI22"></strong></div>
+            <div class="dcProbes"><label>Red (+)<select id="red22">${pinOptions}</select></label>
+              <button id="swap22" aria-label="Swap voltage probes" class="mvb">⇄</button>
+              <label>Black (−)<select id="black22">${pinOptions}</select></label>
+            </div>
+            <div id="probeMsg22"></div>
+          </section>
+          <section class="dcCard dcInspect">
+            <div class="over20">Branch inspector</div>
+            <select id="branch22" aria-label="Select a branch for current"></select>
+            <div id="edit22"></div>
+          </section>
+        </div>
+      </div>
+      <section class="dcCard dcLesson">
+        <div class="dcTop"><h2>Kirchhoff’s laws</h2><span id="counts22"></span></div>
+        <div class="dcTabs" role="group" aria-label="Solution steps">${Object.entries(tabs).map(([k,t])=>`<button data-law22="${k}">${t}</button>`).join("")}</div>
+        <div id="lesson22"></div>
+      </section>
+      <section class="dcCard">
+        <div class="dcTop"><h2>Branch readings</h2>${btn("csv22","Export CSV")}</div>
+        <p>Current is positive from the first pin to the second. A negative value means it flows the other way. A negative power means the part supplies energy.</p>
+        <div id="readings22"></div>
+      </section>
+      <section class="dcCard">
+        <h2>Build your own circuit</h2>
+        <ol><li>Choose <b>New circuit</b>. Select <b>Battery</b> and tap F, then K. The first pin is positive.</li>
+        <li>Choose <b>Resistor</b> and connect A to B. Use the inspector to set 300 Ω.</li>
+        <li>Choose <b>Wire</b>. Connect F to A, B to L, then L to K. Each crossed pin becomes a junction.</li>
+        <li>Select the resistor. A 12 V battery gives 40 mA. Double the resistance and predict the new current. Tap <b>Probe</b> and pick two pins for the voltage difference.</li></ol>
+        <p>These are ideal steady-state DC calculations. The voltmeter draws no current. The current display reads the selected branch without altering its resistance. Each separate network has its own zero reference. Use the bookmark in the top bar to save a circuit in this browser.</p>
+        <div class="dcRow">${btn("export22","Save circuit file")}${btn("import22","Load circuit file")}<input type="file" accept=".json" hidden id="file22"></div>
+        <div role="status" id="fileMsg22"></div>
+      </section></div>`;
+    const lab=$("dc22");
+    function help(msg){
+      const tips={select:"Select any part to edit it and read its current. Pick a tool to build.",
+        W:"Pick two pins in one row or column. Wires connect every pin in between.",
+        V:"Select the positive pin, then a neighboring negative pin. Starts at 12 V.",
+        S:"Pick two neighboring pins. Select the switch to open or close it.",
+        R:"Pick two neighboring pins. Change the resistance in the inspector.",
+        probe:"Pick the red (+) pin first, then the black (−) pin."};
+      $("help22").textContent=msg || (first?first+" selected. Pick the second pin or tap "+first+" to cancel.":tips[tool]);
+    }
+    function renderBoard(){
+      $("board22").innerHTML=board(edges,{picked:selected,first,red,black,highlight,marked,flow,showV,solution:model});
+    }
+    function meter(){
+      $("red22").value=red;$("black22").value=black;
+      const reading=model?.voltage(red,black);
+      $("meterV22").textContent=V(reading);
+      const e=edges[selected];
+      $("meterIName22").textContent=e?e.name+" · "+pair(e):"Branch current";
+      $("meterI22").textContent=I(e?.current);
+      $("probeMsg22").textContent=error?"Fix the circuit to read the meters.":reading==null?
+        "Choose two connected pins on the same network.":`V(${red}) − V(${black}) = ${V(reading)}`;
+    }
+    function inspector(){
+      const e=edges[selected],sel=$("branch22");
+      sel.disabled=!edges.length;
+      sel.innerHTML=edges.length?edges.map(t=>`<option value="${t.i}">${t.name} · ${kinds[t.kind]} · ${pair(t)}</option>`).join(""):"<option>No branches</option>";
+      sel.value=selected;
+      if(!e){$("edit22").innerHTML="<p>Choose a component above the board and pick two adjacent pins.</p>";return;}
+      const adjustable=e.kind==="R"||e.kind==="V", isR=e.kind==="R";
+      $("edit22").innerHTML=`${adjustable?`<label for="value22">${isR?"Resistance (Ω)":"Voltage (V)"}</label>
+        <div class="dcRow"><input id="value22" type="text" inputmode="decimal" maxlength="24" value="${e.value}">${btn("apply22","Apply")}</div>
+        <input type="range" id="range22" aria-label="${isR?"Resistance, logarithmic scale":"Battery voltage"}" min="${isR?0:0.1}" max="${isR?6:100}" step="${isR?0.001:0.1}" value="${isR?Math.log10(e.value):e.value}">
+        <small>${isR?"1 Ω to 1 MΩ · logarithmic slider":"0.1 to 100 V · first pin is positive"}</small>`:
+        e.kind==="S"?btn("switch22",e.open?"Close switch":"Open switch","primary"):"<p>Ideal wire · zero resistance</p>"}
+        <div id="editMsg22" role="alert"></div>
+        <div class="dcRow">${btn("flip22",e.kind==="V"?"Flip polarity":"Reverse reference")}${btn("remove22","Remove")}</div>`;
+      $("flip22").onclick=()=>replace([e.kind,e.b,e.a,rows[selected][3]]);
+      $("remove22").onclick=()=>commit(rows.filter((_,k)=>k!==selected),Math.min(selected,rows.length-2));
+      if($("switch22"))$("switch22").onclick=()=>replace(["S",e.a,e.b,+e.open]);
+      if(!adjustable)return;
+      const field=$("value22");
+      function apply(){
+        const value=Experiments.parseNumber(field.value);
+        if(!Number.isFinite(value)||(isR?(value<1||value>1e6):(value<.1||value>100))){
+          $("editMsg22").textContent=isR?"Enter 1 to 1,000,000 in ohms.":"Enter 0.1 to 100 in volts.";
+          return;
+        }
+        replace([e.kind,e.a,e.b,value]);
+      }
+      field.onkeydown=ev=>{if(ev.key==="Enter")apply();};
+      $("apply22").onclick=apply;
+      let started=false;
+      $("range22").oninput=ev=>{
+        if(!started){push();started=true;}
+        const v=isR?+Math.pow(10,+ev.target.value).toPrecision(4):+ev.target.value;
+        field.value=v;
+        $("editMsg22").textContent="";
+        rows=rows.map((r,k)=>k===selected?[e.kind,e.a,e.b,v]:r);
+        resetLesson(); render(true);
+      };
+      $("range22").onchange=()=>{started=false;};
+    }
+    function resetLesson(){
+      groupIndex=0;loopIndex=0;step=0;marked=[];highlight=null;
+    }
+    function lesson(){
+      const host=$("lesson22");
+      for(const b of lab.querySelectorAll("[data-law22]"))b.setAttribute("aria-pressed",String(b.dataset.law22===active));
+      $("counts22").textContent="";
+      if(!model||!model.vars.length){
+        host.textContent=error||"Add a battery and a resistor. Close the path with wires to start a calculation.";
+        return;
+      }
+      const d=model;
+      const groups=d.groups.filter(g=>g.terms.length).sort((a,b)=>b.terms.length-a.terms.length);
+      $("counts22").textContent=`${groups.length} electrical node${groups.length===1?"":"s"} · ${d.loops.length} independent loop${d.loops.length===1?"":"s"}`;
+      const next=(key,name)=>`<button class="mvb primary" data-next22="${key}">${name}</button>`;
+      if(active==="kcl"||active==="kvl"){
+        const loop=active==="kvl", items=loop?d.loops:groups, index=loop?loopIndex:groupIndex, item=items[index];
+        if(!item){
+          host.innerHTML="<p>No closed conducting loop. Close a switch or complete the return path to the battery. Current through an open switch is zero.</p>"+next("solve","Solve the equations");
+        }else{
+          const options=items.map((o,k)=>`<option value="${k}" ${k===index?"selected":""}>${loop?"Loop "+(k+1)+" · "+o.route.join(" → "):"Node "+o.members.join(", ")}</option>`).join("");
+          host.innerHTML=`<div class="dcLaw"><div>
+            <h3>${loop?"KVL · Voltage around a loop":"KCL · Current at a junction"}</h3>
+            <p>${loop?"A complete trip returns to the starting potential. The signed voltage drops add to zero.":"Charge does not accumulate at a junction. The total current entering equals the total leaving."}</p>
+            <select id="pickLaw22" aria-label="${loop?"Choose loop":"Choose junction"}">${options}</select>
+            <div class="dcRow">${btn("trace22","Trace on board")}${loop?next("solve","Solve the equations"):next("kvl","Explore voltage")}</div>
+          </div><div>${lawText(item,loop)}</div></div>`;
+          $("pickLaw22").onchange=e=>{
+            if(loop)loopIndex=+e.target.value;else groupIndex=+e.target.value;
+            highlight=null;marked=[];lesson();renderBoard();
+          };
+          $("trace22").onclick=()=>{
+            marked=loop?item.route:item.members;
+            highlight=loop?item.steps.map(t=>t.e.i):edges.filter(e=>!e.open&&(marked.includes(e.a)||marked.includes(e.b))).map(e=>e.i);
+            renderBoard();help("Highlighted on the board. Select any tool or part to clear the trace.");
+            $("window22").scrollIntoView({block:"center"});
+          };
+        }
+      }else if(active==="solve"){
+        const s=d.history[step], inputs=d.matrix.map((row,i)=>`<li>${equation(row,d.vars)}</li>`).join("");
+        const junctionCount=d.matrix.length-d.loops.length;
+        host.innerHTML=`<div class="dcLaw"><div><h3>Build the equations</h3>
+          <p>Use one unknown current per battery and resistor. Combine joined pins and omit one redundant KCL equation per connected network.</p>
+          <p>${junctionCount} junction equations followed by ${d.loops.length} loop equations. Read currents in A and resistance in Ω.</p>
+          <ol class="dcMath">${inputs}</ol></div><div>
+          ${s?`<h3>Eliminate a variable · ${step+1} of ${d.history.length}</h3><p>${rowStep(s)}</p>
+          <div class="dcEquation">Row ${s.row+1} · ${equation(s.eq,d.vars)}</div>`:"<h3>Currents isolated</h3>"}
+          <details><summary>Show the current system</summary><ol class="dcMath">${systemAt(d,step).map(row=>`<li>${equation(row,d.vars)}</li>`).join("")}</ol></details>
+          <div class="dcRow">${btn("prev22","Previous")}${btn("next22","Next step","primary")}${btn("last22","Final values")}</div>
+          ${s?"":`<p>${d.vars.map(e=>variable(e)+" = "+I(e.current)).join(" · ")}</p>${next("check","Check power and signs")}`}</div></div>`;
+        $("prev22").disabled=step===0;
+        $("last22").disabled=$("next22").disabled=!s;
+        $("prev22").onclick=()=>{step--;lesson();};
+        $("next22").onclick=()=>{step++;lesson();};
+        $("last22").onclick=()=>{step=d.history.length;lesson();};
+      }else{
+        const residual=Math.max(0,...d.loops.map(l=>Math.abs(l.error)));
+        const source=d.vars.filter(e=>e.kind==="V");
+        const dissipated=d.vars.filter(e=>e.kind==="R");
+        const power=source.reduce((s,e)=>s-e.power,0);
+        host.innerHTML=`<div class="dcLaw"><div><h3>Ohm’s law · V = IR</h3>
+          <p>For each resistor, multiply the signed current in amperes by resistance in ohms.</p>
+          ${dissipated.map(e=>`<div class="dcEquation">${e.name} · ${num(e.current)} × ${e.value} ≈ ${V(e.drop)}</div>`).join("")||"Add a resistor to check Ohm’s law."}</div>
+          <div><h3>Conservation of energy</h3><p>Power is voltage drop times current. Subtract any power absorbed by a charging battery.</p>
+          <div class="dcEquation">Net source output · ${P(power)}<br>Resistors · ${P(d.loss)}</div>
+          <p>Largest loop imbalance ${V(residual)}. Largest junction imbalance ${I(Math.max(0,...groups.map(g=>Math.abs(g.error))))}. Displayed numbers are rounded.</p>
+          <p>Reference pins at 0 V · ${d.refs.join(", ")}</p>${next("kcl","Review junctions")}</div></div>`;
+      }
+      host.querySelectorAll("[data-next22]").forEach(b=>b.onclick=()=>chooseLaw(b.dataset.next22));
+    }
+    function systemAt(d,k){
+      const m=d.matrix.slice();
+      for(const s of d.history.slice(0,k+1)){
+        if(s.op==="swap")m[s.by]=m[s.row];
+        m[s.row]=s.eq;
+      }
+      return m;
+    }
+    function chooseLaw(k){active=k;highlight=null;marked=[];renderBoard();lesson();help();}
+
+
+    function render(keepInspector=false){
+      state.circuit=JSON.stringify(rows);
+      error="";model=null;
+      try{model=solve(rows);edges=model.edges;}
+      catch(e){error=e.message;edges=parts(rows);}
+      const source=edges.some(e=>e.kind==="V");
+      const status=$("status22");
+      status.classList.toggle("problem22",!!error);
+      status.textContent=error||(!rows.length?"Blank board · Try the guided build below.":!source?"No battery connected. Add a source to drive current.":!model.loops.length?"Open circuit · No closed path. Branch currents are zero.":
+        `${model.loops.length} independent loop${model.loops.length===1?"":"s"} · Resistors dissipate ${P(model.loss)} · Reference ${model.refs.join(", ")} at 0 V`);
+      $("report22").disabled=$("csv22").disabled=!model||!edges.length;
+      $("undo22").disabled=!undo.length;$("redo22").disabled=!redo.length;
+      $("readings22").innerHTML=model&&edges.length?table(headings,outputTable(model)):"";
+      if(!keepInspector)inspector();
+      meter();renderBoard();lesson();
+    }
+    function choose(k){
+      tool=k; first=null;highlight=null;marked=[];
+      lab.querySelectorAll("[data-tool22]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tool22===tool)));
+      help();renderBoard();
+    }
+    function push(){
+      undo.push({rows,selected}); if(undo.length>80)undo.shift(); redo.length=0;
+    }
+    function commit(next,sel,history=true){
+      parts(next);
+      if(history)push();
+      rows=next;selected=sel;
+      first=null;resetLesson();help();render();
+    }
+    function replace(row){commit(rows.map((r,k)=>k===selected?row:r),selected);}
+    function load(next){
+      choose("select");
+      const pos=next.length?Math.max(0,next.findIndex(e=>e[0]==="R")):-1;
+      red=next[pos]?.[1]||"A";black=next[pos]?.[2]||"B";
+      commit(next,pos);
+    }
+    function travel(from,to){
+      if(!from.length)return;
+      to.push({rows,selected});
+      const entry=from.pop();
+      commit(entry.rows,entry.selected,false);
+    }
+    function select(index){
+      selected=index;
+      const e=edges[index];
+      red=e.a;black=e.b;
+      choose("select");inspector();meter();renderBoard();
+    }
+    function hit(pin){
+      if(pin===first){first=null;help();renderBoard();return;}
+      if(tool==="select"){choose("probe");}
+      if(!first){
+        first=pin;
+        if(tool==="probe")red=pin;
+        help();renderBoard();meter();return;
+      }
+      if(tool==="probe"){
+        black=pin;first=null;meter();renderBoard();help();return;
+      }
+      try{
+        const list=insert(rows,tool,first,pin,{R:100,V:12,S:1,W:0}[tool]);
+        red=first;black=pin;
+        commit(list,list.length-1);
+      }catch(e){help(e.message+" Pick another pin or cancel the first.");}
+    }
+    function activate(ev){
+      const el=ev.target.closest("[data-edge],[data-pin]");
+      if(!el)return;
+      if(el.dataset.pin)hit(el.dataset.pin);
+      else select(+el.dataset.edge);
+      if(ev.type==="keydown"){
+        const q=el.dataset.pin?'[data-pin="'+el.dataset.pin+'"]':'[data-edge="'+el.dataset.edge+'"]';
+        $("board22").querySelector(q)?.focus({preventScroll:true});
+      }
+    }
+    $("board22").onclick=activate;
+    $("board22").onkeydown=e=>{
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();activate(e);}
+      if(e.key==="Escape")choose("select");
+    };
+    lab.querySelectorAll("[data-tool22]").forEach(b=>b.onclick=()=>choose(b.dataset.tool22));
+    lab.querySelectorAll("[data-law22]").forEach(b=>b.onclick=()=>chooseLaw(b.dataset.law22));
+    $("branch22").onchange=e=>select(+e.target.value);
+    $("undo22").onclick=()=>travel(undo,redo);
+    $("redo22").onclick=()=>travel(redo,undo);
+    $("blank22").onclick=()=>{load([]);choose("V");};
+    $("examples22").onchange=e=>{
+      if(e.target.value==="")return;
+      const item=examples[+e.target.value];e.target.value="";
+      load(item.rows);if(!item.rows.length)choose("V");
+    };
+    $("flow22").onchange=e=>{flow=e.target.checked;renderBoard();};
+    $("volts22").onchange=e=>{showV=e.target.checked;renderBoard();};
+    $("zoom22").onclick=()=>{
+      zoom=!zoom;$("board22").classList.toggle("enlarge22",zoom);
+      $("zoom22").textContent=zoom?"Fit board":"Enlarge";
+    };
+    function probes(a,b){red=a;black=b;first=null;meter();renderBoard();help();}
+    $("swap22").onclick=()=>probes(black,red);
+    $("red22").onchange=e=>probes(e.target.value,black);
+    $("black22").onchange=e=>probes(red,e.target.value);
+    function printReport(){if(model&&edges.length)A.download("MathVerse-DC-report.html",report(model,table),"text/html");}
+    $("report22").onclick=printReport;
+    $("csv22").onclick=()=>{
+      if(!model)return;
+      const fields=["Part","First pin","Second pin","Value","Unit","Voltage drop (V)","Current (A)","Power absorbed (W)"];
+      const csv=model.edges.map(e=>[e.name,e.a,e.b,e.value,{R:"ohm",S:"1=closed",V:"V",W:"ohm"}[e.kind],e.drop,e.current,e.power].join(","));
+      A.download("MathVerse-branches.csv",[fields.join(","),...csv].join("\r\n"),"text/csv");
+    };
+    $("export22").onclick=()=>A.download("MathVerse-circuit.json",JSON.stringify({format:"MathVerse DC 1",rows},null,2),"application/json");
+    $("import22").onclick=()=>$("file22").click();
+    $("file22").onchange=async e=>{
+      const file=e.target.files[0];if(!file)return;
+      e.target.value="";
+      try{
+        if(file.size>32000)throw Error();
+        const data=JSON.parse(await file.text());
+        if(data?.format!=="MathVerse DC 1")throw Error();
+        const next=decode(JSON.stringify(data.rows));
+        if(!lab.isConnected)return;
+        load(next);
+        $("fileMsg22").textContent="Circuit loaded.";
+        lab.scrollIntoView({block:"start"});
+      }catch{if(lab.isConnected)$("fileMsg22").textContent="Choose a valid MathVerse circuit JSON file under 32 KB.";}
+    };
+    if(rows.length){
+      const e=rows[selected]; red=e[1];black=e[2];
+    }
+    render();choose("select");help(initialNote);
+    return {printReport};
+  }
+  return {open,feature,board};
+})();
+
+</script>
+<script>
 globalThis.MV20 = (() => {
   const { dept, labs, byId } = Engineering;
   const $ = (id) => document.getElementById(id),
-    fmt = (x) => (Math.abs(x) < 1e-12 ? "0" : String(+x.toPrecision(6))),
+    fmt = (x) => String(+x.toPrecision(6)),
     esc = (x) => A.esc(x),
     labNow = () => byId[A.state().key];
   let A,
@@ -11102,6 +12799,8 @@ globalThis.MV20 = (() => {
     selection = -1,
     current,
     values,
+    bench,
+    circuits,
     cam,
     quiz,
     tick,
@@ -11153,6 +12852,44 @@ globalThis.MV20 = (() => {
     "Math keyboard": ["ریاضی کی بورڈ", "Teclado matemático", "لوحة الرياضيات"],
     Workspace: ["کام کی جگہ", "Espacio de trabajo", "مساحة العمل"],
     Search: ["تلاش", "Buscar", "بحث"],
+    "How the results are calculated": ["نتائج کا حساب کیسے لگایا گیا؟", "Cómo se calculan los resultados", "كيف تُحسب النتائج"],
+    "Change": ["تبدیل کریں", "Variar", "تغيير"],
+    "Observe": ["مشاہدہ کریں", "Observar", "ملاحظة"],
+    "Before and after": ["پہلے اور بعد میں", "Antes y después", "قبل وبعد"],
+    "Work backwards from a result": ["مطلوبہ نتیجے سے آغاز کریں", "Partir de un resultado", "ابدأ من النتيجة المطلوبة"],
+    "Live experiment": ["عملی تجربہ", "Experimento en vivo", "تجربة مباشرة"],
+    "Values are rounded for display. Calculations use full precision.": [
+      "آسانی کے لیے نتائج کو مختصر دکھایا گیا ہے۔ حساب میں مکمل قدر استعمال ہوتی ہے۔",
+      "Los valores se redondean al mostrarlos. El cálculo mantiene toda la precisión.",
+      "تُقرّب القيم عند العرض فقط وتستخدم الحسابات الدقة الكاملة."
+    ],
+    "Make a prediction": ["پہلے اندازہ لگائیں", "Haz una predicción", "توقع النتيجة"],
+    "Higher": ["زیادہ", "Mayor", "أعلى"],
+    "Lower": ["کم", "Menor", "أقل"],
+    "Unchanged": ["کوئی تبدیلی نہیں", "Sin cambio", "دون تغيير"],
+    "Test this change": ["تبدیلی آزمائیں", "Probar cambio", "اختبر التغيير"],
+    "Try sample data": ["نمونہ ڈیٹا آزمائیں", "Probar ejemplo", "جرّب بيانات نموذجية"],
+    "Export residuals CSV": ["فرق کی فائل", "Exportar residuos CSV", "تصدير الفروق CSV"],
+    "Restore pinned trial": ["محفوظ تجربہ بحال کریں", "Restaurar ensayo", "استعادة التجربة المثبتة"],
+    "Remove pin": ["ہٹائیں", "Quitar referencia", "إلغاء التثبيت"],
+    "Replace pin": ["تجربہ تبدیل کریں", "Reemplazar referencia", "استبدال التجربة"],
+    "Worked steps": ["حل کے مراحل", "Pasos", "خطوات الحل"],
+    "Find a target": ["ہدف تلاش کریں", "Buscar objetivo", "هدف"],
+    Compare: ["موازنہ", "Comparar", "مقارنة"],
+    Measurements: ["پیمائشیں", "Mediciones", "القياسات"],
+    "Pin current trial": ["تجربہ محفوظ کریں", "Fijar ensayo", "تثبيت التجربة"],
+    "Export sweep CSV": ["CSV ڈاؤن لوڈ", "Exportar CSV", "تصدير CSV"],
+    "Apply setting": ["لاگو کریں", "Aplicar", "تطبيق"],
+    "Circuit laboratory": ["سرکٹ لیبارٹری", "Laboratorio de circuitos", "مختبر الدوائر"],
+    "Open circuit lab": ["سرکٹ لیب کھولیں", "Abrir laboratorio", "افتح المختبر"],
+    "New circuit": ["نیا سرکٹ", "Nuevo circuito", "دائرة جديدة"],
+    "Live multimeter": ["ملٹی میٹر", "Multímetro", "مقياس متعدد"],
+    "Resistor": ["مزاحمت", "Resistencia", "مقاومة"],
+    "Battery": ["بیٹری", "Batería", "بطارية"],
+    "Wire": ["تار", "Cable", "سلك"],
+    "Switch": ["سوئچ", "Interruptor", "مفتاح"],
+    "Probe": ["پروب", "Sonda", "مسبار"],
+    "IPv4 subnetting": ["آئی پی سب نیٹنگ", "Subredes IPv4", "شبكات IPv4 الفرعية"],
     "Lab guide": ["لیب گائیڈ", "Guía", "دليل المختبر"],
   };
   dept.forEach(([name, , col, ...t]) => (translations[name] = t));
@@ -11221,13 +12958,17 @@ globalThis.MV20 = (() => {
       Object.assign(A.labs[key], { modern: true, private: priv });
     };
     register("departments", "Engineering labs", "Choose a discipline, then open an experiment.");
+    register("circuit-lab","Circuit laboratory","Wire a DC network and solve Kirchhoff’s current and voltage laws.",false);
+    A.labs["circuit-lab"].tags="Kirchhoff KCL KVL Ohm battery resistor multimeter switch circuit electricity voltage current wires branch engineering";
+    register("subnets", "IPv4 subnetting", "Calculate a network, inspect its bits and plan subnets with VLSM.");
+    Object.assign(A.labs.subnets,{tags:"IP address CIDR prefix mask broadcast computer networks host bits VLSM networking"});
     register("roadmap", "Learning path", "Choose a department and solve a new question at each level.");
     register("sheets", "Formula sheets", "Download the equations and the units for an entire department.");
     register("classroom", "Classroom", "Share a lab challenge and review submitted work.");
     register("account", "Account & backups", "Back up your work before switching browsers.");
     for (const l of labs) {
       register(l.id, l.title, l.note, false);
-      A.labs[l.id].tags = [...dept[l.d], l.formula, l.prior, l.note].join(" ");
+      A.labs[l.id].tags = [...dept[l.d], l.formula, l.prior, l.note, ...l.inputs.map(x=>x[0]), ...l.outputs.map(x=>x[0])].join(" ");
     }
     Calc20.setup(A);
     Campus20.init(A, { draw: show, link, labNow, context });
@@ -11260,6 +13001,8 @@ globalThis.MV20 = (() => {
       navLink("departments", "Engineering labs", "cube") +
       A.btn("calc20", "Calculator", "solve") +
       navLink("roadmap", "Learning path", "bars") +
+      navLink("circuit-lab","Circuit laboratory","bolt") +
+      navLink("subnets", "IPv4 subnetting", "graph") +
       navLink("sheets", "Formula sheets", "book") +
       navLink("classroom", "Classroom", "quiz")
     );
@@ -11288,6 +13031,10 @@ globalThis.MV20 = (() => {
       A.go("account");
       return true;
     }
+    if (cmd === "export" && A.state().key==="circuit-lab") {
+      circuits?.printReport();
+      return true;
+    }
     if (cmd === "export" && labNow()) {
       report();
       return true;
@@ -11307,6 +13054,8 @@ globalThis.MV20 = (() => {
     exitFocus();
     Calc20.close();
     current = null;
+    bench = null;
+    circuits = null;
     quiz = null;
     $("work").classList.remove("platform20");
     $("work").removeAttribute("data-key");
@@ -11333,7 +13082,7 @@ globalThis.MV20 = (() => {
       $("canvas14")?.prepend(extra);
     }
     const title = $("rail").querySelector(".mbrand");
-    if (!title.querySelector("small")) title.insertAdjacentHTML("beforeend", "<small>20</small>");
+    if (!title.querySelector("small")) title.insertAdjacentHTML("beforeend", "<small>22</small>");
     translate();
   }
   function show() {
@@ -11344,6 +13093,8 @@ globalThis.MV20 = (() => {
     root.scrollTop = 0;
     if (key === "departments") catalog();
     else if (key === "roadmap") roadmap();
+    else if (key === "circuit-lab") circuits=CircuitLab.open(A,table);
+    else if (key === "subnets") Subnets.open({A,header,table});
     else if (key === "sheets") sheets();
     else if (labNow()) labpage(labNow());
     else Campus20.display(key);
@@ -11363,14 +13114,13 @@ globalThis.MV20 = (() => {
       header(
         "MathVerse  /  Lab library",
         "Engineering labs",
-        "8 departments &nbsp;·&nbsp; 32 interactive experiments",
+        "8 departments &nbsp;·&nbsp; 32 experiments &nbsp;·&nbsp; Worked calculations and practice",
       ) +
-      (selection < 0
-        ? '<section class="hero20"><div class="heroCopy"><div class="over20"><i></i> Featured experiment &nbsp; / &nbsp; Robotics</div><h2>Robotic arm</h2><p>Set the joint angles and predict where the gripper will land. Compare your answer with the live 3D model.</p><div>' +
-          link("arm", "Open lab " + A.ic("next"), "primary") +
-          link("roadmap", "Learning path") +
-          '</div></div><div id="hero20" aria-label="Robotic arm. Drag to rotate or use arrow keys." tabindex="0" role="group"></div><span class="orbitHint">↔ &nbsp; Drag to orbit</span></section>'
-        : "") +
+      (selection < 0 ? '<section id="featured22"></section>' : "") +
+      (selection === 0 ? link("circuit-lab","Circuit laboratory","primary") : "") +
+      (selection < 0 ? '<div class="launch21">' +
+          [["beam?state=%7B%22axisY%22%3A2%7D","Civil","Calculate beam deflection"],["subnets","Networking","Split an IPv4 network"],["precision","Machine learning","Compare precision and recall"]].map(([id,field,task])=>
+            '<button data-do="go:'+id+'"><small>'+field+'</small><strong>'+task+'</strong></button>').join("")+'</div>' : "") +
       '<div class="section20"><h2>' +
       (selection < 0 ? "Departments" : localized(dept[selection][0])) +
       "</h2>" +
@@ -11404,19 +13154,34 @@ globalThis.MV20 = (() => {
             .join("") +
           "</div>"
         : choices(selection) + cards(labs.filter((l) => l.d === selection))) +
+      (selection < 0
+        ? '<section class="hero20 robot22"><div class="heroCopy"><div class="over20"><i></i> Featured experiment &nbsp; / &nbsp; Robotics</div><h2>Robotic arm</h2><p>Bend the elbow. How high can you lift the gripper with the shoulder fixed at 58°?</p><label class="heroRange21" for="angle21"><span id="elbow21"></span><strong id="height21"></strong><input id="angle21" type="range" min="-98" max="-38" step="1" value="-68" aria-label="Elbow angle in degrees"></label><div>' +
+          link("arm?state=%7B%22axisX%22%3A1%7D", "Open lab", "primary") +
+          link("roadmap", "Learning path") +
+          '</div></div><div id="hero20" aria-label="Robotic arm. Drag to rotate or use arrow keys." tabindex="0" role="group"></div><span class="orbitHint">↔ &nbsp; Drag to orbit</span></section>'
+        : "") +
       '<section id="all20" class="section20"><h2>' +
       (selection < 0 ? "All experiments" : "Continue learning") +
       "</h2>" +
       link("sheets", "Formula sheets") +
       "</section>" +
       (selection < 0 ? cards(labs) : cards(labs.filter((l) => l.d === (selection + 1) % 8)));
+    if ($("featured22")) CircuitLab.feature(A);
     if ($("hero20")) {
       const arm = byId.arm,
         view = { yaw: -0.59, pitch: 0.36, zoom: 1.14 };
       const paint = () => {
-        $("hero20").innerHTML = model(arm, view, false);
+        const angle = +$("angle21").value, params=[58,angle,32];
+        $("hero20").innerHTML = Scene20(arm, params, view, false);
+        $("elbow21").textContent = "Elbow "+angle+"°";
+        $("height21").textContent = "Height "+arm.run(...params)[0].toFixed(1)+" cm";
       };
       paint();
+      $("angle21").oninput = () => {
+        paint();
+        $("stage20").querySelector(".heroCopy .primary").dataset.do = "go:arm?state=" +
+          encodeURIComponent(JSON.stringify({p1:+$("angle21").value,axisX:1}));
+      };
       wireOrbit($("hero20"), view, paint);
     }
   }
@@ -11649,29 +13414,18 @@ globalThis.MV20 = (() => {
       '<div class="row20">' +
       b("sweep", A.ic("play") + " Play", "primary") +
       b("record", "Record trial") +
-      "</div><p>Play sweeps " +
-      l.inputs[0][0].toLowerCase() +
-      ". Geometry is illustrative. Use the readings for measurements.</p>" +
-      b("send", "Send result to calculator") +
-      "</section></div>" +
-      '<div class="split20"><section class="panel20"><h2>Lab guide</h2><div class="formula20">' +
+      '</div><p id="sweepLabel21"></p>' +
+      b("send", "Send graph output to calculator") +
+      '</section></div><div class="split20" id="bench21"></div>' +
+      '<section class="panel20"><h2>Lab guide</h2><div class="formula20">' +
       l.formula +
       "</div><p>" +
       l.note +
-      "</p><p><b>Experiment</b> Predict the change in " +
-      l.outputs[0][0].toLowerCase() +
-      " when " +
-      l.inputs[0][0].toLowerCase() +
-      " increases. Record two trials and explain the difference.</p>" +
+      " The drawing is illustrative. Use the numerical results for comparisons.</p>" +
       b("tutor", "Study tutor") +
       " " +
       link("sheets", "Formula sheets") +
       "</section>" +
-      '<section class="panel20"><h2>' +
-      l.outputs[0][0] +
-      " vs " +
-      l.inputs[0][0].toLowerCase() +
-      '</h2><div id="chart20"></div><details><summary>View sample table</summary><div id="data20"></div></details></section></div>' +
       '<section class="panel20"><h2>Observations</h2><div id="record20"></div><label>Prediction and conclusion<textarea rows="3" id="reflection20" maxlength="1600">' +
       esc(A.read("reflections20", {})[l.id] || "") +
       '</textarea></label><div class="row20">' +
@@ -11706,6 +13460,10 @@ globalThis.MV20 = (() => {
     }
     $("reflection20").oninput = (e) =>
       A.write("reflections20", { ...A.read("reflections20", {}), [l.id]: e.target.value });
+    bench = Workbench.mount({
+      lab:l, A, table, stop, get:()=>values,
+      set(nextValues){ stop(); values=nextValues; update(); }
+    });
     wireOrbit($("scene20"), cam, paint);
     update();
     records();
@@ -11747,47 +13505,7 @@ globalThis.MV20 = (() => {
     $("meters20").innerHTML = measurements(l, values)
       .map(([label, q]) => "<div><small>" + label + "</small><strong>" + q + "</strong></div>")
       .join("");
-    const [label, u, , lo, hi, step] = l.inputs[0];
-    const count = Math.min(240, Math.round((hi - lo) / step)),
-      xs = Array.from({ length: count + 1 }, (_, i) => lo + ((hi - lo) * i) / count),
-      ys = xs.map((x) => l.run(x, values[1], values[2])[0]),
-      a = Math.min(...ys),
-      b = Math.max(...ys);
-    const x = (v) => 62 + (398 * (v - lo)) / (hi - lo),
-      y = (v) => (b === a ? 88 : 153 - (130 * (v - a)) / (b - a));
-    const points = ys.map((v, i) => x(xs[i]) + "," + y(v)).join(" ");
-    $("chart20").innerHTML =
-      '<svg role="img" aria-label="Sweep from ' +
-      lo +
-      " to " +
-      hi +
-      " " +
-      u +
-      '" viewBox="0 0 480 200"><g stroke="currentColor" opacity=".19">' +
-      [23, 55.5, 88, 120.5, 153].map((y) => '<path d="M62 ' + y + 'h398"/>').join("") +
-      '</g><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="' +
-      points +
-      '"/><circle cx="' +
-      x(values[0]) +
-      '" cy="' +
-      y(l.run(...values)[0]) +
-      '" r="5" fill="#ffa450"/><g font-size="12" fill="currentColor"><text x="1" y="26">' +
-      fmt(b) +
-      '</text><text x="1" y="156">' +
-      fmt(a) +
-      '</text><text x="62" y="178">' +
-      lo +
-      '</text><text x="460" text-anchor="end" y="178">' +
-      hi +
-      '</text><text x="260" y="191" text-anchor="middle">' +
-      label +
-      " " +
-      u +
-      "</text></g></svg>";
-    $("data20").innerHTML = table(
-      [label + " " + u, l.outputs[0].join(" ")],
-      xs.map((n, i) => [fmt(n), fmt(ys[i])]).filter((_, i) => i === count || i % Math.ceil(count / 10) === 0),
-    );
+    bench.update();
   }
   const table = (labels, rows) =>
     '<div class="table20"><table><thead><tr>' +
@@ -11806,11 +13524,14 @@ globalThis.MV20 = (() => {
   }
   function report() {
     const l = current;
-    const title = "MathVerse 20 · " + l.title;
+    stop();
+    if ($("paste21").getAttribute("aria-invalid")==="true" &&
+        !confirm("The readings contain an error. Download the report without them?")) return;
+    const title = "MathVerse 22 · " + l.title;
     const html =
       '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
       title +
-      "</title><style>body{max-width:800px;margin:auto;padding:24px;font:15px/1.6 system-ui;color:#123}svg{width:48%;vertical-align:middle;--accent:#008578}svg:first-of-type{background:#102035}pre{white-space:pre-wrap;font:inherit}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:5px;border-bottom:1px solid #cad7df}.table20{overflow:auto}h1{letter-spacing:-1px}h2{color:#006963} @media print{button{display:none}*{print-color-adjust:exact}}</style><body><b>MATHVERSE 20 / " +
+      "</title><style>body{max-width:800px;margin:auto;padding:24px;font:15px/1.6 system-ui;color:#123}svg{width:100%;max-width:550px;display:block;margin:auto;--accent:#008578;--base:#fff;--mark21:#932278}svg:first-of-type{background:#102035}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:5px;border-bottom:1px solid #cad7df}.table20{overflow:auto}h1{letter-spacing:-1px}h2{color:#006963} @media print{button{display:none}*{print-color-adjust:exact}}</style><body><b>MATHVERSE 22 / " +
       dept[l.d][0].toUpperCase() +
       "</b><h1>" +
       l.title +
@@ -11818,7 +13539,7 @@ globalThis.MV20 = (() => {
       new Date().toLocaleDateString() +
       " · Save as PDF with the Print command<h2>Model and sweep</h2>" +
       $("scene20").innerHTML +
-      $("chart20").innerHTML +
+      bench.report() +
       "<h2>Inputs and calculations</h2><pre>" +
       esc(context()) +
       "</pre><h2>Recorded trials</h2>" +
@@ -11889,7 +13610,7 @@ globalThis.MV20 = (() => {
         return;
       }
     }
-    if (Math.abs(n - expected) <= Math.max(1e-7, 0.005 * Math.abs(expected))) {
+    if (Engineering.correct(n, expected)) {
       grades[l.id] = [...new Set([...(grades[l.id] || []), d])];
       A.write("mastery20", grades);
       $("quiz20").querySelector(".over20").textContent = "Practice / " + level(l) + " of 3 levels";
@@ -11983,8 +13704,9 @@ globalThis.MV20 = (() => {
         }
         break;
       case "send": {
-        const unit = l.outputs[0][1],
-          value = fmt(l.run(...values)[0]);
+        stop();
+        const unit = l.outputs[bench.y()][1].trim(),
+          value = fmt(l.run(...values)[bench.y()]);
         let text = value;
         if (unit) {
           try {
@@ -12025,11 +13747,12 @@ globalThis.MV20 = (() => {
         }
         document.querySelector('[data-op="sweep"]').textContent = "Pause";
         tick = setInterval(() => {
-          let [, , , lo, hi, step] = l.inputs[0];
-          values[0] =
-            values[0] >= hi
+          const i = bench.x();
+          let [, , , lo, hi, step] = l.inputs[i];
+          values[i] =
+            values[i] >= hi
               ? lo
-              : Math.min(hi, +(values[0] + step * Math.max(1, Math.round((hi - lo) / step / 80))).toFixed(9));
+              : Math.min(hi, +(values[i] + step * Math.max(1, Math.round((hi - lo) / step / 80))).toFixed(9));
           update();
         }, 110);
         break;

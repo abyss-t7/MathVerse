@@ -1,39 +1,41 @@
-# MathVerse 20 release checks
+# MathVerse 22 verification
 
-## Results
+## Completed checks
 
-The Node suite passed **94 tests** with no skipped or failed tests. The browser workflow completed with no uncaught page errors. The test environment was Linux with Node.js 24, Python 3.12 and Chromium. The desktop viewport was 1366 × 850. The narrow viewport was 390 × 844.
+- Node.js 24.24.0 ran 119 tests with no failures or skips. The suite covers the existing math, renderer, calculator, lab, study and classroom tests and the DC network tests.
+- The experiment tests cover all 288 input and output pairings across 32 labs, every slider stop for those sweeps at default fixed settings, the worked result labels, flat curves, ties, infeasible targets, unit range checks, signed errors and numerical precision. Selected models have independently known answers.
+- The IPv4 tests cover all 33 prefix lengths across representative low and high addresses, strict parsing, bounds, special endpoint cases, VLSM allocation order and insufficient space.
+- The static asset check validates that the service worker lists the runtime dependencies and that its files are present. The offline build test checks embedded assets.
+- The browser harness in tests/preview.html ran in Chrome. It found 145 searchable routes, opened all 106 original screens, ran all 32 engineering labs, checked live sliders and axes, applied a prediction and an inverse target, restored a pinned trial, verified CSV and report contents, rejected invalid readings, tested subnetting and exercised a calculation in the generated standalone HTML.
+- Width checks covered the catalog, beam, circuit and subnet layouts at 360, 768 and 1180 CSS pixels. All 32 lab pages also ran at 390 pixels.
+- Circuit tests include independently calculated results, reversals, a floating network, invalid layouts, ideal loops, conservation checks and 120 generated networks. Chrome checks covered building a circuit from a blank board, changing the resistance, swapping probes, switching branches, tracing a loop, final values, undo and redo, and the generated report, CSV and JSON contents. The standalone file was also checked with the bridge example.
+- The optional server tests use a temporary database and a simulated AI provider. No real class data, live tutor requests or administrator credentials are needed.
 
-| Area | What was verified |
-| --- | --- |
-| Original site | All 106 original screen routes, including 101 subject entries, opened. Tests also cover the original lesson languages, sample inputs, solver operations and algorithms. |
-| Engineering | All eight departments and 32 unique lab routes. Each model was checked at default values and all eight combinations of slider endpoints. Every lab rendered and accepted a slider change in the browser. Selected results were checked independently for each discipline. |
-| Computation | Scientific notation, Euler’s constant, integral bounds, reciprocal integrals, inverse trig derivatives, singularity checks, tangent poles and percentage calculations. The three sphere slice orientations were checked against a zero residual. |
-| Calculator and keyboard | All six calculator modes, physical unit conversions, complex arithmetic, a 3 × 3 matrix, integral handoff, active solver field and typed bounds. |
-| Study tools | Recording a beam trial, exporting a report, checking a converted-unit answer, switching Urdu navigation, downloading a backup, simulating a failed save and declining to include CSV rows in a shared URL. |
-| Optional service | Registration, sign-in, sign-out, manual sync, stale upload detection, assignment creation, student submissions, resubmission and teacher-only grade visibility for a given assignment. Tests use temporary data. |
-| AI integration | The missing-key path and an authenticated server request using a simulated provider response. The automated tests did not send a request to the live AI provider. |
-| Offline | After stopping the local server, the cached Graph Studio, CSV and robotic arm pages were refreshed successfully. The generated single HTML file was loaded on an isolated local origin and the calculator worked after that server stopped. |
+## Reproduce the checks
 
-## Reproduce the automated tests
+From the extracted root, with Node.js 24 or later, run the following.
 
-From the project directory, with Node.js 24 or later installed, run these commands.
-
-```sh
+~~~sh
 npm test
-node tools/offline.cjs
-```
+npm run offline
+~~~
 
-The unit tests and the server require no npm dependency installation. The browser workflow is optional and uses Python Playwright with Chromium.
+The app and Node tests use built-in or bundled dependencies. For the in-browser checks, use an isolated profile and a private local test directory with no personal files. Run the following from the extracted project root.
 
-```sh
+~~~sh
+python -m http.server 8080 --bind 127.0.0.1
+~~~
+
+Open [the local test page](http://127.0.0.1:8080/tests/preview.html) and select **Run checks**. The test page loads the app and the standalone file in a frame. Use this local server only for testing. The classroom server rejects framing. Never publish the project root.
+
+There is also an optional Python Playwright integration script for the account UI, quiz, calculator, language switch, storage failure and cached reload flows. This separate script could not be run to completion here because the local Chromium binary was unavailable. The Chrome checks above used the static browser harness.
+
+~~~sh
 python -m pip install playwright
 python -m playwright install chromium
 python tests/browser.py
-```
+~~~
 
-If needed, set the CHROMIUM environment variable to your Chromium executable path. The script creates a temporary database, starts a local server on a free port and disables live AI requests.
+## Remaining limits
 
-## Before public use
-
-The checks cover specific inputs and browser flows. They cannot prove every numerical case is correct. The browser in the test environment restricted direct file URLs, so the standalone release was tested over a local HTTP origin. Try opening the extracted HTML from disk in your own browser before a classroom rollout. No native Windows launcher, physical phone, Safari, Firefox, live AI service or production deployment was tested. Accessibility features need real assistive-technology testing. A security review and capacity tests are still appropriate before public registration.
+The standalone HTML was tested via HTTP. Opening it directly from a Windows disk, native Windows startup, Safari, Firefox, physical mobile devices, assistive technology, live AI and sustained classroom traffic remain unverified. Sampled checks cannot establish accuracy for every real-world design. Engineering instructors should review the model assumptions before using a result in assessed work.

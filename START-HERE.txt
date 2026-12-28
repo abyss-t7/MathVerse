@@ -1,13 +1,25 @@
-MATHVERSE 20   |   QUICK START
+MATHVERSE 22   |   QUICK START
 
 1. Extract the ZIP. On Windows, right-click the ZIP and choose Extract All.
-2. Open MathVerse-v20-Offline.html in Chrome, Edge, Firefox or Safari.
-3. Select an engineering department, then choose an experiment.
-4. Drag the diagram. Move a slider and press Record trial. Type a conclusion.
-5. Press Lab report. Open the downloaded HTML and use Print to save as PDF.
+2. Open MathVerse-v22-Offline.html in Chrome, Edge, Firefox or Safari.
+3. Choose Open circuit lab. The mixed network starts at 40 mA through R1.
+4. Click S1 and choose Open switch. The switch now reads 9 V and 0 mA.
+5. Click R1. Its current is now 30 mA. Choose Undo to close S1 again.
+6. Scroll to Kirchhoff’s laws. Follow Junctions, Loops, Solve and Verify.
 
-Try Civil engineering > Beam bending. Set the span to 6 m and leave the load
-at 1,000 N. The peak moment should be 1,500 N·m. Each support carries 500 N.
+Use Save circuit file to keep your work. Read CIRCUITS.md to build a
+circuit from scratch. No account or server is needed for the circuit lab.
+
+To try a beam design problem, open Calculate beam deflection on the home
+page. Pin the current trial. Under Find a target, enter 22.5 mm as 22.5.
+Apply the setting and check Compare. The new span should be 6 m.
+
+Select Measurements to try sample readings. Download a lab report or CSV
+before leaving the page. Pasted readings and pins last only for this visit.
+Reports open in a browser. Use Print to save them as PDF.
+
+For networking, choose IPv4 subnetting. Use 10.0.0.130 and switch from
+/24 to /25. Which bits change colour? Try groups of 50, 25 and 10 hosts.
 
 Use Calculator in the top bar or press Alt+C. In Graph studio, select the
 keyboard icon next to the equation. On mobile, swipe across the keyboard tabs.

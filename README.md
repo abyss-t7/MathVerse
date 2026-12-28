@@ -1,16 +1,40 @@
-# MathVerse 20
+# MathVerse 22
 
-Explore math and engineering by changing a model, predicting what happens and checking the numbers. The project includes the original math, physics, algorithms, statistics and machine learning collection, plus 32 new teaching experiments across eight departments.
+Explore math and engineering by changing a model, predicting what happens and checking the numbers. The project includes the original math, physics, algorithms, statistics and machine learning collection, plus 32 engineering experiments across eight departments, an IPv4 networking lab and a hands-on DC circuit laboratory.
 
-**Start here.** Extract the ZIP and open [MathVerse-v20-Offline.html](MathVerse-v20-Offline.html) in a modern browser. Guest study needs no account, installer or network. The optional account and classroom server is described in [PUBLISH.md](PUBLISH.md).
+**Start here.** Extract the ZIP and open [MathVerse-v22-Offline.html](MathVerse-v22-Offline.html) in a modern browser. Guest study needs no account, installer or network. The optional account and classroom server is described in [PUBLISH.md](PUBLISH.md).
 
-## Your first experiment
+## Try the circuit laboratory
 
-1. Choose **Civil engineering → Beam bending**. Keep the default 4 m span and 1,000 N center load.
-2. Predict whether either support will carry more force if the span increases. Click **Record trial**.
-3. Change the span to 6 m. The peak moment changes from 1,000 to 1,500 N·m. Both reactions stay at 500 N. Record a second trial and explain why.
-4. Select **Lab report** for a self-contained HTML report with the current model, sweep chart, inputs, trials and observations. Open it and print to PDF.
-5. Try a fresh numerical problem. The app accepts a number in the requested unit. For supported physical units it also accepts compatible conversions such as 1.5 kN·m for 1,500 N·m. Enter 1500 without a thousands separator.
+Choose **Open circuit lab**. The initial circuit sends 40 mA through R1. Select S1, press **Open switch** and check R1 again. Why did the current fall by 10 mA?
+
+Follow the [worked experiments](CIRCUITS.md) to connect a battery, change resistance, use the multimeter and solve Kirchhoff’s laws. Try all six examples, including an unbalanced bridge. Save a circuit as JSON, export branch readings as CSV or download a printable lab report. The new model covers ideal steady-state DC networks. The solver lives in docs/dc.js and the interactive board in docs/circuit-lab.js.
+
+## Try a civil engineering design problem
+
+Can a beam bend by 22.5 mm under the default load? Open **Calculate beam deflection** on the home page.
+
+1. Check the chart. **Change** should be Span and **Observe** should be Deflection. The default load is 1,000 N and the rigidity is 200 kN·m².
+2. Check **Worked steps**. The 4 m span bends about 6.67 mm. Use **Pin current trial**.
+3. Open **Find a target**, type `22.5` or `22,5` and select **Apply setting**. The span becomes 6 m.
+4. Look at **Compare**. The span increased by 50% and deflection increased by 237.5%. The cubic term in the formula explains the difference. The support reactions stay fixed.
+5. Choose **Measurements**. Try the sample or paste a span and deflection on each line, such as `4,7` and `6,22`. Crosses mark the readings. Compare the signed errors with the model.
+6. Write a conclusion and choose **Lab report**. Open the downloaded HTML and print it to PDF if needed.
+
+## What the tools do
+
+| Tool | How to use it |
+| --- | --- |
+| Live experiment | Select any input and output. Move the graph slider with the keyboard, tap the graph or press Play. The other two inputs stay fixed. |
+| Worked steps | Check the numeric substitution for each output, predict the direction of a change, then try it. Open the question below for a conceptual explanation. |
+| Find a target | The solver checks each legal slider setting. It distinguishes matches, nearby settings, out-of-range values and flat responses. It chooses the nearest input when several settings tie. |
+| Compare | Pin one setup to compare every input and output. For a longer record, save up to 12 trials per lab with **Record trial**. |
+| Measurements | Paste up to 200 pairs without headings. Separate columns with tabs or commas, or use semicolons for decimal commas. The first column uses the selected input unit and the second uses the selected output unit. |
+| IPv4 subnetting | Enter an address and prefix. Work through the binary mask, check a second address, allocate LANs by group size, export a plan or practise a random problem. |
+
+**Save readings before leaving a lab.** Pins and measurements last for the current visit. Each axis pair keeps its own readings during that visit. A lab report includes the current pair's valid readings and any active comparison. Export the full sweep or the residuals for a spreadsheet. Use the sample button only for demonstration. Saved lab links contain parameters and selected axes. The measurements and pin are omitted from those links and backups.
+
+These simplified models support coursework. Use validated tools and appropriate professional review for construction, equipment or safety decisions.
 
 ## Departments
 
@@ -25,9 +49,9 @@ Explore math and engineering by changing a model, predicting what happens and ch
 | AI and machine learning | Neural activation, gradient descent, linear model training, classification metrics |
 | Robotics | Robotic arm, ultrasonic sensor, differential drive, feedback control |
 
-Drag or use arrow keys with the 3D view focused. Zoom with a pinch, the mouse wheel or the plus and minus buttons. The viewing angle does not change the physics. **Play** sweeps the first parameter. The chart shows that parameter against the first reading, with the other inputs fixed. The table provides a text alternative. The model illustrations are schematic and some represent a device whose geometry stays fixed while its operating values change.
+Drag or use arrow keys with the 3D view focused. Zoom with a pinch, the mouse wheel or the plus and minus buttons. The viewing angle does not change the physics. **Play** sweeps the selected input. The chart initially uses the first input and reading unless a shortcut or saved link selects another pair. The table provides a text alternative. The model illustrations are schematic and some represent a device whose geometry stays fixed while its operating values change.
 
-**Learning path** remembers the selected department and the levels completed in this browser. Each lab has three parameterized levels, for 96 level checks in total. The advanced prompt asks for reasoning. The app checks only the numerical answer, within 0.5% or an absolute tolerance of 0.0000001, whichever is larger. The latest advanced reflection goes into the report. Use the separate **Practice & exams** area for the 40 foundation questions, timed attempts and revision. Use **Formula sheets** to browse, download or print equations and assumptions by department.
+**Learning path** remembers the selected department and the levels completed in this browser. Each lab has three parameterized levels, for 96 level checks in total. The advanced prompt asks for reasoning. The app checks only the numerical answer, within 0.5% for nonzero answers and within 1e−10 for a zero answer. The latest advanced reflection goes into the report. Use the separate **Practice & exams** area for the 40 foundation questions, timed attempts and revision. Use **Formula sheets** to browse, download or print equations and assumptions by department.
 
 ## Calculator and mathematical keyboard
 
@@ -63,7 +87,7 @@ English, Urdu, Spanish and Arabic are available for core navigation. Urdu and Ar
 
 ## Code and verification
 
-- The static site is in [docs](docs/). The files engineering.js, models20.js, platform.js, calculator.js and campus.js hold the v20 features. studio.js also contains repaired math, storage, graph and navigation behavior.
+- The static site is in [docs](docs/). The numerical models live in engineering.js. The new calculations, displays and networking exercises live in experiments.js, workbench.js and subnets.js. See [the release review](REVIEW.md) for coverage and limits.
 - Node.js 24 or later can run the optional server and tests. Runtime libraries are bundled or built into Node. Run `npm test` for the Node suite. Run `node tools/offline.cjs` to regenerate the standalone file after changes.
 - [Testing notes](TESTING.md) cover browser checks and known limits. [Contributor notes](CONTRIBUTING.md) explain how to add labs.
 - The original MathVerse project credits ClickLytics. The bundled math.js 15.3.0 distribution includes [Apache 2.0 terms](docs/vendor/math-LICENSE.txt), the [notice](docs/vendor/math-NOTICE.txt) and [third-party notices](docs/vendor/math.js.LICENSE.txt). Font licenses are under [docs/fonts](docs/fonts/).

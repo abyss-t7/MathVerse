@@ -42,7 +42,7 @@ globalThis.Campus20 = (() => {
   }
   function restore(obj) {
     if (obj?.version !== 20 || !obj.data || typeof obj.data !== "object" || Array.isArray(obj.data))
-      throw Error("Choose a MathVerse 20 backup.");
+      throw Error("Choose a MathVerse backup in format 20 (versions 20–22).");
     const data = obj.data,
       raw = JSON.stringify(data);
     if (raw.length > 2e6 || Object.keys(data).some((k) => ![...names, "completed"].includes(k)))
@@ -72,7 +72,7 @@ globalThis.Campus20 = (() => {
             !Array.isArray(rows) ||
             rows.length > 12 ||
             rows.some(
-              (row) => !Array.isArray(row) || row.length !== 3 || row.some((x) => !Number.isFinite(x)),
+              (row) => !Engineering.validParams(Engineering.byId[id], row),
             ),
         )
       )
@@ -89,6 +89,10 @@ globalThis.Campus20 = (() => {
         v.some((pair) => !Array.isArray(pair) || pair.length !== 2 || pair.some((x) => typeof x !== "string"))
       )
         throw Error("Invalid exam records.");
+      if (["reflections20","explanations20"].includes(k) &&
+          Object.entries(v).some(([id,value])=>!Object.hasOwn(Engineering.byId,id) ||
+            typeof value !== "string" || value.length > (k==="reflections20"?1600:1200)))
+        throw Error("Invalid lab note.");
       if (k === "notes" && typeof v !== "string") throw Error("Invalid notes.");
       if (k === "last" && !Object.hasOwn(A.labs, v)) throw Error("Unknown route.");
       if (
@@ -389,7 +393,7 @@ globalThis.Campus20 = (() => {
   async function command(k) {
     switch (k) {
       case "backup":
-        A.download("MathVerse-20-backup.json", JSON.stringify(backup(), null, 2), "application/json");
+        A.download("MathVerse-22-backup.json", JSON.stringify(backup(), null, 2), "application/json");
         break;
       case "login":
       case "register":
@@ -458,9 +462,9 @@ globalThis.Campus20 = (() => {
         break;
       }
       case "submit": {
-        let input = $("answer20").value.trim().replace(",", ".");
-        if (!input) throw Error("Enter your answer.");
-        const r = await request("submit", { code: task.code, answer: +input, notes: $("reason20").value });
+        const input = Experiments.parseNumber($("answer20").value);
+        if (!Number.isFinite(input)) throw Error("Enter a number in the stated unit.");
+        const r = await request("submit", { code: task.code, answer: input, notes: $("reason20").value });
         warn(r.ok ? "Correct. Saved to class." : "Saved. Review units and try again.");
         break;
       }

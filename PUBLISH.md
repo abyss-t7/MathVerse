@@ -1,8 +1,8 @@
-# Running and publishing MathVerse 20
+# Running and publishing MathVerse 22
 
 ## Option 1 · Personal or offline use
 
-Extract the entire ZIP. Open MathVerse-v20-Offline.html in a modern browser. You can copy that one file to a USB drive. Some school browsers disable local HTML or browser storage. In that case use the local server below. You can also open docs/index.html with the docs folder intact.
+Extract the entire ZIP. Open MathVerse-v22-Offline.html in a modern browser. You can copy that one file to a USB drive. Some school browsers disable local HTML or browser storage. In that case use the local server below. You can also open docs/index.html with the docs folder intact.
 
 ## Option 2 · Local accounts, classes and sync
 
@@ -36,6 +36,14 @@ Local explanations, examples and the original bilingual lessons work without AI.
 ## Option 3 · Static site
 
 Use a GitHub repository and publish the contents of docs/ through GitHub Pages. In repository Settings → Pages choose deployment from the main branch, then choose /docs. Vercel can also serve docs/ using the included vercel.json. The static deployment includes guest learning, calculator, keyboard, reports, local backups and PWA caching. It does not run server.cjs. Keep assets under the same path. When deploying a changed build, change the cache name in docs/sw.js so clients receive the new files.
+
+### Updating an existing Vercel project
+
+1. Keep a copy of your existing source. Check for changes made since the uploaded v20 archive.
+2. Place the contents of the extracted MathVerse folder at the project root. Keep your own Git history and local secrets. The root should contain vercel.json and docs/index.html.
+3. Use docs as the static output directory. The JavaScript and styles are already built. Check a preview first. Open the beam example, verify the 22.5 mm target, then open the IPv4 lab and export a plan.
+4. Promote the tested preview through your existing Vercel project when you are ready to update the public site. Keep the previous deployment available for rollback.
+5. Existing users may need to reload once more when the service worker changes. Back up study data before clearing browser storage.
 
 ## Option 4 · Shared hosted classroom
 

@@ -30,9 +30,9 @@ def run(p,site,server,tmp):
  page.goto(site);page.wait_for_selector('#hero20');assert page.locator('.dept20').count()==8
  click('#top [data-do=search]')
  links=page.evaluate("""()=>[...document.querySelectorAll('#results14 [data-do]')].map(btn=>btn.dataset.do.slice(3))""")
- assert len(set(links))==143,len(set(links))
+ assert len(set(links))==145,len(set(links))
  page.keyboard.press('Escape')
- old=[k for k in links if k not in page.evaluate('Engineering.labs.map(l=>l.id)')+['account','classroom','roadmap','sheets','departments']]
+ old=[k for k in links if k not in page.evaluate('Engineering.labs.map(l=>l.id)')+['circuit-lab','subnets','account','classroom','roadmap','sheets','departments']]
  assert len(old)==106
  # Use the app's own hash event handler for every original route.
  for i in range(0,len(old),15):

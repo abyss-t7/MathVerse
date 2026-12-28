@@ -1,7 +1,7 @@
 globalThis.MV20 = (() => {
   const { dept, labs, byId } = Engineering;
   const $ = (id) => document.getElementById(id),
-    fmt = (x) => (Math.abs(x) < 1e-12 ? "0" : String(+x.toPrecision(6))),
+    fmt = (x) => String(+x.toPrecision(6)),
     esc = (x) => A.esc(x),
     labNow = () => byId[A.state().key];
   let A,
@@ -9,6 +9,8 @@ globalThis.MV20 = (() => {
     selection = -1,
     current,
     values,
+    bench,
+    circuits,
     cam,
     quiz,
     tick,
@@ -60,6 +62,44 @@ globalThis.MV20 = (() => {
     "Math keyboard": ["ریاضی کی بورڈ", "Teclado matemático", "لوحة الرياضيات"],
     Workspace: ["کام کی جگہ", "Espacio de trabajo", "مساحة العمل"],
     Search: ["تلاش", "Buscar", "بحث"],
+    "How the results are calculated": ["نتائج کا حساب کیسے لگایا گیا؟", "Cómo se calculan los resultados", "كيف تُحسب النتائج"],
+    "Change": ["تبدیل کریں", "Variar", "تغيير"],
+    "Observe": ["مشاہدہ کریں", "Observar", "ملاحظة"],
+    "Before and after": ["پہلے اور بعد میں", "Antes y después", "قبل وبعد"],
+    "Work backwards from a result": ["مطلوبہ نتیجے سے آغاز کریں", "Partir de un resultado", "ابدأ من النتيجة المطلوبة"],
+    "Live experiment": ["عملی تجربہ", "Experimento en vivo", "تجربة مباشرة"],
+    "Values are rounded for display. Calculations use full precision.": [
+      "آسانی کے لیے نتائج کو مختصر دکھایا گیا ہے۔ حساب میں مکمل قدر استعمال ہوتی ہے۔",
+      "Los valores se redondean al mostrarlos. El cálculo mantiene toda la precisión.",
+      "تُقرّب القيم عند العرض فقط وتستخدم الحسابات الدقة الكاملة."
+    ],
+    "Make a prediction": ["پہلے اندازہ لگائیں", "Haz una predicción", "توقع النتيجة"],
+    "Higher": ["زیادہ", "Mayor", "أعلى"],
+    "Lower": ["کم", "Menor", "أقل"],
+    "Unchanged": ["کوئی تبدیلی نہیں", "Sin cambio", "دون تغيير"],
+    "Test this change": ["تبدیلی آزمائیں", "Probar cambio", "اختبر التغيير"],
+    "Try sample data": ["نمونہ ڈیٹا آزمائیں", "Probar ejemplo", "جرّب بيانات نموذجية"],
+    "Export residuals CSV": ["فرق کی فائل", "Exportar residuos CSV", "تصدير الفروق CSV"],
+    "Restore pinned trial": ["محفوظ تجربہ بحال کریں", "Restaurar ensayo", "استعادة التجربة المثبتة"],
+    "Remove pin": ["ہٹائیں", "Quitar referencia", "إلغاء التثبيت"],
+    "Replace pin": ["تجربہ تبدیل کریں", "Reemplazar referencia", "استبدال التجربة"],
+    "Worked steps": ["حل کے مراحل", "Pasos", "خطوات الحل"],
+    "Find a target": ["ہدف تلاش کریں", "Buscar objetivo", "هدف"],
+    Compare: ["موازنہ", "Comparar", "مقارنة"],
+    Measurements: ["پیمائشیں", "Mediciones", "القياسات"],
+    "Pin current trial": ["تجربہ محفوظ کریں", "Fijar ensayo", "تثبيت التجربة"],
+    "Export sweep CSV": ["CSV ڈاؤن لوڈ", "Exportar CSV", "تصدير CSV"],
+    "Apply setting": ["لاگو کریں", "Aplicar", "تطبيق"],
+    "Circuit laboratory": ["سرکٹ لیبارٹری", "Laboratorio de circuitos", "مختبر الدوائر"],
+    "Open circuit lab": ["سرکٹ لیب کھولیں", "Abrir laboratorio", "افتح المختبر"],
+    "New circuit": ["نیا سرکٹ", "Nuevo circuito", "دائرة جديدة"],
+    "Live multimeter": ["ملٹی میٹر", "Multímetro", "مقياس متعدد"],
+    "Resistor": ["مزاحمت", "Resistencia", "مقاومة"],
+    "Battery": ["بیٹری", "Batería", "بطارية"],
+    "Wire": ["تار", "Cable", "سلك"],
+    "Switch": ["سوئچ", "Interruptor", "مفتاح"],
+    "Probe": ["پروب", "Sonda", "مسبار"],
+    "IPv4 subnetting": ["آئی پی سب نیٹنگ", "Subredes IPv4", "شبكات IPv4 الفرعية"],
     "Lab guide": ["لیب گائیڈ", "Guía", "دليل المختبر"],
   };
   dept.forEach(([name, , col, ...t]) => (translations[name] = t));
@@ -128,13 +168,17 @@ globalThis.MV20 = (() => {
       Object.assign(A.labs[key], { modern: true, private: priv });
     };
     register("departments", "Engineering labs", "Choose a discipline, then open an experiment.");
+    register("circuit-lab","Circuit laboratory","Wire a DC network and solve Kirchhoff’s current and voltage laws.",false);
+    A.labs["circuit-lab"].tags="Kirchhoff KCL KVL Ohm battery resistor multimeter switch circuit electricity voltage current wires branch engineering";
+    register("subnets", "IPv4 subnetting", "Calculate a network, inspect its bits and plan subnets with VLSM.");
+    Object.assign(A.labs.subnets,{tags:"IP address CIDR prefix mask broadcast computer networks host bits VLSM networking"});
     register("roadmap", "Learning path", "Choose a department and solve a new question at each level.");
     register("sheets", "Formula sheets", "Download the equations and the units for an entire department.");
     register("classroom", "Classroom", "Share a lab challenge and review submitted work.");
     register("account", "Account & backups", "Back up your work before switching browsers.");
     for (const l of labs) {
       register(l.id, l.title, l.note, false);
-      A.labs[l.id].tags = [...dept[l.d], l.formula, l.prior, l.note].join(" ");
+      A.labs[l.id].tags = [...dept[l.d], l.formula, l.prior, l.note, ...l.inputs.map(x=>x[0]), ...l.outputs.map(x=>x[0])].join(" ");
     }
     Calc20.setup(A);
     Campus20.init(A, { draw: show, link, labNow, context });
@@ -167,6 +211,8 @@ globalThis.MV20 = (() => {
       navLink("departments", "Engineering labs", "cube") +
       A.btn("calc20", "Calculator", "solve") +
       navLink("roadmap", "Learning path", "bars") +
+      navLink("circuit-lab","Circuit laboratory","bolt") +
+      navLink("subnets", "IPv4 subnetting", "graph") +
       navLink("sheets", "Formula sheets", "book") +
       navLink("classroom", "Classroom", "quiz")
     );
@@ -195,6 +241,10 @@ globalThis.MV20 = (() => {
       A.go("account");
       return true;
     }
+    if (cmd === "export" && A.state().key==="circuit-lab") {
+      circuits?.printReport();
+      return true;
+    }
     if (cmd === "export" && labNow()) {
       report();
       return true;
@@ -214,6 +264,8 @@ globalThis.MV20 = (() => {
     exitFocus();
     Calc20.close();
     current = null;
+    bench = null;
+    circuits = null;
     quiz = null;
     $("work").classList.remove("platform20");
     $("work").removeAttribute("data-key");
@@ -240,7 +292,7 @@ globalThis.MV20 = (() => {
       $("canvas14")?.prepend(extra);
     }
     const title = $("rail").querySelector(".mbrand");
-    if (!title.querySelector("small")) title.insertAdjacentHTML("beforeend", "<small>20</small>");
+    if (!title.querySelector("small")) title.insertAdjacentHTML("beforeend", "<small>22</small>");
     translate();
   }
   function show() {
@@ -251,6 +303,8 @@ globalThis.MV20 = (() => {
     root.scrollTop = 0;
     if (key === "departments") catalog();
     else if (key === "roadmap") roadmap();
+    else if (key === "circuit-lab") circuits=CircuitLab.open(A,table);
+    else if (key === "subnets") Subnets.open({A,header,table});
     else if (key === "sheets") sheets();
     else if (labNow()) labpage(labNow());
     else Campus20.display(key);
@@ -270,14 +324,13 @@ globalThis.MV20 = (() => {
       header(
         "MathVerse  /  Lab library",
         "Engineering labs",
-        "8 departments &nbsp;·&nbsp; 32 interactive experiments",
+        "8 departments &nbsp;·&nbsp; 32 experiments &nbsp;·&nbsp; Worked calculations and practice",
       ) +
-      (selection < 0
-        ? '<section class="hero20"><div class="heroCopy"><div class="over20"><i></i> Featured experiment &nbsp; / &nbsp; Robotics</div><h2>Robotic arm</h2><p>Set the joint angles and predict where the gripper will land. Compare your answer with the live 3D model.</p><div>' +
-          link("arm", "Open lab " + A.ic("next"), "primary") +
-          link("roadmap", "Learning path") +
-          '</div></div><div id="hero20" aria-label="Robotic arm. Drag to rotate or use arrow keys." tabindex="0" role="group"></div><span class="orbitHint">↔ &nbsp; Drag to orbit</span></section>'
-        : "") +
+      (selection < 0 ? '<section id="featured22"></section>' : "") +
+      (selection === 0 ? link("circuit-lab","Circuit laboratory","primary") : "") +
+      (selection < 0 ? '<div class="launch21">' +
+          [["beam?state=%7B%22axisY%22%3A2%7D","Civil","Calculate beam deflection"],["subnets","Networking","Split an IPv4 network"],["precision","Machine learning","Compare precision and recall"]].map(([id,field,task])=>
+            '<button data-do="go:'+id+'"><small>'+field+'</small><strong>'+task+'</strong></button>').join("")+'</div>' : "") +
       '<div class="section20"><h2>' +
       (selection < 0 ? "Departments" : localized(dept[selection][0])) +
       "</h2>" +
@@ -311,19 +364,34 @@ globalThis.MV20 = (() => {
             .join("") +
           "</div>"
         : choices(selection) + cards(labs.filter((l) => l.d === selection))) +
+      (selection < 0
+        ? '<section class="hero20 robot22"><div class="heroCopy"><div class="over20"><i></i> Featured experiment &nbsp; / &nbsp; Robotics</div><h2>Robotic arm</h2><p>Bend the elbow. How high can you lift the gripper with the shoulder fixed at 58°?</p><label class="heroRange21" for="angle21"><span id="elbow21"></span><strong id="height21"></strong><input id="angle21" type="range" min="-98" max="-38" step="1" value="-68" aria-label="Elbow angle in degrees"></label><div>' +
+          link("arm?state=%7B%22axisX%22%3A1%7D", "Open lab", "primary") +
+          link("roadmap", "Learning path") +
+          '</div></div><div id="hero20" aria-label="Robotic arm. Drag to rotate or use arrow keys." tabindex="0" role="group"></div><span class="orbitHint">↔ &nbsp; Drag to orbit</span></section>'
+        : "") +
       '<section id="all20" class="section20"><h2>' +
       (selection < 0 ? "All experiments" : "Continue learning") +
       "</h2>" +
       link("sheets", "Formula sheets") +
       "</section>" +
       (selection < 0 ? cards(labs) : cards(labs.filter((l) => l.d === (selection + 1) % 8)));
+    if ($("featured22")) CircuitLab.feature(A);
     if ($("hero20")) {
       const arm = byId.arm,
         view = { yaw: -0.59, pitch: 0.36, zoom: 1.14 };
       const paint = () => {
-        $("hero20").innerHTML = model(arm, view, false);
+        const angle = +$("angle21").value, params=[58,angle,32];
+        $("hero20").innerHTML = Scene20(arm, params, view, false);
+        $("elbow21").textContent = "Elbow "+angle+"°";
+        $("height21").textContent = "Height "+arm.run(...params)[0].toFixed(1)+" cm";
       };
       paint();
+      $("angle21").oninput = () => {
+        paint();
+        $("stage20").querySelector(".heroCopy .primary").dataset.do = "go:arm?state=" +
+          encodeURIComponent(JSON.stringify({p1:+$("angle21").value,axisX:1}));
+      };
       wireOrbit($("hero20"), view, paint);
     }
   }
@@ -556,29 +624,18 @@ globalThis.MV20 = (() => {
       '<div class="row20">' +
       b("sweep", A.ic("play") + " Play", "primary") +
       b("record", "Record trial") +
-      "</div><p>Play sweeps " +
-      l.inputs[0][0].toLowerCase() +
-      ". Geometry is illustrative. Use the readings for measurements.</p>" +
-      b("send", "Send result to calculator") +
-      "</section></div>" +
-      '<div class="split20"><section class="panel20"><h2>Lab guide</h2><div class="formula20">' +
+      '</div><p id="sweepLabel21"></p>' +
+      b("send", "Send graph output to calculator") +
+      '</section></div><div class="split20" id="bench21"></div>' +
+      '<section class="panel20"><h2>Lab guide</h2><div class="formula20">' +
       l.formula +
       "</div><p>" +
       l.note +
-      "</p><p><b>Experiment</b> Predict the change in " +
-      l.outputs[0][0].toLowerCase() +
-      " when " +
-      l.inputs[0][0].toLowerCase() +
-      " increases. Record two trials and explain the difference.</p>" +
+      " The drawing is illustrative. Use the numerical results for comparisons.</p>" +
       b("tutor", "Study tutor") +
       " " +
       link("sheets", "Formula sheets") +
       "</section>" +
-      '<section class="panel20"><h2>' +
-      l.outputs[0][0] +
-      " vs " +
-      l.inputs[0][0].toLowerCase() +
-      '</h2><div id="chart20"></div><details><summary>View sample table</summary><div id="data20"></div></details></section></div>' +
       '<section class="panel20"><h2>Observations</h2><div id="record20"></div><label>Prediction and conclusion<textarea rows="3" id="reflection20" maxlength="1600">' +
       esc(A.read("reflections20", {})[l.id] || "") +
       '</textarea></label><div class="row20">' +
@@ -613,6 +670,10 @@ globalThis.MV20 = (() => {
     }
     $("reflection20").oninput = (e) =>
       A.write("reflections20", { ...A.read("reflections20", {}), [l.id]: e.target.value });
+    bench = Workbench.mount({
+      lab:l, A, table, stop, get:()=>values,
+      set(nextValues){ stop(); values=nextValues; update(); }
+    });
     wireOrbit($("scene20"), cam, paint);
     update();
     records();
@@ -654,47 +715,7 @@ globalThis.MV20 = (() => {
     $("meters20").innerHTML = measurements(l, values)
       .map(([label, q]) => "<div><small>" + label + "</small><strong>" + q + "</strong></div>")
       .join("");
-    const [label, u, , lo, hi, step] = l.inputs[0];
-    const count = Math.min(240, Math.round((hi - lo) / step)),
-      xs = Array.from({ length: count + 1 }, (_, i) => lo + ((hi - lo) * i) / count),
-      ys = xs.map((x) => l.run(x, values[1], values[2])[0]),
-      a = Math.min(...ys),
-      b = Math.max(...ys);
-    const x = (v) => 62 + (398 * (v - lo)) / (hi - lo),
-      y = (v) => (b === a ? 88 : 153 - (130 * (v - a)) / (b - a));
-    const points = ys.map((v, i) => x(xs[i]) + "," + y(v)).join(" ");
-    $("chart20").innerHTML =
-      '<svg role="img" aria-label="Sweep from ' +
-      lo +
-      " to " +
-      hi +
-      " " +
-      u +
-      '" viewBox="0 0 480 200"><g stroke="currentColor" opacity=".19">' +
-      [23, 55.5, 88, 120.5, 153].map((y) => '<path d="M62 ' + y + 'h398"/>').join("") +
-      '</g><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="' +
-      points +
-      '"/><circle cx="' +
-      x(values[0]) +
-      '" cy="' +
-      y(l.run(...values)[0]) +
-      '" r="5" fill="#ffa450"/><g font-size="12" fill="currentColor"><text x="1" y="26">' +
-      fmt(b) +
-      '</text><text x="1" y="156">' +
-      fmt(a) +
-      '</text><text x="62" y="178">' +
-      lo +
-      '</text><text x="460" text-anchor="end" y="178">' +
-      hi +
-      '</text><text x="260" y="191" text-anchor="middle">' +
-      label +
-      " " +
-      u +
-      "</text></g></svg>";
-    $("data20").innerHTML = table(
-      [label + " " + u, l.outputs[0].join(" ")],
-      xs.map((n, i) => [fmt(n), fmt(ys[i])]).filter((_, i) => i === count || i % Math.ceil(count / 10) === 0),
-    );
+    bench.update();
   }
   const table = (labels, rows) =>
     '<div class="table20"><table><thead><tr>' +
@@ -713,11 +734,14 @@ globalThis.MV20 = (() => {
   }
   function report() {
     const l = current;
-    const title = "MathVerse 20 · " + l.title;
+    stop();
+    if ($("paste21").getAttribute("aria-invalid")==="true" &&
+        !confirm("The readings contain an error. Download the report without them?")) return;
+    const title = "MathVerse 22 · " + l.title;
     const html =
       '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
       title +
-      "</title><style>body{max-width:800px;margin:auto;padding:24px;font:15px/1.6 system-ui;color:#123}svg{width:48%;vertical-align:middle;--accent:#008578}svg:first-of-type{background:#102035}pre{white-space:pre-wrap;font:inherit}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:5px;border-bottom:1px solid #cad7df}.table20{overflow:auto}h1{letter-spacing:-1px}h2{color:#006963} @media print{button{display:none}*{print-color-adjust:exact}}</style><body><b>MATHVERSE 20 / " +
+      "</title><style>body{max-width:800px;margin:auto;padding:24px;font:15px/1.6 system-ui;color:#123}svg{width:100%;max-width:550px;display:block;margin:auto;--accent:#008578;--base:#fff;--mark21:#932278}svg:first-of-type{background:#102035}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:5px;border-bottom:1px solid #cad7df}.table20{overflow:auto}h1{letter-spacing:-1px}h2{color:#006963} @media print{button{display:none}*{print-color-adjust:exact}}</style><body><b>MATHVERSE 22 / " +
       dept[l.d][0].toUpperCase() +
       "</b><h1>" +
       l.title +
@@ -725,7 +749,7 @@ globalThis.MV20 = (() => {
       new Date().toLocaleDateString() +
       " · Save as PDF with the Print command<h2>Model and sweep</h2>" +
       $("scene20").innerHTML +
-      $("chart20").innerHTML +
+      bench.report() +
       "<h2>Inputs and calculations</h2><pre>" +
       esc(context()) +
       "</pre><h2>Recorded trials</h2>" +
@@ -796,7 +820,7 @@ globalThis.MV20 = (() => {
         return;
       }
     }
-    if (Math.abs(n - expected) <= Math.max(1e-7, 0.005 * Math.abs(expected))) {
+    if (Engineering.correct(n, expected)) {
       grades[l.id] = [...new Set([...(grades[l.id] || []), d])];
       A.write("mastery20", grades);
       $("quiz20").querySelector(".over20").textContent = "Practice / " + level(l) + " of 3 levels";
@@ -890,8 +914,9 @@ globalThis.MV20 = (() => {
         }
         break;
       case "send": {
-        const unit = l.outputs[0][1],
-          value = fmt(l.run(...values)[0]);
+        stop();
+        const unit = l.outputs[bench.y()][1].trim(),
+          value = fmt(l.run(...values)[bench.y()]);
         let text = value;
         if (unit) {
           try {
@@ -932,11 +957,12 @@ globalThis.MV20 = (() => {
         }
         document.querySelector('[data-op="sweep"]').textContent = "Pause";
         tick = setInterval(() => {
-          let [, , , lo, hi, step] = l.inputs[0];
-          values[0] =
-            values[0] >= hi
+          const i = bench.x();
+          let [, , , lo, hi, step] = l.inputs[i];
+          values[i] =
+            values[i] >= hi
               ? lo
-              : Math.min(hi, +(values[0] + step * Math.max(1, Math.round((hi - lo) / step / 80))).toFixed(9));
+              : Math.min(hi, +(values[i] + step * Math.max(1, Math.round((hi - lo) / step / 80))).toFixed(9));
           update();
         }, 110);
         break;

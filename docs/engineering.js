@@ -31,7 +31,10 @@ globalThis.Engineering = (() => {
   const labs = [];
   const add = (d, id, title, args, out, formula, note, run, prior) => {
     const inputs = args.split("|").map((s) => s.split(":").map((q, i) => (i < 2 ? q : +q)));
-    const outputs = out.split("|").map((x) => x.split(":"));
+    const outputs = out.split("|").map((x) => x.split(":").slice(0,2).map(q=>q.trim()));
+    // Round off trigonometric cancellation at exact axes on the teaching grid.
+    // Keep tiny genuine convergence errors in the numerical and ML models.
+    const trig = ["arm","vector","torque","scope"].includes(id);
     const lab = {
       d,
       id,
@@ -40,7 +43,7 @@ globalThis.Engineering = (() => {
       outputs,
       formula,
       note,
-      run,
+      run: trig ? (...args)=>run(...args).map(x=>Math.abs(x)<1e-12 ? 0 : x) : run,
       prior,
       defaults: inputs.map((i) => i[2]),
     };
@@ -356,7 +359,9 @@ globalThis.Engineering = (() => {
     (n, e, a) => {
       let w = 0;
       for (let i = 0; i < n; i++) w -= ((e * 28) / 3) * (w - a);
-      return [(14 / 3) * (w - a) ** 2, w, 4 * w];
+      // Compute residual directly to avoid cancelling two nearly equal slopes.
+      const error = a * pow(1-(28*e)/3,n);
+      return [(14 / 3) * error ** 2, w, 4 * w];
     },
     "Slope and squared error",
   );
@@ -382,7 +387,7 @@ globalThis.Engineering = (() => {
     (a, b, l) => {
       let x = l * (cos(a * rad) + cos((a + b) * rad)),
         y = l * (sin(a * rad) + sin((a + b) * rad));
-      return [y, x, hypot(x, y)];
+      return [y, x, 2*l*cos(b*rad/2)];
     },
     "Trigonometry and vectors",
   );
@@ -422,5 +427,12 @@ globalThis.Engineering = (() => {
     },
     "Geometric sequences",
   );
-  return { dept, labs, byId: Object.fromEntries(labs.map((l) => [l.id, l])) };
+  const validParams = (lab,row) => Array.isArray(row) && row.length === lab.inputs.length &&
+    lab.inputs.every(([,,,lo,hi,step],i)=>{
+      const x=row[i], k=(x-lo)/step;
+      return Number.isFinite(x) && x>=lo && x<=hi && Math.abs(k-Math.round(k))<1e-6;
+    });
+  const correct = (answer,expected) => Number.isFinite(answer) && Number.isFinite(expected) &&
+    Math.abs(answer-expected) <= (expected===0 ? 1e-10 : 0.005*Math.abs(expected));
+  return { dept, labs, validParams, correct, byId: Object.fromEntries(labs.map((l) => [l.id, l])) };
 })();

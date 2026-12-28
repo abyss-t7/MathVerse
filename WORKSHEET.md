@@ -110,3 +110,43 @@ Use the search button to find each tool. Predict the result before pressing Step
 6. With k = 1 a single example controls its nearest region. Increasing k can let the local majority override it.
 7. An 8-bit accumulator wraps modulo 256. It holds 1.
 8. All eight input patterns are true, so the expression simplifies to 1.
+
+## Engineering and networking activities
+
+Use a fresh lab for each task. Write your prediction first. Then record a result and explain any difference in one sentence.
+
+### 1. A longer beam
+
+Open **Calculate beam deflection**. Pin the default trial. Keep the load and rigidity fixed and double the span to 8 m. Which changes more, bending moment or deflection? Use **Compare** to check your answer. Return to 4 m and try a 22.5 mm deflection target.
+
+### 2. A noisy measurement
+
+In the same lab select **Span** and **Deflection**. Use the default load and rigidity. In **Measurements**, paste the following invented readings in metres and millimetres.
+
+~~~text
+4,7
+6,22
+7,35
+~~~
+
+For each row subtract the prediction from the reading. Compare with the residuals CSV. Would increasing the rigidity raise or lower every predicted deflection?
+
+### 3. A digital circuit
+
+In the full adder set the two inputs to 1 and carry-in to 0. Predict both output bits. Now set carry-in to 1. Why should an input like 0.5 be rejected? Select **Sum** on the graph and try to reach 0.5 as a target.
+
+### 4. Robot reach
+
+In **Robotic arm**, choose **Shoulder** and **Distance**. Rotate the shoulder. Now switch the changing variable to the elbow. Explain the two curves using the triangle formed by the links.
+
+### 5. Classroom networking
+
+In **IPv4 subnetting** enter 10.0.0.130/25. Check whether 10.0.0.45 belongs to the same subnet. Plan three classroom LANs of 50, 25 and 10 hosts, including gateways. What changes if the first group grows to 70?
+
+### Check your reasoning
+
+1. Moment doubles, deflection increases eightfold and both reactions remain 500 N. The 22.5 mm target selects a 6 m span.
+2. The residuals are approximately +0.3333, −0.5 and −0.7292 mm. The root mean square error is about 0.5455 mm. Increasing rigidity lowers each prediction.
+3. The two totals are binary 10 and 11. The sum bit is first 0 and then 1. A bit has two possible values, so neither input nor output can be 0.5.
+4. Turning the shoulder rotates the entire shape. Changing the elbow changes the angle inside the triangle, altering the distance to the gripper.
+5. The addresses belong to different halves of the /24. The three allocations begin at 10.0.0.128/26, 10.0.0.192/27 and 10.0.0.224/28. Sixteen addresses remain. A 70-host group needs all of the /25 by itself.

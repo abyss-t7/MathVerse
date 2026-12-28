@@ -1,5 +1,6 @@
 // Cache only the static classroom app, never third-party or private responses.
-const cacheName = "mathverse-20.0.0";
+const cachePrefix = "mathverse:static:" + self.registration.scope + ":";
+const cacheName = cachePrefix + "22.0.2";
 const files = [
   "./",
   "index.html",
@@ -14,7 +15,13 @@ const files = [
   "engineering.js",
   "calculator.js",
   "campus.js",
-  "platform.js",
+  "platform22.js",
+  "circuits.css",
+  "dc.js",
+  "circuit-lab.js",
+  "workbench.js",
+  "experiments.js",
+  "subnets.js",
   "fonts/Inter_400Regular.woff",
   "fonts/Inter_700Bold.woff",
   "fonts/SpaceGrotesk_700Bold.woff",
@@ -51,7 +58,7 @@ self.addEventListener("activate", (event) =>
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((k) => k.startsWith("mathverse-") && k !== cacheName).map((k) => caches.delete(k)),
+          keys.filter((k) => (k.startsWith(cachePrefix) && k !== cacheName) || (new URL(self.registration.scope).pathname === "/" && /^mathverse-\d+\.\d+\.\d+$/.test(k))).map((k) => caches.delete(k)),
         ),
       )
       .then(() => self.clients.claim()),
