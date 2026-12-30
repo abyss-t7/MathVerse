@@ -1,39 +1,30 @@
-MATHVERSE 22   |   QUICK START
+MATHVERSE 23   |   QUICK START
 
-1. Extract the ZIP. On Windows, right-click the ZIP and choose Extract All.
-2. Open MathVerse-v22-Offline.html in Chrome, Edge, Firefox or Safari.
-3. Choose Open circuit lab. The mixed network starts at 40 mA through R1.
-4. Click S1 and choose Open switch. The switch now reads 9 V and 0 mA.
-5. Click R1. Its current is now 30 mA. Choose Undo to close S1 again.
-6. Scroll to Kirchhoff’s laws. Follow Junctions, Loops, Solve and Verify.
+1. Extract the ZIP. In Windows use right-click > Extract All.
+2. Open MathVerse-v23-Offline.html in Chrome, Edge, Firefox or Safari.
+   The standalone file contains all guest lessons. No setup or key is needed.
+3. Select Open circuit lab and expand the five-minute exercise. Predict the
+   two currents before moving the switch. Try a second voltage afterwards.
+4. Open Field challenges and try Conveyor gearbox. Use 600 rpm and adjust
+   tooth counts to reach 200 rpm. Choose Check design. Write your reasoning
+   under Observations and choose Save to portfolio.
+5. Under Learning path, practise a level. Guided work stays separate from
+   independent checks. Return here for your spaced reviews.
 
-Use Save circuit file to keep your work. Read CIRCUITS.md to build a
-circuit from scratch. No account or server is needed for the circuit lab.
+On a phone, open the menu in the upper left. To change language use Account
+& backups. On a shared device, start a disposable session before studying.
+Download backups and reports before clearing a session or changing devices.
 
-To try a beam design problem, open Calculate beam deflection on the home
-page. Pin the current trial. Under Find a target, enter 22.5 mm as 22.5.
-Apply the setting and check Compare. The new span should be 6 m.
+CLASSROOM AND AI
+For accounts, assignment codes and server sync, install Node.js 24 or newer
+and double-click Start-Server.cmd on Windows, or run node server.cjs from
+the project folder. Open http://127.0.0.1:4173/ in a browser.
+The offline coach is built in. Live AI questions additionally need a server
+API key. Never paste a secret into the website. Read PUBLISH.md for details.
 
-Select Measurements to try sample readings. Download a lab report or CSV
-before leaving the page. Pasted readings and pins last only for this visit.
-Reports open in a browser. Use Print to save them as PDF.
-
-For networking, choose IPv4 subnetting. Use 10.0.0.130 and switch from
-/24 to /25. Which bits change colour? Try groups of 50, 25 and 10 hosts.
-
-Use Calculator in the top bar or press Alt+C. In Graph studio, select the
-keyboard icon next to the equation. On mobile, swipe across the keyboard tabs.
-To find a lab, press Ctrl+K or Command+K. The menu is at the top left.
-
-Account & backups lets you switch interface language or export local data.
-Back up your notes before clearing browser data or moving the offline file.
-
-OPTIONAL ONLINE FEATURES
-Install Node.js 24 LTS or newer. Open a terminal in this extracted folder,
-run node server.cjs and open http://127.0.0.1:4173 in your browser.
-On Windows you can also use Start-Server.cmd after installing Node.
-Keep that terminal open while using the app. Press Ctrl+C to stop it.
-
-Local accounts on this server work on this computer. For shared online access
-you need to deploy the server. The AI tutor also requires an API key on the
-server. No key, database or external account is included. See PUBLISH.md.
+More help
+README.md          Features, calculations and limits
+CIRCUITS.md        Hands-on experiments with the board and meter
+WORKSHEET.md       Teaching exercises
+REVIEW.md          Changes from V22
+TESTING.md         Test results and how to repeat the checks

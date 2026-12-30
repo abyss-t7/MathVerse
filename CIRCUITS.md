@@ -1,6 +1,6 @@
-# Circuit laboratory • MathVerse 22
+# Circuit laboratory • MathVerse 23
 
-Open **MathVerse-v22-Offline.html** and choose **Open circuit lab**. On a hosted copy, use the link ending in `#circuit-lab`. The earlier DC circuits lesson still uses `#circuits`.
+Open **MathVerse-v23-Offline.html** and choose **Open circuit lab**. On a hosted copy, use the link ending in `#circuit-lab`. The earlier DC circuits lesson still uses `#circuits`.
 
 ## First experiment • Where does the current go?
 

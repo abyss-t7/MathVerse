@@ -42,6 +42,11 @@ test("Accounts, classes, backups, sync conflicts and offline AI state", async (t
   const dashboard = await teacher("dashboard");
   assert.equal(dashboard.tasks[0].grades[0].ok, 1);
   assert.equal((await student("dashboard")).tasks.length, 0);
+  for(const [lab,params,answer] of [["circuit-lab",[9,100,300],22.5],["subnets",[26,30,1],4]]){
+    const activity=await teacher("create",{title:"Practice",lab,params,field:0});
+    assert.equal((await student("task",activity)).lab,lab);
+    assert.equal((await student("submit",{...activity,notes:"Worked example",answer})).ok,true);
+  }
   if (!process.env.OPENAI_API_KEY) await teacher("ask", {}, 503);
   await teacher("logout");
   await teacher("pull", {}, 401);

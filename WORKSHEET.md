@@ -117,7 +117,7 @@ Use a fresh lab for each task. Write your prediction first. Then record a result
 
 ### 1. A longer beam
 
-Open **Calculate beam deflection**. Pin the default trial. Keep the load and rigidity fixed and double the span to 8 m. Which changes more, bending moment or deflection? Use **Compare** to check your answer. Return to 4 m and try a 22.5 mm deflection target.
+Open **Civil engineering → Beam bending** and select **Deflection** as the observed measurement. Pin the default trial. Keep the load and rigidity fixed and double the span to 8 m. Which changes more, bending moment or deflection? Use **Compare** to check your answer. Return to 4 m and try a 22.5 mm deflection target.
 
 ### 2. A noisy measurement
 

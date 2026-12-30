@@ -244,7 +244,7 @@ const practice = [
 const recordKey = 'mathverse.completed.v1';
 let completed = new Set(), persistent = true;
 try {
-    completed = new Set(JSON.parse(localStorage.getItem(recordKey) || '[]').filter((i)=>Number.isInteger(i) && i >= 0 && i < routes.length));
+    completed = new Set(JSON.parse(StudyStore.getItem(recordKey) || '[]').filter((i)=>Number.isInteger(i) && i >= 0 && i < routes.length));
 } catch  {
     persistent = false;
 }
@@ -326,7 +326,7 @@ function showIndex() {
 const languageKey = 'mathverse.language.v1';
 let language = 'en';
 try {
-    if (localStorage.getItem(languageKey) === 'ur') language = 'ur';
+    if (StudyStore.getItem(languageKey) === 'ur') language = 'ur';
 } catch {}
 function study() {
     setRun(false);
@@ -356,7 +356,7 @@ function study() {
         $(code).onclick = () => {
             if (code === language) return;
             language = code;
-            try {localStorage.setItem(languageKey, code)} catch {}
+            try {StudyStore.setItem(languageKey, code)} catch {}
             study();
             $(code).focus();
         };
@@ -366,7 +366,7 @@ function study() {
         if (j === key) {
             completed.add(tab);
             try {
-                localStorage.setItem(recordKey, JSON.stringify([...completed]));
+                StudyStore.setItem(recordKey, JSON.stringify([...completed]));
             } catch {
                 persistent = false;
             }

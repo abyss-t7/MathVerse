@@ -2,7 +2,7 @@
 const eqInput=$('equation'), customIndex=calculus.length;
 const graphExamples=['f(x,y) = x² - y²','f(x) = 2sin(x) + cos(3x)','z = sqrt(9-x²-y²)','y = x³ - 3x','f(x,y) = sin(sqrt(x²+y²)*3)','f(x) = 1/x','z = exp(-(x²+y²))','f(x) = abs(x)','f(x,y) = 6 - 3x - 2y'];
 let recentGraphs=[];
-try{recentGraphs=JSON.parse(localStorage.getItem('mv.recent')||'[]').filter(x=>typeof x==='string').slice(0,6)}catch{}
+try{recentGraphs=JSON.parse(StudyStore.getItem('mv.recent')||'[]').filter(x=>typeof x==='string').slice(0,6)}catch{}
 function issue(msg=''){
  $('issue').textContent=msg;$('issue').hidden=!msg;
  eqInput.setAttribute('aria-invalid',String(!!msg));
@@ -32,7 +32,7 @@ function plotEquation(q,remember=true){
  switchTab(id);
  if(remember){
   recentGraphs=[q.canonical,...recentGraphs.filter(v=>v!==q.canonical)].slice(0,6);
-  try{localStorage.setItem('mv.recent',JSON.stringify(recentGraphs))}catch{}
+  try{StudyStore.setItem('mv.recent',JSON.stringify(recentGraphs))}catch{}
   try{history.pushState(null,'','#'+routes[id]+'?eq='+encodeURIComponent(q.canonical))}catch{}
  }
  eqInput.blur();
@@ -65,7 +65,7 @@ $('ideas').onclick=()=>{
  (recentGraphs.length?'<div class="group">Recent on this device</div>'+links(recentGraphs)+'<button class="aux" id="forgetEq">Clear recent graphs</button>':'')+
  '<div class="group">Try an example</div>'+links(graphExamples)+'<p>Functions: sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, sqrt, cbrt, abs, exp, ln, log (natural), log10. Constants: e, pi or π. Use ^ for powers. Separate factors with * when in doubt. Custom readings are numerical estimates.</p>';
  document.querySelectorAll('.eqChoice').forEach(b=>b.onclick=()=>{$('modal').close();eqInput.value=b.textContent;$('dimension').value='auto';$('quick').requestSubmit()});
- if($('forgetEq'))$('forgetEq').onclick=()=>{recentGraphs=[];try{localStorage.removeItem('mv.recent')}catch{}$('modal').close()};
+ if($('forgetEq'))$('forgetEq').onclick=()=>{recentGraphs=[];try{StudyStore.removeItem('mv.recent')}catch{}$('modal').close()};
  $('modal').showModal();$('modal').scrollTop=0;
 };
 $('shareEq').innerHTML=icon('link');

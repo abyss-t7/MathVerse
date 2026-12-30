@@ -23,14 +23,14 @@ if (typeof document.querySelector === "function")
       lim = (v, a, b) => max(a, min(b, v));
     const read = (key, fallback) => {
       try {
-        return JSON.parse(localStorage.getItem("mv14." + key)) ?? fallback;
+        return JSON.parse(StudyStore.getItem("mv14." + key)) ?? fallback;
       } catch {
         return fallback;
       }
     };
     const write = (key, x) => {
       try {
-        localStorage.setItem("mv14." + key, JSON.stringify(x));
+        StudyStore.setItem("mv14." + key, JSON.stringify(x));
         return true;
       } catch {
         document.getElementById?.("saveAlert")?.removeAttribute("hidden");
@@ -1045,10 +1045,11 @@ if (typeof document.querySelector === "function")
         let nums = listNum(inp("matrix", "Matrix • row order", "3, 2, 1, 4"), 4, 4),
           [a, b, c, d] = nums,
           h = a * d - b * c;
-        const scale = max(abs(a), abs(b), abs(c), abs(d));
-        const normalized = scale ? (a / scale) * (d / scale) - (b / scale) * (c / scale) : 0;
+        const row1=max(abs(a),abs(b)), row2=max(abs(c),abs(d));
+        const normalized = row1&&row2 ? (a/row1)*(d/row2)-(b/row1)*(c/row2) : 0;
         const reliable = abs(normalized) > 1e-12 && Number.isFinite(h) && h !== 0;
-        if (abs(normalized) <= Number.EPSILON * 4) h = 0;
+        if (globalThis.Calc20) h=Calc20.matrix([[a,b],[c,d]],"Determinant");
+        else if(abs(h)<=Number.EPSILON*(abs(a*d)+abs(b*c)))h=0;
         step("01　Arrange the rows", matrix14([nums.slice(0, 2), nums.slice(2)]));
         step("02　Compute ad − bc", a + " × " + d + " − (" + b + " × " + c + ") = " + fix(h));
         step(
@@ -3959,7 +3960,7 @@ if (typeof document.querySelector === "function")
       if (!studyDays.includes(today)) studyDays.push(today);
       write("days", studyDays);
       try {
-        localStorage.setItem(recordKey, JSON.stringify([...completed]));
+        StudyStore.setItem(recordKey, JSON.stringify([...completed]));
       } catch {}
       reportProgress();
     }

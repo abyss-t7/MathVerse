@@ -68,14 +68,26 @@ globalThis.Calc20 = (() => {
     const n = rows.length;
     if (![2, 3].includes(n) || rows.some((r) => r.length !== n || r.some((x) => !Number.isFinite(x))))
       throw Error("Fill every matrix cell.");
-    const scale = Math.max(...rows.flat().map(Math.abs)),
-      det = m.det(rows),
-      test = scale ? Math.abs(m.det(rows.map((r) => r.map((x) => x / scale)))) : 0;
     if (op === "Trace") return m.trace(rows);
     if (op === "Transpose") return m.transpose(rows);
-    if (op === "Determinant") return test <= 4 * Number.EPSILON ? 0 : det;
-    if (test < 1e-12) throw Error("Singular or ill-conditioned matrix. No reliable unique solution.");
-    return op === "Inverse" ? m.inv(rows) : m.lusolve(rows, rhs).flat();
+    // Evaluate the polynomial with decimal guard digits. Never round a
+    // determinant to zero based on an inverse-conditioning heuristic.
+    if (op === "Determinant") {
+      const d = m.det(rows.map(row => row.map(x => m.bignumber(String(x)))));
+      const result = Number(d);
+      if (!Number.isFinite(result) || (result === 0 && !m.equal(d, m.bignumber(0))))
+        throw Error("Determinant outside the supported numeric range.");
+      return result;
+    }
+    const scales = rows.map(row => Math.max(...row.map(Math.abs)));
+    if (scales.some(x => !x)) throw Error("Singular matrix.");
+    const normalized = rows.map((r,i) => r.map(x=>x/scales[i]));
+    if (Math.abs(m.det(normalized)) < 1e-12)
+      throw Error("Singular or ill-conditioned matrix. No reliable unique solution.");
+    const inv = m.inv(normalized).map(r=>r.map((x,j)=>x/scales[j]));
+    const out = op === "Inverse" ? inv : m.multiply(inv,rhs);
+    if (!out.flat().every(Number.isFinite)) throw Error("Result outside numeric range.");
+    return out;
   }
   const units = {
     Length: "m km cm mm inch ft mi",
@@ -129,21 +141,36 @@ globalThis.Calc20 = (() => {
       at(a);
       return [0, "Equal bounds"];
     }
-    const integrate = (n) => {
-      let h = (b - a) / n,
-        sum = at(a) + at(b),
-        even = 0,
-        odd = 0;
-      for (let i = 1; i < n; i++)
-        if (i % 2) odd += at(a + h * i);
-        else even += at(a + h * i);
-      return (h * (sum + 4 * odd + 2 * even)) / 3;
+    // Composite eight-point Gauss-Legendre, with non-nested panel counts.
+    // Check two successive refinements. Hard limits keep mobile use bounded.
+    const nodes = [[.1834346424956498,.362683783378362],
+      [.525532409916329,.3137066458778873],[.7966664774136267,.2223810344533745],
+      [.9602898564975363,.1012285362903763]];
+    const integrate = n => {
+      const h = (b-a)/(2*n);
+      let sum = 0, correction = 0;
+      for (let i=0;i<n;i++) {
+        const mid = a+(2*i+1)*h;
+        for (const [node,weight] of nodes) {
+          const y = weight*(at(mid-node*h)+at(mid+node*h))-correction;
+          const t = sum+y;
+          correction = (t-sum)-y;
+          sum=t;
+        }
+      }
+      return sum*h;
     };
-    let lo = integrate(800),
-      hi = integrate(1600);
-    if (Math.abs(hi - lo) > 1e-6 * (1 + Math.abs(hi)))
-      throw Error("Unstable estimate. Check for discontinuities or split the interval.");
-    return [hi, "Simpson estimate from " + a + " to " + b + " · assumes a smooth integrand"];
+    // Reject undefined endpoints or sampled interior singularities even when
+    // symmetric quadrature would otherwise cancel their opposite sides.
+    for(let i=0;i<=32;i++) at(a+(b-a)*i/32);
+    let previous, stable=0;
+    for (const n of [17,37,79,163,331,673,1361,2729]) {
+      const v=integrate(n);
+      stable = Number.isFinite(v) && Math.abs(v-previous) <= 1e-8*(1+Math.abs(v)) ? stable+1 : 0;
+      if(stable>=2) return [v,"Numerical integral · "+a+" to "+b+" · assumes a smooth integrand"];
+      previous=v;
+    }
+    throw Error("Inconclusive integral. Split the interval and check for oscillations or discontinuities.");
   }
   const keys = {
     Basic: "7 8 9 ÷ ⌫ 4 5 6 × ( 1 2 3 − ) 0 . x + =",

@@ -1,4 +1,4 @@
-/* MathVerse 22 • circuit board and measurements */
+/* MathVerse 23 • circuit board and measurements */
 #featured22 {
   background:linear-gradient(115deg,#10243a,#0c192a 72%);
   border:1px solid #2c4961;
@@ -120,3 +120,74 @@
   #dc22 .dcFoot .mvb {padding:7px 9px}
 }
 
+
+/* V23 — lab library, design briefs, portfolio and accessible workspaces. */
+#shell:not(.day){--base:#0a101c;--sheet14:#111e30;--chip:#1a2b41;--edge:#273b52;--accent:#68ebd2;--muted:#acbfd6}
+#shell :where(button,a,summary,input,textarea,select):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#stage20 :is(h1,h2){text-wrap:balance}
+#stage20 .mvb {border-radius:10px}
+#stage20 :is(input,select,textarea){font-variant-numeric:tabular-nums}
+#featured22{background:radial-gradient(ellipse at 77% 8%,#184157,transparent 62%),linear-gradient(120deg,#101f36,#0b1929);border-color:#345873;box-shadow:inset 0 1px #ffffff10}
+#featured22 .dcPreview{padding:18px 24px 18px 12px}
+#featured22 .dcPreview svg{background:#0c192a;border:1px solid #345069;border-radius:13px;box-shadow:0 9px 26px #03142177}
+#featured22 .scope23{font:12px monospace;color:#c1dbea;letter-spacing:1px;margin:0 0 10px}
+.scope23 b{color:#76f2d8}
+#featured22 .over20{letter-spacing:1.5px;font-size:11px}
+#featured22 .over20:before{content:"";display:inline-block;background:#69ebd4;box-shadow:0 0 12px #64f9da99;border-radius:50%;width:7px;height:7px;margin-inline-end:9px}
+#stage20 #featured22 .primary{background:#74f2d6;color:#0d2b34;border:none}
+#featured22 .dcStats{margin:17px 0 20px}
+#featured22 .dcStats strong{font-size:clamp(20px,2vw,30px);font-variant-numeric:tabular-nums}
+.dash23,.answers23{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0}
+#stage20 .dash23 .quick23{background:var(--sheet14);border:1px solid var(--edge);text-align:start;justify-content:flex-start;gap:14px;padding:16px 18px;border-radius:14px;color:var(--fg);white-space:normal;min-width:0}
+#stage20 .quick23 svg{color:var(--accent);width:23px;height:23px;flex-shrink:0}
+#stage20 .quick23 b{font:700 16px var(--f20)}
+#stage20 .quick23 small,#stage20 .review23 small{display:block;color:var(--muted);margin-top:4px;font-weight:400}
+#stage20 .quick23:hover{border-color:var(--accent);background:var(--chip)}
+#stage20 .dept20{border-radius:16px}
+#stage20 .dept20 .thumb20{background:radial-gradient(ellipse at 55% 100%,color-mix(in srgb,var(--color20) 15%,#101a2d),#0c1627)}
+.missionGrid23,.twin23{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0;min-width:0}
+#stage20 .missionGrid23 .panel20{display:flex;flex-direction:column;gap:10px;margin:0;min-width:0;overflow-wrap:anywhere}
+#stage20 .missionGrid23 .panel20 p{margin:0 0 6px}
+#stage20 .missionGrid23 .panel20 .primary{margin-top:auto;align-self:flex-start}
+.model23,.twin23>div{background:#0c192a;border-radius:13px;overflow:hidden}
+.model23 svg,.twin23 svg{width:100%;height:185px;display:block}
+#stage20 .twin23 small{display:block;padding:12px 10px 0;color:#cbe5ef}
+#stage20 .brief23,.coach23,.tag23{padding:13px 18px;border:1px solid var(--edge);border-radius:13px;background:var(--sheet14);margin:14px 0;font-size:14px;line-height:1.55}
+#stage20 .brief23[open]{border-inline-start:3px solid var(--accent)}
+#stage20 .brief23 summary,.coach23 summary,#pinPad23 summary{font-weight:700;color:var(--accent);cursor:pointer;padding:6px 0}
+#stage20 #lesson23:lang(ur){font-size:1.25rem;line-height:2}
+#lesson23:lang(ur) :is(p,button,label,summary){font-size:1.15rem!important;line-height:2!important}
+#stage20 #lesson23 textarea{width:100%;min-height:70px}
+#stage20 .review23{display:flex;gap:10px;flex-wrap:wrap;max-height:345px;overflow:auto;padding:4px}
+#stage20 .review23 .mvb{display:block;text-align:start;padding:10px 14px;white-space:normal}
+.pins23{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:7px;margin-bottom:14px}
+#stage20 .pins23 .mvb{height:46px;padding:4px}
+#stage20 #draftStatus23{display:block;margin:12px 0;color:var(--accent)}
+#stage20 #result23{display:block;margin:8px 0}
+#stage20 #feedback20 small{display:block;margin-top:10px;line-height:1.5}
+#stage20 [type=checkbox]{width:auto;vertical-align:middle}
+@media(max-width:850px){
+  .dash23{gap:8px}
+  #stage20 .dash23 .quick23{padding:12px;gap:8px}
+  #stage20 .quick23 b{font-size:14px}
+  #featured22 .dcPreview{padding:17px 20px}
+}
+@media(max-width:700px){
+  .dash23,.missionGrid23{grid-template-columns:1fr}
+  #stage20 .dash23 .quick23 span{display:flex;align-items:center;justify-content:space-between;flex:1;flex-wrap:wrap;gap:4px}
+  #stage20 .dash23 .quick23 small{margin:0}
+  #stage20 .quick23 svg{height:18px;width:18px}
+  #stage20 .brief23{padding:9px 12px}
+  .twin23{gap:6px}.twin23 svg{height:120px}
+  .answers23{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .answers23 label:first-child{grid-column:1/-1}
+  #stage20 :is(button.mvb,select,input:not([type=checkbox]),summary,.dcTools button),#rail .mvb,#stage20 .tools21 button{min-height:44px}
+  #stage20 :is(input,select,textarea){font-size:16px}
+  #board22{min-width:292px}#board22.enlarge22{min-width:600px}
+  #featured22 .scope23{font-size:10px}
+  #stage20 #featured22 p{font-size:14px}
+  #stage20 #featured22 h2{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){
+ #shell *,#shell *::before,#shell *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

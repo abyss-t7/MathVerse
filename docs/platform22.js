@@ -17,6 +17,34 @@ globalThis.MV20 = (() => {
     grades = {},
     plan;
   const translations = {
+    "Field challenges":["عملی مسائل","Retos prácticos","تحديات عملية"],
+    "Portfolio":["میرا کام","Portafolio","ملف الإنجاز"],
+    "Save to portfolio":["کام محفوظ کریں","Guardar en portafolio","حفظ في الملف"],
+    "View portfolio":["میرا کام دیکھیں","Ver portafolio","عرض الملف"],
+    "Start challenge":["شروع کریں","Empezar reto","ابدأ التحدي"],
+    "Export portfolio":["کام ڈاؤن لوڈ کریں","Exportar portafolio","تصدير الملف"],
+    "Design brief":["عملی سوال","Objetivo","هدف التصميم"],
+    "Check design":["ڈیزائن جانچیں","Verificar diseño","تحقق من التصميم"],
+    "New question":["نیا سوال","Nueva pregunta","سؤال جديد"],
+    "Try independently":["خود کوشش کریں","Intentar sin ayuda","حاول بنفسك"],
+    "Hint":["اشارہ","Pista","تلميح"],
+    "Check your understanding":["اپنی سمجھ جانچیں","Comprueba lo aprendido","اختبر فهمك"],
+    "Follow the current":["رو کا راستہ","Sigue la corriente","تتبّع التيار"],
+    "Predict the current through R1. Toggle the switch to test your prediction.":["پہلی مزاحمت میں رو کا اندازہ لگائیں اور سوئچ سے جواب جانچیں۔","Predice la corriente en R1 y cambia el interruptor para comprobarla.","توقّع التيار في المقاومة الأولى ثم غيّر وضع المفتاح للتحقق."],
+    "Open switch":["سوئچ کھولیں","Abrir interruptor","افتح المفتاح"],
+    "Close switch":["سوئچ بند کریں","Cerrar interruptor","أغلق المفتاح"],
+    "Battery current":["بیٹری کی رو","Corriente de batería","تيار البطارية"],
+    "Open":["کھلا","Abierto","مفتوح"],
+    "Closed":["بند","Cerrado","مغلق"],
+    "Measurements":["پیمائش","Mediciones","القياسات"],
+    "Pin current trial":["تجربہ محفوظ کریں","Fijar ensayo","تثبيت التجربة"],
+    "Saved work restored":["محفوظ کام بحال ہوا","Trabajo restaurado","تمت استعادة العمل"],
+    "Draft saved on this device":["مسودہ محفوظ ہو گیا","Borrador guardado aquí","تم حفظ المسودة محليًا"],
+    "Export lesson":["سبق محفوظ کریں","Exportar informe","تصدير الدرس"],
+    "Device privacy":["رازداری","Privacidad","خصوصية الجهاز"],
+    "Start disposable session":["عارضی نشست شروع کریں","Iniciar sesión temporal","بدء جلسة مؤقتة"],
+    "Clear session and exit":["نشست صاف کر کے نکلیں","Borrar sesión y salir","مسح الجلسة والخروج"],
+    "First try without hints earns credit. Help starts a guided attempt.":["بغیر اشارے کے پہلی کوشش پر نمبر ملتے ہیں۔","El primer intento sin pistas cuenta. Pedir ayuda inicia una práctica guiada.","تحتسب المحاولة الأولى دون مساعدة. التلميح يبدأ تدريبًا موجهًا."],
     "Engineering labs": ["انجینئرنگ لیبز", "Laboratorios", "مختبرات الهندسة"],
     Departments: ["شعبہ جات", "Departamentos", "الأقسام"],
     "Learning path": ["تعلیمی راستہ", "Plan de estudio", "مسار التعلم"],
@@ -153,7 +181,7 @@ globalThis.MV20 = (() => {
     A = api;
     locale = +A.read("locale", 0);
     if (![1, 2, 3].includes(locale)) locale = 0;
-    grades = A.read("mastery20", {});
+    grades = A.read("mastery23", {});
     plan = +A.read("plan20", 7);
     if (!dept[plan]) plan = 7;
     const register = (key, name, guide, priv = true) => {
@@ -172,6 +200,8 @@ globalThis.MV20 = (() => {
     A.labs["circuit-lab"].tags="Kirchhoff KCL KVL Ohm battery resistor multimeter switch circuit electricity voltage current wires branch engineering";
     register("subnets", "IPv4 subnetting", "Calculate a network, inspect its bits and plan subnets with VLSM.");
     Object.assign(A.labs.subnets,{tags:"IP address CIDR prefix mask broadcast computer networks host bits VLSM networking"});
+    register("missions","Field challenges","Design and test solutions to practical problems.");
+    register("portfolio","Portfolio","Review and export your experiment journal.");
     register("roadmap", "Learning path", "Choose a department and solve a new question at each level.");
     register("sheets", "Formula sheets", "Download the equations and the units for an entire department.");
     register("classroom", "Classroom", "Share a lab challenge and review submitted work.");
@@ -210,6 +240,8 @@ globalThis.MV20 = (() => {
     return (
       navLink("departments", "Engineering labs", "cube") +
       A.btn("calc20", "Calculator", "solve") +
+      navLink("missions","Field challenges","bolt") +
+      navLink("portfolio","Portfolio","book") +
       navLink("roadmap", "Learning path", "bars") +
       navLink("circuit-lab","Circuit laboratory","bolt") +
       navLink("subnets", "IPv4 subnetting", "graph") +
@@ -234,6 +266,7 @@ globalThis.MV20 = (() => {
     }
     if (cmd === "tutor20") {
       document.body.classList.remove("drawer");
+      if(quiz&&!quiz.finished)quiz.help=true;
       Campus20.tutor();
       return true;
     }
@@ -264,6 +297,7 @@ globalThis.MV20 = (() => {
     exitFocus();
     Calc20.close();
     current = null;
+    Experience23.refresh=null;
     bench = null;
     circuits = null;
     quiz = null;
@@ -292,7 +326,7 @@ globalThis.MV20 = (() => {
       $("canvas14")?.prepend(extra);
     }
     const title = $("rail").querySelector(".mbrand");
-    if (!title.querySelector("small")) title.insertAdjacentHTML("beforeend", "<small>22</small>");
+    if (!title.querySelector("small")) title.insertAdjacentHTML("beforeend", "<small>23</small>");
     translate();
   }
   function show() {
@@ -302,12 +336,17 @@ globalThis.MV20 = (() => {
     root.innerHTML = '<div id="stage20"></div>';
     root.scrollTop = 0;
     if (key === "departments") catalog();
-    else if (key === "roadmap") roadmap();
+    else if(key==="missions") Experience23.missions(A);
+    else if(key==="portfolio") Experience23.portfolio(A);
+    else if (key === "roadmap"){roadmap(); Experience23.reviews(A);}
     else if (key === "circuit-lab") circuits=CircuitLab.open(A,table);
     else if (key === "subnets") Subnets.open({A,header,table});
     else if (key === "sheets") sheets();
     else if (labNow()) labpage(labNow());
     else Campus20.display(key);
+    if(key==="circuit-lab")Experience23.lesson(A);
+    if(key==="departments"&&selection<0)Experience23.home(A);
+    if(StudyStore.shared())$("stage20").insertAdjacentHTML("afterbegin",'<div class="tag23">Disposable session · export before you leave '+link("account","Manage")+'</div>');
   }
   function choices(value) {
     return (
@@ -322,15 +361,12 @@ globalThis.MV20 = (() => {
     const stage = $("stage20");
     stage.innerHTML =
       header(
-        "MathVerse  /  Lab library",
+        "MathVerse &nbsp; / &nbsp; Lab library",
         "Engineering labs",
-        "8 departments &nbsp;·&nbsp; 32 experiments &nbsp;·&nbsp; Worked calculations and practice",
+        "Explore 32 models across 8 departments. Predict, test and review your results.",
       ) +
       (selection < 0 ? '<section id="featured22"></section>' : "") +
       (selection === 0 ? link("circuit-lab","Circuit laboratory","primary") : "") +
-      (selection < 0 ? '<div class="launch21">' +
-          [["beam?state=%7B%22axisY%22%3A2%7D","Civil","Calculate beam deflection"],["subnets","Networking","Split an IPv4 network"],["precision","Machine learning","Compare precision and recall"]].map(([id,field,task])=>
-            '<button data-do="go:'+id+'"><small>'+field+'</small><strong>'+task+'</strong></button>').join("")+'</div>' : "") +
       '<div class="section20"><h2>' +
       (selection < 0 ? "Departments" : localized(dept[selection][0])) +
       "</h2>" +
@@ -364,6 +400,9 @@ globalThis.MV20 = (() => {
             .join("") +
           "</div>"
         : choices(selection) + cards(labs.filter((l) => l.d === selection))) +
+      (selection < 0 ? '<div class="launch21">' +
+          [["circuit-lab?state=%7B%22lesson%22%3Atrue%7D","5-minute lesson","Where does the current go?"],["subnets","Networking","Split an IPv4 network"],["precision","Machine learning","Compare precision and recall"]].map(([id,field,task])=>
+            '<button data-do="go:'+id+'"><small>'+field+'</small><strong>'+task+'</strong></button>').join("")+'</div>' : "") +
       (selection < 0
         ? '<section class="hero20 robot22"><div class="heroCopy"><div class="over20"><i></i> Featured experiment &nbsp; / &nbsp; Robotics</div><h2>Robotic arm</h2><p>Bend the elbow. How high can you lift the gripper with the shoulder fixed at 58°?</p><label class="heroRange21" for="angle21"><span id="elbow21"></span><strong id="height21"></strong><input id="angle21" type="range" min="-98" max="-38" step="1" value="-68" aria-label="Elbow angle in degrees"></label><div>' +
           link("arm?state=%7B%22axisX%22%3A1%7D", "Open lab", "primary") +
@@ -497,7 +536,7 @@ globalThis.MV20 = (() => {
       done +
       '" max="12"></progress><p>' +
       (next
-        ? "Next up · " + next.title + " / " + levels[level(next)]
+        ? "Next up · " + next.title + " / " + levels[levels.findIndex((_,i)=>!grades[next.id]?.includes(i))]
         : "Path completed. Revisit any lab for a new problem.") +
       "</p>" +
       link(next?.id || list[0].id, next ? "Continue" : "Review", "primary") +
@@ -674,11 +713,12 @@ globalThis.MV20 = (() => {
       lab:l, A, table, stop, get:()=>values,
       set(nextValues){ stop(); values=nextValues; update(); }
     });
+    Experience23.lab(A,l,()=>values,()=>cam,()=>bench.pinned());
     wireOrbit($("scene20"), cam, paint);
     update();
     records();
     challenge(
-      Math.max(
+      [0,1,2].includes(v.practice)?v.practice:Math.max(
         0,
         levels.findIndex((_, i) => !grades[l.id]?.includes(i)),
       ),
@@ -687,6 +727,7 @@ globalThis.MV20 = (() => {
   function paint() {
     Object.assign(A.state().v, cam);
     $("scene20").innerHTML = Scene20(current, values, cam, A.state().lite);
+    Experience23.refresh?.();
   }
   function measurements(l, params) {
     const m = l.run(...params);
@@ -716,6 +757,7 @@ globalThis.MV20 = (() => {
       .map(([label, q]) => "<div><small>" + label + "</small><strong>" + q + "</strong></div>")
       .join("");
     bench.update();
+    if(quiz&&!quiz.finished&&quiz.params.every((x,i)=>x===values[i]))quiz.help=true;
   }
   const table = (labels, rows) =>
     '<div class="table20"><table><thead><tr>' +
@@ -737,11 +779,11 @@ globalThis.MV20 = (() => {
     stop();
     if ($("paste21").getAttribute("aria-invalid")==="true" &&
         !confirm("The readings contain an error. Download the report without them?")) return;
-    const title = "MathVerse 22 · " + l.title;
+    const title = "MathVerse 23 · " + l.title;
     const html =
       '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
       title +
-      "</title><style>body{max-width:800px;margin:auto;padding:24px;font:15px/1.6 system-ui;color:#123}svg{width:100%;max-width:550px;display:block;margin:auto;--accent:#008578;--base:#fff;--mark21:#932278}svg:first-of-type{background:#102035}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:5px;border-bottom:1px solid #cad7df}.table20{overflow:auto}h1{letter-spacing:-1px}h2{color:#006963} @media print{button{display:none}*{print-color-adjust:exact}}</style><body><b>MATHVERSE 22 / " +
+      "</title><style>body{max-width:800px;margin:auto;padding:24px;font:15px/1.6 system-ui;color:#123}svg{width:100%;max-width:550px;display:block;margin:auto;--accent:#008578;--base:#fff;--mark21:#932278}svg:first-of-type{background:#102035}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:5px;border-bottom:1px solid #cad7df}.table20{overflow:auto}h1{letter-spacing:-1px}h2{color:#006963} @media print{button{display:none}*{print-color-adjust:exact}}</style><body><b>MATHVERSE 23 / " +
       dept[l.d][0].toUpperCase() +
       "</b><h1>" +
       l.title +
@@ -763,18 +805,19 @@ globalThis.MV20 = (() => {
   }
   function challenge(d) {
     const l = current;
-    let params = l.defaults.slice();
-    for (let i = 0; i <= d; i++) {
-      let [, , init, min, max, step] = l.inputs[i],
-        n = Math.round((max - min) / step);
-      params[i] = +(min + Math.floor(Math.random() * (n + 1)) * step).toFixed(8);
+    const last=quiz?.d===d?quiz.result[d]:l.run(...values)[d];
+    quiz=Learning23.variant(l,d,last);
+    const {params,idx}=quiz;
+    if(d===2){
+      const [name,unit,,min,max]=l.inputs[0];
+      const next=+(params[0]===max?min:max).toFixed(8);
+      const changed=l.run(next,...params.slice(1))[0],initial=quiz.result[0];
+      quiz.direction=Experiments.near(changed,initial)?0:Math.sign(changed-initial);
+      quiz.transfer="If only "+name+" changes to "+next+" "+unit+", what happens to "+l.outputs[0][0].toLowerCase()+"?";
     }
-    let idx = d === 0 ? 0 : d === 1 ? 1 : 2;
-    const result = l.run(...params);
-    quiz = { d, params, idx, result };
     const labels = l.outputs[idx];
     $("quiz20").innerHTML =
-      '<div class="over20">Practice / ' +
+      '<div class="over20">Independent / ' +
       level(l) +
       ' of 3 levels</div><h2>Check your understanding</h2><div class="tabs20">' +
       levels.map((t, i) => b("level/" + i, t, i === d ? "picked20" : "")).join("") +
@@ -785,12 +828,12 @@ globalThis.MV20 = (() => {
       " " +
       (labels[1] ? "(" + labels[1] + ")" : "") +
       '<input id="guess20" placeholder="Number in the requested unit" inputmode="decimal"></label>' +
-      (d === 2 ? '<label>Explain your approach<textarea rows="2" id="explain20"></textarea></label>' : "") +
+      (d === 2 ? '<label>'+esc(quiz.transfer)+'<select id="direction23"><option value="">Choose a prediction</option><option value="1">Increases</option><option value="0">Stays the same</option><option value="-1">Decreases</option></select></label><label>Explain your approach for review<textarea rows="2" maxlength="1200" id="explain20"></textarea></label><small>The number and prediction are graded. Your explanation is saved for reflection.</small>' : "") +
       '<div class="row20">' +
       b("check", "Check answer", "primary") +
       b("hint", "Hint") +
       b("fresh", "New question") +
-      '</div><div id="feedback20" role="status"></div>';
+      '</div><div id="feedback20" role="status"><small>First try without hints earns credit. Help starts a guided attempt.</small></div>';
     $("guess20").onkeydown = (e) => {
       if (e.key === "Enter") operate("check");
     };
@@ -801,8 +844,13 @@ globalThis.MV20 = (() => {
       expected = result[idx],
       input = $("guess20").value.trim().replace(",", "."),
       el = $("feedback20");
-    if (d === 2 && $("explain20").value.trim().length < 8) {
-      el.textContent = "Include a short explanation for your own review. Only the number is graded.";
+    if(quiz.finished)return;
+    if(d===2&&!$("direction23").value){
+      el.textContent="Choose how the output changes first.";
+      return;
+    }
+    if (d === 2 && !$("explain20").value.trim()) {
+      el.textContent = "Include a short explanation for your own review.";
       return;
     }
     const raw = input.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)\s*(.*)$/i);
@@ -812,6 +860,7 @@ globalThis.MV20 = (() => {
     }
     let n = +raw[1],
       u = l.outputs[idx][1];
+    if(!Number.isFinite(n)){el.textContent="Use a finite number.";return;}
     if (raw[2] && raw[2] !== u) {
       try {
         n = math.unit(n, Calc20.clean(raw[2])).toNumber(Calc20.clean(u));
@@ -820,27 +869,28 @@ globalThis.MV20 = (() => {
         return;
       }
     }
-    if (Engineering.correct(n, expected)) {
-      grades[l.id] = [...new Set([...(grades[l.id] || []), d])];
-      A.write("mastery20", grades);
-      $("quiz20").querySelector(".over20").textContent = "Practice / " + level(l) + " of 3 levels";
-      if (d === 2)
-        A.write("explanations20", {
-          ...A.read("explanations20", {}),
-          [l.id]: $("explain20").value.slice(0, 1200),
-        });
-      el.innerHTML =
-        "<p>Correct · " +
-        fmt(expected) +
-        " " +
-        u +
-        "</p>" +
-        b("level/" + ((d + 1) % 3), d === 2 ? "Practice again" : "Next level") +
-        link("roadmap", "View progress");
-    } else
-      el.innerHTML =
-        "<p>Check the units and rounding. Use at least three significant figures.</p>" +
-        b("load", "Load these values in the model");
+    const predictionOK=d!==2||+$("direction23").value===quiz.direction;
+    const key=l.id+"/"+d, history=A.read("reviews23",{}), ok=Engineering.correct(n,expected)&&predictionOK;
+    const mode=ok?(quiz.help?"guided":"independent"):"retry";
+    history[key]=Learning23.schedule(history[key],mode);
+    const stored=A.write("reviews23",history);
+    if(ok) {
+      quiz.finished=true;
+      if(!quiz.help){
+        grades[l.id]=[...new Set([...(grades[l.id]||[]),d])];
+        A.write("mastery23",grades);
+      }
+      $("quiz20").querySelector(".over20").textContent="Independent · "+level(l)+" of 3 levels";
+      if(d===2)A.write("explanations20",{...A.read("explanations20",{}),[l.id]:$("explain20").value.slice(0,1200)});
+      el.innerHTML="<p>Correct · "+fmt(expected)+" "+u+"</p>"+
+        (quiz.help?"<p>Guided practice. Try a different question without help to earn independent credit.</p>"+b("fresh","Try independently","primary"):
+        "<p>Independent check passed. "+(stored?"Review "+new Date(history[key].due).toLocaleDateString():"Storage unavailable. Retry saving your work")+".</p>"+b("level/"+((d+1)%3),d===2?"Practice again":"Next level","primary"))+
+        link("roadmap","View progress");
+    } else {
+      quiz.help=true;
+      el.innerHTML="<p>"+esc(!predictionOK?"Revisit the direction of change. Hold the other two inputs fixed.":Learning23.hint(l,quiz,n))+"</p><small>Guided retry · use a new question for independent credit.</small><br>"+
+        b("load","Load these values in the model")+b("fresh","New question");
+    }
   }
   function stop() {
     clearInterval(tick);
@@ -928,7 +978,8 @@ globalThis.MV20 = (() => {
         break;
       }
       case "tutor":
-        Campus20.tutor();
+        if(quiz&&!quiz.finished)quiz.help=true;
+      Campus20.tutor();
         break;
       case "report":
         report();
@@ -946,7 +997,7 @@ globalThis.MV20 = (() => {
         d[l.id] = name === "record" ? [...(d[l.id] || []), values.slice()].slice(-12) : [];
         if (A.write("records20", d)) {
           records();
-          A.toast(name === "record" ? "Trial recorded" : "Trials cleared");
+          A.toast(name === "record" ? "Model trial recorded" : "Trials cleared");
         }
         break;
       }
@@ -973,9 +1024,14 @@ globalThis.MV20 = (() => {
         challenge(quiz.d);
         break;
       case "hint":
-        $("feedback20").textContent = l.formula + " · " + l.note;
+        if(quiz.finished)return;
+        quiz.help=true;
+        quiz.tries++;
+        $("feedback20").textContent="Guided practice · "+(quiz.tries===1?l.note:quiz.tries===2?l.formula:"Use the worked steps below the graph, then try a fresh question.");
+        if(quiz.tries>2)$("feedback20").insertAdjacentHTML("beforeend","<br>"+b("load","Load these values in the model"));
         break;
       case "load":
+        quiz.help=true;
         stop();
         values = quiz.params.slice();
         update();

@@ -39,11 +39,11 @@ document.querySelector("#run").onclick=async function(){
     click("#top [data-do=search]");
     const ids=[...new Set([...app.contentDocument.querySelectorAll("#results14 [data-do]")].map(b=>b.dataset.do.slice(3)))];
     demand(ids.includes("circuits")&&ids.includes("circuit-lab"),"Original and new circuit routes");
-    demand(ids.length===145,"Expected 145 routes. Found "+ids.length);
+    demand(ids.length===147,"Expected 147 routes. Found "+ids.length);
     q("#popup").close();
-    log("PASS 145 searchable routes and live arm display");
+    log("PASS 147 searchable routes and live arm display");
     const labs=win.Engineering.labs;
-    const legacy=ids.filter(id=>!labs.some(l=>l.id===id)&&!["departments","sheets","roadmap","classroom","account","subnets","circuit-lab"].includes(id));
+    const legacy=ids.filter(id=>!labs.some(l=>l.id===id)&&!["departments","sheets","roadmap","classroom","account","missions","portfolio","subnets","circuit-lab"].includes(id));
     for(const [i,id] of legacy.entries()){
       go(id);
       const work=q("#work");
@@ -61,7 +61,7 @@ document.querySelector("#run").onclick=async function(){
       if(i%6===0)await tick();
     }
     log("PASS 32 interactive labs with axis changes");
-    go("beam");fill("#output21",2,"change");
+    go("beam");fill("#input21",0,"change");fill("#output21",2,"change");
     click("#up21");
     demand(q("#verdict21").textContent.includes("Correct."),"Prediction");
     click("#try21");
@@ -132,9 +132,9 @@ document.querySelector("#run").onclick=async function(){
     }
     log("PASS CIDR, VLSM and viewport checks performed");
     app.width=390;
-    await load("../MathVerse-v22-Offline.html#beam");
+    await load("../MathVerse-v23-Offline.html#beam");
     demand(q("#scene20 svg")&&q("#substitution21 li"),"Standalone startup");
-    click("[data-view=goal]");fill("#wanted21","1500");click("#apply21");
+    fill("#input21",0,"change");fill("#output21",0,"change");click("[data-view=goal]");fill("#wanted21","1500");click("#apply21");
     demand(q("#pn0").value==="6","Standalone calculation");
     log("PASS standalone calculation");
     go("circuit-lab");await tick();

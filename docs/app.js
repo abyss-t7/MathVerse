@@ -212,7 +212,9 @@ const is3 = ()=>[
     ].includes(tab), touch = ()=>matchMedia('(pointer:coarse)').matches;
 const redraw = ()=>{
     dirty = true;
-    if (!raf) raf = requestAnimationFrame(frame);
+    // A resize can arrive while the parser is still fetching render.js.
+    // startNavigation and the fonts-ready callback request the first frame.
+    if (!raf && typeof render === "function") raf = requestAnimationFrame(frame);
 };
 const attr = (v)=>String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const options = (key, list)=>'<select id="' + key + '">' + list.map((x, j)=>'<option value="' + j + '" ' + (j === s[key] ? 'selected' : '') + '>' + (Array.isArray(x) ? x[0] : x) + '</option>').join('') + '</select>';

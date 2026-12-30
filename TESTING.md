@@ -1,41 +1,26 @@
-# MathVerse 22 verification
+# MathVerse 23 verification
 
-## Completed checks
+## Run the checks
 
-- Node.js 24.24.0 ran 119 tests with no failures or skips. The suite covers the existing math, renderer, calculator, lab, study and classroom tests and the DC network tests.
-- The experiment tests cover all 288 input and output pairings across 32 labs, every slider stop for those sweeps at default fixed settings, the worked result labels, flat curves, ties, infeasible targets, unit range checks, signed errors and numerical precision. Selected models have independently known answers.
-- The IPv4 tests cover all 33 prefix lengths across representative low and high addresses, strict parsing, bounds, special endpoint cases, VLSM allocation order and insufficient space.
-- The static asset check validates that the service worker lists the runtime dependencies and that its files are present. The offline build test checks embedded assets.
-- The browser harness in tests/preview.html ran in Chrome. It found 145 searchable routes, opened all 106 original screens, ran all 32 engineering labs, checked live sliders and axes, applied a prediction and an inverse target, restored a pinned trial, verified CSV and report contents, rejected invalid readings, tested subnetting and exercised a calculation in the generated standalone HTML.
-- Width checks covered the catalog, beam, circuit and subnet layouts at 360, 768 and 1180 CSS pixels. All 32 lab pages also ran at 390 pixels.
-- Circuit tests include independently calculated results, reversals, a floating network, invalid layouts, ideal loops, conservation checks and 120 generated networks. Chrome checks covered building a circuit from a blank board, changing the resistance, swapping probes, switching branches, tracing a loop, final values, undo and redo, and the generated report, CSV and JSON contents. The standalone file was also checked with the bridge example.
-- The optional server tests use a temporary database and a simulated AI provider. No real class data, live tutor requests or administrator credentials are needed.
+Use Node 24 or later in the project root. The runtime, offline builder and Node tests need no package downloads.
 
-## Reproduce the checks
+    npm test
+    node tools/offline.cjs
 
-From the extracted root, with Node.js 24 or later, run the following.
+For end-to-end checks, use Python 3 with Playwright and Chromium installed. Set CHROMIUM to the browser executable if it is outside PATH. Both scripts use temporary test databases and turn off live AI.
 
-~~~sh
-npm test
-npm run offline
-~~~
+    python tests/browser.py
+    python tests/v23_browser.py
 
-The app and Node tests use built-in or bundled dependencies. For the in-browser checks, use an isolated profile and a private local test directory with no personal files. Run the following from the extracted project root.
+For additional visual and circuit checks, serve a temporary copy containing only docs/, tests/ and MathVerse-v23-Offline.html over localhost in a clean browser profile. Open tests/preview.html through that server and select Run checks. Keep private files and databases outside any public directory.
 
-~~~sh
-python -m http.server 8080 --bind 127.0.0.1
-~~~
+## Release coverage
 
-Open [the local test page](http://127.0.0.1:8080/tests/preview.html) and select **Run checks**. The test page loads the app and the standalone file in a frame. Use this local server only for testing. The classroom server rejects framing. Never publish the project root.
+- 129 Node tests passed on Node 24.22.3. They include the V22 test families and five numerical regression checks. V23 tests exercise all 96 practice families, feasible solutions for eight engineering briefs, the review schedule, backup field validation, and DC and subnet assignments. The optional tutor proxy uses a simulated provider.
+- The base Chromium suite checks search, 106 original screens, 32 engineering labs, slider events, unit conversion, the calculator and equation keyboard, assignments, sync, RTL navigation, denied storage, dataset privacy, three offline deep links and an isolated single-file build.
+- The focused V23 checks cover the mobile layout, guided and independent credit, the advanced prediction gate, linked 3D comparisons, pin and measurement recovery, exported portfolio, large pin controls, all four guided circuit languages, account separation, disposable sessions, new assignment resume, numerical UI cases and backup restoration. They deliberately delay render.js at startup.
+- The preview harness checks 147 searchable routes, changing graph axes, target solving and exports, the DC builder and undo/redo, Kirchhoff equations, CIDR, VLSM, the standalone bridge circuit and phone-width overflow.
 
-There is also an optional Python Playwright integration script for the account UI, quiz, calculator, language switch, storage failure and cached reload flows. This separate script could not be run to completion here because the local Chromium binary was unavailable. The Chrome checks above used the static browser harness.
+## Limits
 
-~~~sh
-python -m pip install playwright
-python -m playwright install chromium
-python tests/browser.py
-~~~
-
-## Remaining limits
-
-The standalone HTML was tested via HTTP. Opening it directly from a Windows disk, native Windows startup, Safari, Firefox, physical mobile devices, assistive technology, live AI and sustained classroom traffic remain unverified. Sampled checks cannot establish accuracy for every real-world design. Engineering instructors should review the model assumptions before using a result in assessed work.
+The browser environment blocks file URLs. The single-file HTML was exercised from an isolated HTTP origin after shutting down its server and as the complete HTML document in a network-disabled browser context. Direct double-click launch on Windows, physical phones, other browser engines, assistive technology and real classroom outcomes still need field testing. No live AI requests or production deployment were required. Automated testing provides examples of correctness within these checks and does not establish universal numerical accuracy, accessibility compliance or production security.

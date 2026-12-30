@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-<title>MathVerse 22 • Interactive Calculus, Physics, Statistics and Algorithms</title>
+<title>MathVerse 23 • Interactive Calculus, Physics, Statistics and Algorithms</title>
 <meta name="theme-color" content="#0c1019">
 <meta name="description" content="Explore Calculus I, II and III, physics, linear algebra, DSA, probability and statistics. Try engineering labs with worked calculations, measurement comparisons interactive circuits and IPv4 practice.">
 
@@ -2757,7 +2757,7 @@ body.keys20 #calc20 {
 @media(max-width:560px) {#stage20 .graph21 .pair21 {grid-template-columns:1fr;gap:0}}
 
 </style>
-<style>/* MathVerse 22 • circuit board and measurements */
+<style>/* MathVerse 23 • circuit board and measurements */
 #featured22 {
   background:linear-gradient(115deg,#10243a,#0c192a 72%);
   border:1px solid #2c4961;
@@ -2879,6 +2879,77 @@ body.keys20 #calc20 {
   #dc22 .dcFoot .mvb {padding:7px 9px}
 }
 
+
+/* V23 — lab library, design briefs, portfolio and accessible workspaces. */
+#shell:not(.day){--base:#0a101c;--sheet14:#111e30;--chip:#1a2b41;--edge:#273b52;--accent:#68ebd2;--muted:#acbfd6}
+#shell :where(button,a,summary,input,textarea,select):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#stage20 :is(h1,h2){text-wrap:balance}
+#stage20 .mvb {border-radius:10px}
+#stage20 :is(input,select,textarea){font-variant-numeric:tabular-nums}
+#featured22{background:radial-gradient(ellipse at 77% 8%,#184157,transparent 62%),linear-gradient(120deg,#101f36,#0b1929);border-color:#345873;box-shadow:inset 0 1px #ffffff10}
+#featured22 .dcPreview{padding:18px 24px 18px 12px}
+#featured22 .dcPreview svg{background:#0c192a;border:1px solid #345069;border-radius:13px;box-shadow:0 9px 26px #03142177}
+#featured22 .scope23{font:12px monospace;color:#c1dbea;letter-spacing:1px;margin:0 0 10px}
+.scope23 b{color:#76f2d8}
+#featured22 .over20{letter-spacing:1.5px;font-size:11px}
+#featured22 .over20:before{content:"";display:inline-block;background:#69ebd4;box-shadow:0 0 12px #64f9da99;border-radius:50%;width:7px;height:7px;margin-inline-end:9px}
+#stage20 #featured22 .primary{background:#74f2d6;color:#0d2b34;border:none}
+#featured22 .dcStats{margin:17px 0 20px}
+#featured22 .dcStats strong{font-size:clamp(20px,2vw,30px);font-variant-numeric:tabular-nums}
+.dash23,.answers23{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0}
+#stage20 .dash23 .quick23{background:var(--sheet14);border:1px solid var(--edge);text-align:start;justify-content:flex-start;gap:14px;padding:16px 18px;border-radius:14px;color:var(--fg);white-space:normal;min-width:0}
+#stage20 .quick23 svg{color:var(--accent);width:23px;height:23px;flex-shrink:0}
+#stage20 .quick23 b{font:700 16px var(--f20)}
+#stage20 .quick23 small,#stage20 .review23 small{display:block;color:var(--muted);margin-top:4px;font-weight:400}
+#stage20 .quick23:hover{border-color:var(--accent);background:var(--chip)}
+#stage20 .dept20{border-radius:16px}
+#stage20 .dept20 .thumb20{background:radial-gradient(ellipse at 55% 100%,color-mix(in srgb,var(--color20) 15%,#101a2d),#0c1627)}
+.missionGrid23,.twin23{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0;min-width:0}
+#stage20 .missionGrid23 .panel20{display:flex;flex-direction:column;gap:10px;margin:0;min-width:0;overflow-wrap:anywhere}
+#stage20 .missionGrid23 .panel20 p{margin:0 0 6px}
+#stage20 .missionGrid23 .panel20 .primary{margin-top:auto;align-self:flex-start}
+.model23,.twin23>div{background:#0c192a;border-radius:13px;overflow:hidden}
+.model23 svg,.twin23 svg{width:100%;height:185px;display:block}
+#stage20 .twin23 small{display:block;padding:12px 10px 0;color:#cbe5ef}
+#stage20 .brief23,.coach23,.tag23{padding:13px 18px;border:1px solid var(--edge);border-radius:13px;background:var(--sheet14);margin:14px 0;font-size:14px;line-height:1.55}
+#stage20 .brief23[open]{border-inline-start:3px solid var(--accent)}
+#stage20 .brief23 summary,.coach23 summary,#pinPad23 summary{font-weight:700;color:var(--accent);cursor:pointer;padding:6px 0}
+#stage20 #lesson23:lang(ur){font-size:1.25rem;line-height:2}
+#lesson23:lang(ur) :is(p,button,label,summary){font-size:1.15rem!important;line-height:2!important}
+#stage20 #lesson23 textarea{width:100%;min-height:70px}
+#stage20 .review23{display:flex;gap:10px;flex-wrap:wrap;max-height:345px;overflow:auto;padding:4px}
+#stage20 .review23 .mvb{display:block;text-align:start;padding:10px 14px;white-space:normal}
+.pins23{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:7px;margin-bottom:14px}
+#stage20 .pins23 .mvb{height:46px;padding:4px}
+#stage20 #draftStatus23{display:block;margin:12px 0;color:var(--accent)}
+#stage20 #result23{display:block;margin:8px 0}
+#stage20 #feedback20 small{display:block;margin-top:10px;line-height:1.5}
+#stage20 [type=checkbox]{width:auto;vertical-align:middle}
+@media(max-width:850px){
+  .dash23{gap:8px}
+  #stage20 .dash23 .quick23{padding:12px;gap:8px}
+  #stage20 .quick23 b{font-size:14px}
+  #featured22 .dcPreview{padding:17px 20px}
+}
+@media(max-width:700px){
+  .dash23,.missionGrid23{grid-template-columns:1fr}
+  #stage20 .dash23 .quick23 span{display:flex;align-items:center;justify-content:space-between;flex:1;flex-wrap:wrap;gap:4px}
+  #stage20 .dash23 .quick23 small{margin:0}
+  #stage20 .quick23 svg{height:18px;width:18px}
+  #stage20 .brief23{padding:9px 12px}
+  .twin23{gap:6px}.twin23 svg{height:120px}
+  .answers23{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .answers23 label:first-child{grid-column:1/-1}
+  #stage20 :is(button.mvb,select,input:not([type=checkbox]),summary,.dcTools button),#rail .mvb,#stage20 .tools21 button{min-height:44px}
+  #stage20 :is(input,select,textarea){font-size:16px}
+  #board22{min-width:292px}#board22.enlarge22{min-width:600px}
+  #featured22 .scope23{font-size:10px}
+  #stage20 #featured22 p{font-size:14px}
+  #stage20 #featured22 h2{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){
+ #shell *,#shell *::before,#shell *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -2924,6 +2995,49 @@ body.keys20 #calc20 {
 </div>
 <dialog id="modal"><div class="dtop"><h2 id="dtitle"></h2><button class="icon" id="close" aria-label="Close"></button></div><div id="article"></div></dialog>
 <noscript>MathVerse requires JavaScript to draw and animate the graphs.</noscript>
+<script>
+// Personal guest data retains v22 keys. Signed-in workspaces have distinct
+// prefixes. A shared classroom uses only tab-scoped, disposable storage.
+globalThis.StudyStore=(()=>{
+  const flag=k=>{try{return sessionStorage.getItem(k)}catch{return null}};
+  const who=()=>flag("mv23.user")||"";
+  const shared=()=>flag("mv23.shared")==="yes";
+  const store=()=>shared()?sessionStorage:localStorage;
+  const prefix=()=>shared()?"mv23.tmp."+who()+".":who()?"mv23.profile."+who()+".":"";
+  const cleanup=()=>{for(const k of Object.keys(sessionStorage))if(k.startsWith("mv23.tmp."))sessionStorage.removeItem(k)};
+  function reset(){
+    sessionStorage.removeItem("mv23.user");
+    if(shared())cleanup();
+  }
+  // End stale signed-in views in other tabs on this same origin.
+  let channel;
+  try {
+    if(/^https?:$/.test(location.protocol)&&globalThis.BroadcastChannel){
+      channel=new BroadcastChannel("mv23:"+location.pathname.replace(/index\.html$/,""));
+      channel.onmessage=()=>{if(who()){reset(); location.reload();}};
+    }
+  }catch{}
+  const notify=()=>channel?.postMessage("session changed");
+  function change(user,copy=false){
+    const keys=copy&&!shared()&&!who()?Object.keys(localStorage).filter(k=>/^(mv14\.|mathverse\.|mv\.recent$)/.test(k)):[];
+    if(shared())cleanup();
+    sessionStorage.setItem("mv23.user",user);
+    for(const k of keys)if(!localStorage.getItem(prefix()+k))localStorage.setItem(prefix()+k,localStorage.getItem(k));
+  }
+  function toggle(){
+    reset();
+    if(shared())sessionStorage.removeItem("mv23.shared");
+    else sessionStorage.setItem("mv23.shared","yes");
+    location.replace(location.pathname+location.search+"#account");
+    location.reload();
+  }
+  return {who,shared,reset,change,toggle,notify,
+    getItem:k=>store().getItem(prefix()+k),
+    setItem:(k,v)=>store().setItem(prefix()+k,v),
+    removeItem:k=>store().removeItem(prefix()+k)};
+})();
+
+</script>
 <script>
 "use strict";
 const { PI, cos, sin, sqrt, abs, atan2, min, max, hypot, exp, round, floor, ceil, pow, log2 } = Math, TAU = 2 * PI;
@@ -4890,7 +5004,9 @@ const is3 = ()=>[
     ].includes(tab), touch = ()=>matchMedia('(pointer:coarse)').matches;
 const redraw = ()=>{
     dirty = true;
-    if (!raf) raf = requestAnimationFrame(frame);
+    // A resize can arrive while the parser is still fetching render.js.
+    // startNavigation and the fonts-ready callback request the first frame.
+    if (!raf && typeof render === "function") raf = requestAnimationFrame(frame);
 };
 const attr = (v)=>String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const options = (key, list)=>'<select id="' + key + '">' + list.map((x, j)=>'<option value="' + j + '" ' + (j === s[key] ? 'selected' : '') + '>' + (Array.isArray(x) ? x[0] : x) + '</option>').join('') + '</select>';
@@ -5772,7 +5888,7 @@ const practice = [
 const recordKey = 'mathverse.completed.v1';
 let completed = new Set(), persistent = true;
 try {
-    completed = new Set(JSON.parse(localStorage.getItem(recordKey) || '[]').filter((i)=>Number.isInteger(i) && i >= 0 && i < routes.length));
+    completed = new Set(JSON.parse(StudyStore.getItem(recordKey) || '[]').filter((i)=>Number.isInteger(i) && i >= 0 && i < routes.length));
 } catch  {
     persistent = false;
 }
@@ -5854,7 +5970,7 @@ function showIndex() {
 const languageKey = 'mathverse.language.v1';
 let language = 'en';
 try {
-    if (localStorage.getItem(languageKey) === 'ur') language = 'ur';
+    if (StudyStore.getItem(languageKey) === 'ur') language = 'ur';
 } catch {}
 function study() {
     setRun(false);
@@ -5884,7 +6000,7 @@ function study() {
         $(code).onclick = () => {
             if (code === language) return;
             language = code;
-            try {localStorage.setItem(languageKey, code)} catch {}
+            try {StudyStore.setItem(languageKey, code)} catch {}
             study();
             $(code).focus();
         };
@@ -5894,7 +6010,7 @@ function study() {
         if (j === key) {
             completed.add(tab);
             try {
-                localStorage.setItem(recordKey, JSON.stringify([...completed]));
+                StudyStore.setItem(recordKey, JSON.stringify([...completed]));
             } catch {
                 persistent = false;
             }
@@ -7923,7 +8039,7 @@ paths.stats='M3 3v18h18M8 16v-4m5 4V6m5 10V9';
 const eqInput=$('equation'), customIndex=calculus.length;
 const graphExamples=['f(x,y) = x² - y²','f(x) = 2sin(x) + cos(3x)','z = sqrt(9-x²-y²)','y = x³ - 3x','f(x,y) = sin(sqrt(x²+y²)*3)','f(x) = 1/x','z = exp(-(x²+y²))','f(x) = abs(x)','f(x,y) = 6 - 3x - 2y'];
 let recentGraphs=[];
-try{recentGraphs=JSON.parse(localStorage.getItem('mv.recent')||'[]').filter(x=>typeof x==='string').slice(0,6)}catch{}
+try{recentGraphs=JSON.parse(StudyStore.getItem('mv.recent')||'[]').filter(x=>typeof x==='string').slice(0,6)}catch{}
 function issue(msg=''){
  $('issue').textContent=msg;$('issue').hidden=!msg;
  eqInput.setAttribute('aria-invalid',String(!!msg));
@@ -7953,7 +8069,7 @@ function plotEquation(q,remember=true){
  switchTab(id);
  if(remember){
   recentGraphs=[q.canonical,...recentGraphs.filter(v=>v!==q.canonical)].slice(0,6);
-  try{localStorage.setItem('mv.recent',JSON.stringify(recentGraphs))}catch{}
+  try{StudyStore.setItem('mv.recent',JSON.stringify(recentGraphs))}catch{}
   try{history.pushState(null,'','#'+routes[id]+'?eq='+encodeURIComponent(q.canonical))}catch{}
  }
  eqInput.blur();
@@ -7986,7 +8102,7 @@ $('ideas').onclick=()=>{
  (recentGraphs.length?'<div class="group">Recent on this device</div>'+links(recentGraphs)+'<button class="aux" id="forgetEq">Clear recent graphs</button>':'')+
  '<div class="group">Try an example</div>'+links(graphExamples)+'<p>Functions: sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, sqrt, cbrt, abs, exp, ln, log (natural), log10. Constants: e, pi or π. Use ^ for powers. Separate factors with * when in doubt. Custom readings are numerical estimates.</p>';
  document.querySelectorAll('.eqChoice').forEach(b=>b.onclick=()=>{$('modal').close();eqInput.value=b.textContent;$('dimension').value='auto';$('quick').requestSubmit()});
- if($('forgetEq'))$('forgetEq').onclick=()=>{recentGraphs=[];try{localStorage.removeItem('mv.recent')}catch{}$('modal').close()};
+ if($('forgetEq'))$('forgetEq').onclick=()=>{recentGraphs=[];try{StudyStore.removeItem('mv.recent')}catch{}$('modal').close()};
  $('modal').showModal();$('modal').scrollTop=0;
 };
 $('shareEq').innerHTML=icon('link');
@@ -10096,14 +10212,26 @@ globalThis.Calc20 = (() => {
     const n = rows.length;
     if (![2, 3].includes(n) || rows.some((r) => r.length !== n || r.some((x) => !Number.isFinite(x))))
       throw Error("Fill every matrix cell.");
-    const scale = Math.max(...rows.flat().map(Math.abs)),
-      det = m.det(rows),
-      test = scale ? Math.abs(m.det(rows.map((r) => r.map((x) => x / scale)))) : 0;
     if (op === "Trace") return m.trace(rows);
     if (op === "Transpose") return m.transpose(rows);
-    if (op === "Determinant") return test <= 4 * Number.EPSILON ? 0 : det;
-    if (test < 1e-12) throw Error("Singular or ill-conditioned matrix. No reliable unique solution.");
-    return op === "Inverse" ? m.inv(rows) : m.lusolve(rows, rhs).flat();
+    // Evaluate the polynomial with decimal guard digits. Never round a
+    // determinant to zero based on an inverse-conditioning heuristic.
+    if (op === "Determinant") {
+      const d = m.det(rows.map(row => row.map(x => m.bignumber(String(x)))));
+      const result = Number(d);
+      if (!Number.isFinite(result) || (result === 0 && !m.equal(d, m.bignumber(0))))
+        throw Error("Determinant outside the supported numeric range.");
+      return result;
+    }
+    const scales = rows.map(row => Math.max(...row.map(Math.abs)));
+    if (scales.some(x => !x)) throw Error("Singular matrix.");
+    const normalized = rows.map((r,i) => r.map(x=>x/scales[i]));
+    if (Math.abs(m.det(normalized)) < 1e-12)
+      throw Error("Singular or ill-conditioned matrix. No reliable unique solution.");
+    const inv = m.inv(normalized).map(r=>r.map((x,j)=>x/scales[j]));
+    const out = op === "Inverse" ? inv : m.multiply(inv,rhs);
+    if (!out.flat().every(Number.isFinite)) throw Error("Result outside numeric range.");
+    return out;
   }
   const units = {
     Length: "m km cm mm inch ft mi",
@@ -10157,21 +10285,36 @@ globalThis.Calc20 = (() => {
       at(a);
       return [0, "Equal bounds"];
     }
-    const integrate = (n) => {
-      let h = (b - a) / n,
-        sum = at(a) + at(b),
-        even = 0,
-        odd = 0;
-      for (let i = 1; i < n; i++)
-        if (i % 2) odd += at(a + h * i);
-        else even += at(a + h * i);
-      return (h * (sum + 4 * odd + 2 * even)) / 3;
+    // Composite eight-point Gauss-Legendre, with non-nested panel counts.
+    // Check two successive refinements. Hard limits keep mobile use bounded.
+    const nodes = [[.1834346424956498,.362683783378362],
+      [.525532409916329,.3137066458778873],[.7966664774136267,.2223810344533745],
+      [.9602898564975363,.1012285362903763]];
+    const integrate = n => {
+      const h = (b-a)/(2*n);
+      let sum = 0, correction = 0;
+      for (let i=0;i<n;i++) {
+        const mid = a+(2*i+1)*h;
+        for (const [node,weight] of nodes) {
+          const y = weight*(at(mid-node*h)+at(mid+node*h))-correction;
+          const t = sum+y;
+          correction = (t-sum)-y;
+          sum=t;
+        }
+      }
+      return sum*h;
     };
-    let lo = integrate(800),
-      hi = integrate(1600);
-    if (Math.abs(hi - lo) > 1e-6 * (1 + Math.abs(hi)))
-      throw Error("Unstable estimate. Check for discontinuities or split the interval.");
-    return [hi, "Simpson estimate from " + a + " to " + b + " · assumes a smooth integrand"];
+    // Reject undefined endpoints or sampled interior singularities even when
+    // symmetric quadrature would otherwise cancel their opposite sides.
+    for(let i=0;i<=32;i++) at(a+(b-a)*i/32);
+    let previous, stable=0;
+    for (const n of [17,37,79,163,331,673,1361,2729]) {
+      const v=integrate(n);
+      stable = Number.isFinite(v) && Math.abs(v-previous) <= 1e-8*(1+Math.abs(v)) ? stable+1 : 0;
+      if(stable>=2) return [v,"Numerical integral · "+a+" to "+b+" · assumes a smooth integrand"];
+      previous=v;
+    }
+    throw Error("Inconclusive integral. Split the interval and check for oscillations or discontinuities.");
   }
   const keys = {
     Basic: "7 8 9 ÷ ⌫ 4 5 6 × ( 1 2 3 − ) 0 . x + =",
@@ -10850,7 +10993,7 @@ globalThis.Campus20 = (() => {
     "recent",
     "calcHistory",
     "degrees",
-    "mastery20",
+    "mastery20", "mastery23", "reviews23", "drafts23", "portfolio23", "mission23", "lesson23",
     "plan20",
     "locale",
     "records20",
@@ -10864,12 +11007,13 @@ globalThis.Campus20 = (() => {
       const v = A.read(k, null);
       if (v !== null) data[k] = v;
     }
-    data.completed = JSON.parse(localStorage.getItem("mathverse.completed.v1") || "[]");
+    data.completed = JSON.parse(StudyStore.getItem("mathverse.completed.v1") || "[]");
+    if(new Blob([JSON.stringify(data)]).size>1998000)throw Error("Backup exceeds 2 MB. Export large datasets and clear unneeded readings before retrying.");
     return { version: 20, created: new Date().toISOString(), data };
   }
   function restore(obj) {
     if (obj?.version !== 20 || !obj.data || typeof obj.data !== "object" || Array.isArray(obj.data))
-      throw Error("Choose a MathVerse backup in format 20 (versions 20–22).");
+      throw Error("Choose a MathVerse backup in format 20 (versions 20–23).");
     const data = obj.data,
       raw = JSON.stringify(data);
     if (raw.length > 2e6 || Object.keys(data).some((k) => ![...names, "completed"].includes(k)))
@@ -10887,7 +11031,7 @@ globalThis.Campus20 = (() => {
       if (["completed", "missed"].includes(k) && !v.every((t) => Number.isInteger(t) && t >= 0 && t < 40))
         throw Error("Invalid topic list.");
       if (
-        ["records20", "reflections20", "mastery20", "explanations20"].includes(k) &&
+        ["records20", "reflections20", "mastery20", "mastery23", "explanations20"].includes(k) &&
         (!v || typeof v !== "object" || Array.isArray(v))
       )
         throw Error("Invalid progress.");
@@ -10905,7 +11049,7 @@ globalThis.Campus20 = (() => {
       )
         throw Error("Invalid trial table.");
       if (
-        k === "mastery20" &&
+        ["mastery20","mastery23"].includes(k) &&
         Object.values(v).some(
           (ids) => !Array.isArray(ids) || ids.length > 3 || ids.some((x) => ![0, 1, 2].includes(x)),
         )
@@ -10920,6 +11064,8 @@ globalThis.Campus20 = (() => {
           Object.entries(v).some(([id,value])=>!Object.hasOwn(Engineering.byId,id) ||
             typeof value !== "string" || value.length > (k==="reflections20"?1600:1200)))
         throw Error("Invalid lab note.");
+      if (k.endsWith("23") && !Experience23.validate(k,v)) throw Error("Invalid study data in "+k);
+      if(k==="locale"&&![0,1,2,3].includes(v))throw Error("Invalid language.");
       if (k === "notes" && typeof v !== "string") throw Error("Invalid notes.");
       if (k === "last" && !Object.hasOwn(A.labs, v)) throw Error("Unknown route.");
       if (
@@ -10940,15 +11086,15 @@ globalThis.Campus20 = (() => {
       k,
       k === "completed" ? "mathverse.completed.v1" : "mv14." + k,
     ]);
-    const before = entries.map(([, k]) => [k, localStorage.getItem(k)]);
+    const before = entries.map(([, k]) => [k, StudyStore.getItem(k)]);
     try {
       for (let [k, store] of entries)
-        if (k in data) localStorage.setItem(store, JSON.stringify(data[k]));
-        else localStorage.removeItem(store);
+        if (k in data) StudyStore.setItem(store, JSON.stringify(data[k]));
+        else StudyStore.removeItem(store);
     } catch (e) {
       for (let [key, val] of before)
-        if (val == null) localStorage.removeItem(key);
-        else localStorage.setItem(key, val);
+        if (val == null) StudyStore.removeItem(key);
+        else StudyStore.setItem(key, val);
       throw e;
     }
     location.reload();
@@ -10983,7 +11129,7 @@ globalThis.Campus20 = (() => {
     '"></label>';
   const card = (name, txt) => '<section class="panel20"><h2>' + name + "</h2>" + txt + "</section>";
   const options = () =>
-    Engineering.labs.map((l) => '<option value="' + l.id + '">' + es(l.title) + "</option>").join("");
+    Learning23.tasks.map((l) => '<option value="' + l.id + '">' + es(l.title) + "</option>").join("");
   const status = '<p id="status20" role="status"></p>';
   function init(api, helpers) {
     A = api;
@@ -11013,6 +11159,11 @@ globalThis.Campus20 = (() => {
     try {
       session = await request("status");
       ready = true;
+      if((session.user||"")!==StudyStore.who()){
+        if(session.user) StudyStore.change(session.user);
+        else StudyStore.reset();
+        location.reload();
+      }
     } catch {
       session = {};
       ready = false;
@@ -11031,6 +11182,10 @@ globalThis.Campus20 = (() => {
     if (account)
       $("left20").innerHTML =
         card(
+          "Device privacy",
+          (StudyStore.shared()?"<p>Disposable session. Export your work before signing out or clearing this tab.</p>":"<p>Personal device. Each signed-in profile keeps a separate local copy. On a public PC use a private browser window and a disposable session.</p>")+
+          button("temporary",StudyStore.shared()?"Clear session and exit":"Start disposable session")
+        ) + card(
           "Language & display",
           '<label>Interface language<select id="locale20">' +
             ["English", "اردو", "Español", "العربية"]
@@ -11045,7 +11200,7 @@ globalThis.Campus20 = (() => {
                   "</option>",
               )
               .join("") +
-            "</select></label><p>Original lessons support English and Urdu. Engineering guides use English with translated navigation.</p>" +
+            "</select></label><p>Navigation and the five-minute circuit lesson support four languages. Foundation lessons support English and Urdu. Many technical explanations use English.</p>" +
             A.btn("theme", "Switch light / dark", "sun") +
             A.btn("lite", "Reduced 3D detail " + (A.state().lite ? "✓" : ""), "bolt"),
         ) +
@@ -11089,6 +11244,7 @@ globalThis.Campus20 = (() => {
             "<p>Worksheets work offline. Online assignments use a private code. Anyone with the code and an account can submit.</p>",
         );
     if (!account) {
+      if(A.read("task23",null))$("task20").innerHTML=button("resumeTask","Resume assignment");
       $("which20").onchange = spec;
       spec();
     }
@@ -11104,24 +11260,25 @@ globalThis.Campus20 = (() => {
         : !session.user
           ? card(
               "Sign in or register",
-              "<p>Use a separate browser profile on a shared device. Signing out leaves local study data here.</p>" +
+              "<p>Sign in to your own workspace. Guest work stays separate.</p>" +
                 field("Username", "user20", "3–30 letters, digits, _ or -") +
                 field("Password", "pass20", "10 or more characters", "password") +
                 button("login", "Sign in", true) +
-                button("register", "Register"),
+                button("register", "Register") +
+                (StudyStore.shared()?"":'<label><input id="copyGuest23" type="checkbox"> Copy my personal guest work into a new registration</label>'),
             )
           : card(
               "Signed in as " + es(session.user),
               button("logout", "Sign out") +
                 link(account ? "classroom" : "account", account ? "Classroom" : "Account") +
-                "<p>This browser keeps its own copy of study data after sign-out.</p>",
+                "<p>Sign out before another person uses this device. Export disposable work first.</p>",
             );
       if (session.user && account)
         panel.innerHTML += card(
           "Manual sync",
           "<p>Server version " +
             session.version +
-            ". Upload replaces your account’s server copy with all local study data. Restore replaces local data. Use your own browser profile.</p>" +
+            ". Upload replaces this account’s server copy. Review the included categories before confirming. Restore replaces the current profile.</p>" +
             button("push", "Upload study data", true) +
             button("pull", "Restore from server"),
         );
@@ -11139,7 +11296,7 @@ globalThis.Campus20 = (() => {
                       '<section class="assignment20"><b>' +
                       es(t.title) +
                       "</b><p>" +
-                      es(Engineering.byId[t.lab].title) +
+                      es(Learning23.byId[t.lab].title) +
                       " · Code <code>" +
                       t.code +
                       "</code></p><p>" +
@@ -11178,7 +11335,7 @@ globalThis.Campus20 = (() => {
     });
   }
   function spec() {
-    const lab = Engineering.byId[$("which20").value];
+    const lab = Learning23.byId[$("which20").value];
     $("spec20").innerHTML =
       lab.inputs
         .map(
@@ -11203,7 +11360,7 @@ globalThis.Campus20 = (() => {
       "</select></label>";
   }
   function question(t) {
-    const l = Engineering.byId[t.lab];
+    const l = Learning23.byId[t.lab];
     return (
       t.title +
       "\n" +
@@ -11220,21 +11377,30 @@ globalThis.Campus20 = (() => {
   async function command(k) {
     switch (k) {
       case "backup":
-        A.download("MathVerse-22-backup.json", JSON.stringify(backup(), null, 2), "application/json");
+        A.download("MathVerse-23-backup.json", JSON.stringify(backup(), null, 2), "application/json");
         break;
       case "login":
       case "register":
-        await request(k, { name: $("user20").value, password: $("pass20").value });
-        draw();
+        {const copy=k==="register" && $("copyGuest23")?.checked;
+        const result=await request(k, { name: $("user20").value, password: $("pass20").value });
+        StudyStore.change(result.user,copy);StudyStore.notify();
+        location.reload();}
+        break;
+      case "temporary":
+        if(!confirm("Change session? Export any disposable work first. This also signs you out."))return;
+        if(session.user)await request("logout");
+        StudyStore.notify();StudyStore.toggle();
         break;
       case "logout":
+        if(StudyStore.shared()&&!confirm("Clear disposable study data and sign out? Export first if needed."))return;
         await request(k);
-        draw();
+        StudyStore.reset();StudyStore.notify();
+        location.reload();
         break;
       case "push":
         if (
           confirm(
-            "Upload this browser’s study data, including saved inputs and notes, to " + session.user + "?",
+            "Replace the backup for "+session.user+"? Includes private readings and notes if listed.\n"+Object.keys(backup().data).join(", "),
           )
         ) {
           await request("push", { user: session.user, version: session.version, backup: backup() });
@@ -11277,21 +11443,34 @@ globalThis.Campus20 = (() => {
         }
         break;
       }
+      case "resumeTask":
       case "join": {
-        task = await request("task", { code: $("code20").value.trim() });
+        const saved=A.read("task23",null);
+        task=k==="join"?await request("task",{code:$("code20").value.trim()}):saved?.task;
+        if(!task||!Object.hasOwn(Learning23.byId,task.lab))throw Error("Open an assignment first.");
+        const previous=saved?.task?.code===task.code?saved:{};
         $("task20").innerHTML =
           "<pre>" +
           es(question(task)) +
           "</pre>" +
+          link(Learning23.taskLink(task.lab,JSON.parse(task.params)),"Explore model") +
+          "<p>Drafts stay on this device. Resume from Classroom and submit when connected.</p>"+
           field("Numeric answer in the stated unit", "answer20") +
-          '<label>Reasoning<textarea id="reason20" maxlength="1000"></textarea></label><p>The teacher receives your username, answer and explanation. A new submission replaces the previous one.</p>' +
+          '<label>Reasoning<textarea id="reason20" maxlength="1000"></textarea></label><p>The teacher receives your username, answer and explanation. Only the number is automatically graded. A new submission replaces the previous one.</p>' +
           button("submit", "Submit answer", true);
+        $("answer20").value=previous.answer||"";
+        $("reason20").value=previous.notes||"";
+        const keep=()=>A.write("task23",{task,answer:$("answer20").value,notes:$("reason20").value});
+        $("answer20").oninput=$("reason20").oninput=keep;
+        keep();
         break;
       }
       case "submit": {
         const input = Experiments.parseNumber($("answer20").value);
         if (!Number.isFinite(input)) throw Error("Enter a number in the stated unit.");
+        if(!$("reason20").value.trim())throw Error("Write a short explanation so your teacher can review it.");
         const r = await request("submit", { code: task.code, answer: input, notes: $("reason20").value });
+        A.write("task23",null);
         warn(r.ok ? "Correct. Saved to class." : "Saved. Review units and try again.");
         break;
       }
@@ -11338,7 +11517,7 @@ globalThis.Campus20 = (() => {
       '<div class="tutor20"><h3>' +
         es(l?.title || A.state().lab.title) +
         "</h3><p>" +
-        es(l?.note || A.state().lab.guide) +
+        es(l?.note || A.state().lab.guide) + "</p>" + Experience23.tutor(A,l) + "<p>" +
         '</p><details><summary>Show working context</summary><pre id="context20">' +
         es(ctx()) +
         "</pre></details>" +
@@ -11607,17 +11786,30 @@ globalThis.Experiments = (() => {
 </script>
 <script>
 // Lab workspace. Only model inputs and selected axes go in the shared URL.
-// Raw readings and pinned trials stay in this view until the student leaves it.
+// Persist graph-specific readings separately from model trials.
 globalThis.Workbench = (() => {
   "use strict";
   const {label,fmt,explain,series,solve,measure,parseNumber,near} = Experiments;
   const $ = id => document.getElementById(id);
+  // Keep unsaved drafts across in-app navigation when storage is full.
+  const temporary = new Map();
   function mount({lab,A,get,set,stop,table}) {
     const {inputs,outputs} = lab, state = A.state().v, esc=A.esc;
     const validAxis = v => [0,1,2].includes(v) ? v : 0;
     let i = validAxis(state.axisX), j = validAxis(state.axisY);
     let pin = null, data = null, cacheKey = "", sweep, candidate, sourceTag = "";
-    const drafts = new Map();
+    const saved=temporary.get(lab.id)||A.read("drafts23",{})[lab.id];
+    const drafts=new Map(Object.entries(saved?.items||{}));
+    if(saved){
+      pin=saved.pin;
+      if(state.axisX==null && state.axisY==null){i=saved.x;j=saved.y;}
+    }
+    function save(){
+      const current={items:Object.fromEntries(drafts),pin,x:i,y:j};
+      const ok=A.write("drafts23",{...A.read("drafts23",{}),[lab.id]:current});
+      if(ok)temporary.delete(lab.id);else temporary.set(lab.id,current);
+      $("draftStatus23").textContent=ok?(StudyStore.shared()?"Saved in this disposable session":"Draft saved on this device"):"Storage unavailable. Export your readings before leaving.";
+    }
     const unit = () => outputs[j][1].trim();
     const reading = n => fmt(n)+" "+unit();
     const options = items => items.map((item,n)=>`<option value="${n}">${esc(label(item))}</option>`).join("");
@@ -11637,7 +11829,7 @@ globalThis.Workbench = (() => {
         <div class="reading21" id="reading21"></div>
         <p id="trend21"></p>
         <div class="row20">${action("pin21","Pin current trial")}${action("csv21","Export sweep CSV")}</div>
-        <details><summary>View sample table</summary><div id="data20"></div></details>
+        <small id="draftStatus23" role="status">${temporary.has(lab.id)?"Temporary draft only. Export before reloading.":saved?"Saved work restored":"Pin a trial or enter readings to save a draft."}</small><details><summary>View sample table</summary><div id="data20"></div></details>
       </section>
       <section class="panel20 analysis21">
         <div class="tools21" role="group" aria-label="Experiment tools">${views.map(([id,name])=>`<button type="button" data-view="${id}" aria-controls="${id}21">${name}</button>`).join("")}</div>
@@ -11678,7 +11870,7 @@ globalThis.Workbench = (() => {
           <div id="fit21" role="status"></div>
           ${action("results21","Export residuals CSV")}
           <p>Residual = reading − model. RMSE gives more weight to larger misses. MAE is the mean absolute error. Bias is the mean signed error.</p>
-          <small>Readings for this graph appear in your lab report. Export before leaving the lab. They stay out of links and backups.</small>
+          <small>Readings are saved by graph and included in study backups, never in share links. Export the active graph with your report.</small>
         </section>
       </section>`;
     function select(view) {
@@ -11710,7 +11902,7 @@ globalThis.Workbench = (() => {
       $("cursor21").setAttribute("aria-label","Graph control for "+label(inputs[i]));
       update();
     }
-    $("input21").onchange=$("output21").onchange=()=>{stop();axes();};
+    $("input21").onchange=$("output21").onchange=()=>{stop();axes();save();};
     function change(x) {
       const values = [...get()];
       values[i]=x;
@@ -11751,7 +11943,7 @@ globalThis.Workbench = (() => {
       };
     }
     $("try21").onclick=()=>{
-      if(!pin)pin=[...get()];
+      if(!pin){pin=[...get()];save();}
       change(prediction.next);
       $("cursor21").focus({preventScroll:true});
       $("reading21").scrollIntoView({block:"nearest"});
@@ -11766,9 +11958,9 @@ globalThis.Workbench = (() => {
         return [label(item),fmt(a[k]),fmt(b[k]),fmt(delta),a[k]===0?"—":fmt(100*delta/Math.abs(a[k]))+"%"];
       }))+"<p>Percent change uses the magnitude of the pinned value. A dash means the baseline was zero.</p>";
     }
-    $("pin21").onclick=()=>{stop();pin=[...get()];select("compare");compare();};
+    $("pin21").onclick=()=>{stop();pin=[...get()];select("compare");compare();save();};
     $("restore21").onclick=()=>{if(pin)set([...pin]);};
-    $("remove21").onclick=()=>{pin=null;compare();};
+    $("remove21").onclick=()=>{pin=null;compare();save();};
     function target() {
       const field=$("wanted21"), goal=parseNumber(field.value);
       const [name,u]=inputs[i];
@@ -11832,7 +12024,7 @@ globalThis.Workbench = (() => {
     function edit(tag="") {
       sourceTag=tag;
       drafts.set(i+"-"+j,{text:$("paste21").value,tag});
-      fit();graph();
+      save();fit();graph();
     }
     $("paste21").oninput=()=>edit(sourceTag && $("paste21").value.trim() ? "Edited sample · " : "");
     $("erase21").onclick=()=>{$("paste21").value="";edit();};
@@ -11899,8 +12091,11 @@ globalThis.Workbench = (() => {
     }
     select("steps");
     axes();
-    return {update,report,x:()=>i,y:()=>j};
+    return {update,report,x:()=>i,y:()=>j,pinned:()=>pin};
   }
+  globalThis.addEventListener?.("beforeunload",e=>{
+    if(temporary.size){e.preventDefault();e.returnValue=true;}
+  });
   return {mount};
 })();
 
@@ -12078,6 +12273,10 @@ globalThis.Subnets = (() => {
           (n===challenge.capacity?"Correct host count.":"Check the number of host bits and reserve two addresses.");
       }catch(e){$("checkMsg21").textContent=e.message;}
     };
+    const prefix=A.state().v.prefix;
+    if(Number.isInteger(prefix)&&prefix>=24&&prefix<=30){
+      $("ipAddress21").value="192.0.2.0";$("prefix21").value=prefix;
+    }
     update();question();
   }
   return {ip,dotted,block,plan,open};
@@ -12349,7 +12548,7 @@ globalThis.CircuitLab = (() => {
       const ring=first===pin?"#ffdf7b":red===pin?"#ff8088":black===pin?"#a8bfff":marked.includes(pin)?"#8affde":null;
       labels+=`<g transform="translate(${x} ${y})" ${control('data-pin="'+pin+'"',"Pin "+pin+(volt!=null?" "+V(volt):""))}>
         <title>${pin}${volt==null?"":" · "+V(volt)}</title>
-        <circle r="23" fill="transparent"/><circle r="${ring?17:14}" fill="${taken?"#153446":"#0f2135"}" stroke-width="${ring?3:1.6}" stroke="${ring|| (taken?"#6ecfc3":"#39516d")}" class="dcSocket"/>
+        <circle r="33" fill="transparent"/><circle r="${ring?17:14}" fill="${taken?"#153446":"#0f2135"}" stroke-width="${ring?3:1.6}" stroke="${ring|| (taken?"#6ecfc3":"#39516d")}" class="dcSocket"/>
         <text text-anchor="middle" y="5" font-size="14" font-weight="700" fill="${ring||(taken?"#dcfff7":"#98aecb")}">${pin}</text>
         ${showV&&volt!=null?text(-32,-20,V(volt),"#b6d9ff",13):""}
       </g>`;
@@ -12402,8 +12601,8 @@ globalThis.CircuitLab = (() => {
   function report(d,table){
     const nodes=d.groups.filter(g=>g.terms.length);
     return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>MathVerse 22 · DC circuit report</title><style>body{max-width:850px;margin:auto;padding:24px;color:#152942;font:16px/1.5 system-ui}h2{color:#066760}svg{display:block;max-width:650px;margin:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid #ccd5de;font-size:13px}.dcEquation{color:#036760;font-weight:bold}section,tr{break-inside:avoid}.table20{overflow:auto}@media print{svg{width:75%}body{font-size:12px}}</style>
-      <body><h1>DC circuit report</h1><p>MathVerse 22 · Ideal steady-state model · ${new Date().toLocaleDateString()}</p>
+      <title>MathVerse 23 · DC circuit report</title><style>body{max-width:850px;margin:auto;padding:24px;color:#152942;font:16px/1.5 system-ui}h2{color:#066760}svg{display:block;max-width:650px;margin:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid #ccd5de;font-size:13px}.dcEquation{color:#036760;font-weight:bold}section,tr{break-inside:avoid}.table20{overflow:auto}@media print{svg{width:75%}body{font-size:12px}}</style>
+      <body><h1>DC circuit report</h1><p>MathVerse 23 · Ideal steady-state model · ${new Date().toLocaleDateString()}</p>
       ${board(d.edges,{mini:true})}
       <p>White arrows show conventional current. The table uses signed references. Positive power is absorbed. A dash indicates no common voltage reference.</p>
       ${table(headings,outputTable(d))}<h2>1. Kirchhoff’s current law</h2>
@@ -12422,13 +12621,13 @@ globalThis.CircuitLab = (() => {
     function draw(){
       const rows=examples[0].rows.map(r=>r[0]==="S"?[...r.slice(0,3),+closed]:r);
       const d=solve(rows);
-      container.innerHTML=`<div><div class="over20">Electrical engineering &nbsp; / &nbsp; New in 22</div>
-        <h2>Circuit laboratory</h2>
-        <p>What happens to the battery current when you disconnect the 600 Ω branch?</p>
+      container.innerHTML=`<div><div class="over20">Interactive experiment &nbsp; / &nbsp; 01</div>
+        <h2>Follow the current</h2>
+        <p>Predict the current through R1. Toggle the switch to test your prediction.</p>
         <div class="dcStats"><span>Battery current <strong>${I(-d.vars[0].current)}</strong></span><span>Switch S1 <strong>${closed?"Closed":"Open"}</strong></span></div>
         <div class="dcRow">${A.btn("go:circuit-lab?state="+encodeURIComponent(JSON.stringify({circuit:JSON.stringify(rows)})),"Open circuit lab","","primary")}
         <button class="mvb" type="button" id="toggleHero22">${closed?"Open":"Close"} switch</button></div></div>
-        <div class="dcPreview">${board(d.edges,{mini:true})}</div>`;
+        <div class="dcPreview"><div class="scope23"><b>DC</b> &nbsp; Mixed network &nbsp; / &nbsp; 12 V</div>${board(d.edges,{mini:true})}</div>`;
       $("toggleHero22").onclick=()=>{closed=!closed;draw();$("toggleHero22").focus({preventScroll:true});};
     }
     draw();
@@ -12465,6 +12664,7 @@ globalThis.CircuitLab = (() => {
         <section class="dcCard dcMain">
           <div class="dcTools" role="group" aria-label="Circuit tools">${Object.entries(tools).map(([k,t])=>`<button type="button" data-tool22="${k}">${glyph(k)}${t}</button>`).join("")}</div>
           <div id="help22" role="status"></div>
+          <details id="pinPad23"><summary>Large pin controls · A–T</summary><p>Choose a tool above, then pick the same pins here as on the diagram.</p><div class="pins23">${pins.map(pin=>`<button class="mvb" data-socket="${pin}" aria-label="Pin ${pin}">${pin}</button>`).join("")}</div></details>
           <div id="window22"><div id="board22"></div></div>
           <div class="dcFoot"><div class="dcRow">${btn("undo22","Undo")}${btn("redo22","Redo")}${btn("zoom22","Enlarge")}</div>
           <div class="dcRow"><label><input type="checkbox" id="flow22" checked> Flow arrows</label><label><input type="checkbox" id="volts22"> Pin volts</label></div></div>
@@ -12727,6 +12927,7 @@ globalThis.CircuitLab = (() => {
         $("board22").querySelector(q)?.focus({preventScroll:true});
       }
     }
+    $("pinPad23").onclick=e=>{const pin=e.target.closest("[data-socket]")?.dataset.socket;if(pin)hit(pin);};
     $("board22").onclick=activate;
     $("board22").onkeydown=e=>{
       if(e.key==="Enter"||e.key===" "){e.preventDefault();activate(e);}
@@ -12788,6 +12989,228 @@ globalThis.CircuitLab = (() => {
 
 </script>
 <script>
+// Pure question generation and scheduling shared by Node tests and the offline UI.
+globalThis.Learning23 = (() => {
+  const { labs, correct } = Engineering;
+  const circuit = {
+    id:"circuit-lab",title:"Circuit laboratory · mixed network, S1 open",
+    inputs:[["Battery","V",12,1,48,1],["R1, series","Ω",100,10,1000,10],["R2, remaining branch","Ω",300,10,1000,10]],
+    outputs:[["R1 current","mA"],["R2 voltage","V"],["Battery power","W"]],
+    run:(v,r,s)=>[1000*v/(r+s),v*s/(r+s),v*v/(r+s)]
+  };
+  const subnet = {
+    id:"subnets",title:"IPv4 · split 192.0.2.0/24 into equal LANs",
+    inputs:[["New prefix","bits",26,24,30,1],["Requested devices per LAN","hosts",30,1,254,1],["Reserved per LAN","hosts",1,0,20,1]],
+    outputs:[["Number of LANs",""],["Usable addresses per LAN",""],["Spare per LAN (negative means short)",""]],
+    run:(p,d,r)=>[2**(p-24),2**(32-p)-2,2**(32-p)-2-d-r]
+  };
+  const tasks = [...labs,circuit,subnet], byId=Object.fromEntries(tasks.map(l=>[l.id,l]));
+  function taskLink(lab,params) {
+    const state=lab==="circuit-lab" ? {circuit:JSON.stringify(DC22.examples[0].rows.map(([k,a,b,v])=>
+      [k,a,b,k==="V"?params[0]:k==="S"?0:k==="R"&&a==="A"?params[1]:k==="R"&&a==="H"?params[2]:v]))}
+      : lab==="subnets" ? {prefix:params[0]} : Object.fromEntries(params.map((x,i)=>["p"+i,x]));
+    return lab+"?state="+encodeURIComponent(JSON.stringify(state));
+  }
+  function variant(l,d,previous,random=Math.random) {
+    // The RMS task depends on peak voltage, irrespective of time or frequency.
+    let q;
+    for(let count=0;count<60;count++) {
+      const params=l.inputs.map(([, ,init,min,max,step],i)=>{
+        if(i>d && !(l.id==="scope"&&d===1&&i===2))return init;
+        return +(min+Math.floor(random()*(1+Math.round((max-min)/step)))*step).toFixed(8);
+      });
+      const result=l.run(...params);
+      q={d,idx:d,params,result,help:false,tries:0};
+      if(!correct(previous,result[d]))break;
+    }
+    return q;
+  }
+  const intervals = [1,3,7,14,30];
+  function schedule(old={},mode,now=Date.now()){
+    const passed=mode==="independent", level=passed ? Math.min(5,(old.level||0)+1) : 0;
+    return {mode,level,attempts:(old.attempts||0)+1,updated:now,
+      due:now+(passed?intervals[level-1]*86400000:0)};
+  }
+  function hint(l,quiz,value) {
+    const target=quiz.result[quiz.idx], unit=l.outputs[quiz.idx][1];
+    if(target&&Math.sign(value)!==Math.sign(target)&&value!==0)return "Check the sign. Which direction or reference is positive?";
+    if(target&&value&&[1e-6,.001,1000,1e6].some(x=>correct(value/target,x)))
+      return "Check metric prefixes. Convert the result to "+unit+" before entering it.";
+    if(l.id==="scope"&&quiz.idx===1)return "RMS depends on the peak. Divide peak voltage by the square root of two.";
+    if(l.id==="beam"&&quiz.idx===0)return "Start with half the load at each support. How far is the midpoint from one support?";
+    return "Your result is "+(value<target?"low":"high")+". Check "+l.inputs[0][0].toLowerCase()+" and the requested units. "+l.formula;
+  }
+  return {tasks,byId,variant,schedule,hint,taskLink};
+})();
+
+</script>
+<script>
+// Student tools share the lab models. Recorded values are recomputed from inputs.
+globalThis.Experience23=(()=>{
+  const $=id=>document.getElementById(id);
+  const {byId,dept,validParams}=Engineering;
+  const {fmt}=Experiments;
+  const go=(A,id,label,cls="")=>A.btn("go:"+id,label,"",cls);
+  const nav=(lab,state)=>lab+"?state="+encodeURIComponent(JSON.stringify(state));
+  const button=(id,text,cls="")=>`<button class="mvb ${cls}" id="${id}">${text}</button>`;
+  const object=v=>v&&typeof v==="object"&&!Array.isArray(v);
+  const isLab=k=>Object.hasOwn(byId,k);
+  const entries=(v,test)=>!!object(v)&&Object.entries(v).every(([k,x])=>test(k,x));
+  const tests=[
+    ["scope","Sensor power","Set the peak so a sine wave delivers 7–7.2 V RMS.",([,,a],[,x])=>x>=7&&x<=7.2,"RMS equals peak divided by √2.",[2,100,10]],
+    ["gears","Conveyor gearbox","Keep the motor at 600 rpm. Get 200 rpm at the belt.",([n],[x])=>n===600&&Math.abs(x-200)<.01,"Aim for three times as many teeth on the driven gear.",[600,16,48]],
+    ["beam","Footbridge stiffness","Hold 1,000 N over 4 m and limit deflection to 4 mm.",([s,p],[,,x])=>s===4&&p===1000&&x<=4,"A larger bending rigidity reduces deflection.",[4,1000,400]],
+    ["cache","Low-latency processor","With a 2 ns hit and 80 ns miss penalty, reach 4 ns average or less.",([,t,p],[x])=>t===2&&p===80&&x<=4,"Raise the hit rate to reduce the penalty term.",[98,2,80]],
+    ["lift","Wing sizing","Support 4,000 kg at 65 m/s with a lift coefficient of 0.8. Change the area.",([v,,c],[,,m])=>v===65&&c===.8&&m>=4000,"At fixed speed and coefficient, lift scales with wing area.",[65,20,.8]],
+    ["surface","Saddle survey","Keep a = 1. Find a point with height 0 and positive x slope.",([,,a],[z,x])=>a===1&&Math.abs(z)<1e-8&&x>0,"Compare the magnitudes of x and y.",[1,1,1]],
+    ["precision","Quality inspection","Keep 80 true positives and 20 misses. Raise precision to at least 95%.",([t,,n],[x])=>t===80&&n===20&&x>=95,"Keep true positives fixed and reduce false alarms.",[80,4,20]],
+    ["arm","Robotic pick and place","Use 32 cm links. Lift the tool to at least 45 cm while reaching at least 30 cm horizontally.",([,,l],[h,x])=>l===32&&h>=45&&x>=30,"Try aligning the links near 45 degrees.",[45,0,32]]
+  ];
+  function validate(k,v){
+    if(k==="portfolio23")return Array.isArray(v)&&v.length<=80&&v.every(x=>object(x)&&isLab(x.id)&&validParams(byId[x.id],x.values)&&Number.isFinite(x.date)&&typeof x.text==="string"&&x.text.length<=1600);
+    if(k==="reviews23")return entries(v,(key,r)=>{const [id,d]=key.split("/");return isLab(id)&&/^[012]$/.test(d)&&object(r)&&Number.isFinite(r.due)&&Number.isFinite(r.updated)&&Number.isInteger(r.level)&&r.level>=0&&r.level<=5&&Number.isInteger(r.attempts)&&["guided","retry","independent"].includes(r.mode)});
+    if(k==="drafts23")return entries(v,(id,r)=>isLab(id)&&object(r)&&[r.x,r.y].every(i=>[0,1,2].includes(i))&&
+      (!r.pin||validParams(byId[id],r.pin))&&entries(r.items,(key,x)=>/^[012]-[012]$/.test(key)&&object(x)&&typeof x.text==="string"&&x.text.length<=16000&&["","Edited sample · ","Simulated sample · "].includes(x.tag)));
+    if(k==="mastery23")return entries(v,(id,x)=>isLab(id)&&Array.isArray(x)&&new Set(x).size===x.length&&x.every(n=>[0,1,2].includes(n)));
+    if(k==="mission23")return entries(v,(id,x)=>isLab(id)&&validParams(byId[id],x));
+    if(k==="lesson23")return object(v)&&[6,9,12].includes(v.volts)&&typeof v.answer==="string"&&v.answer.length<=500;
+    return false;
+  }
+  function pending(A){
+    return Object.entries(A.read("reviews23",{})).filter(([k,r])=>r.due<=Date.now()).sort((a,b)=>a[1].due-b[1].due);
+  }
+  function home(A){
+    const count=pending(A).length, cards=A.read("portfolio23",[]).length;
+    const progress=Object.values(A.read("mastery23",{})).flat().length;
+    const row=(id,label,value,glyph)=>A.btn("go:"+id,`<span><b>${label}</b><small>${value}</small></span>`,glyph,"quick23");
+    $("featured22").insertAdjacentHTML("afterend",`<div class="dash23">${row("missions","Field challenges",Object.keys(A.read("mission23",{})).length+" of 8 designs tested","bolt")}${row("roadmap","Learning path",count?count+" ready to review":progress+" of 96 independent checks","bars")}${row("portfolio","Portfolio",cards?cards+" saved experiments":"Save your first experiment","book")}</div>`);
+  }
+  function reviews(A){
+    const items=Object.entries(A.read("reviews23",{})).sort((a,b)=>a[1].due-b[1].due);
+    const old=Object.values(A.read("mastery20",{})).flat().length;
+    $("stage20").firstElementChild.insertAdjacentHTML("afterend",`<section class="panel20"><div class="over20">Spaced practice</div>
+    <h2>${pending(A).length} ready to review</h2><p>Start with missed or guided questions. Pass without help to return in 1, 3, 7, 14 and then 30 days.</p>
+    ${old?"<p>"+old+" earlier practice completions retained separately. V23 tracks independent attempts from now on.</p>":""}
+    <div class="review23">${items.map(([k,r])=>{
+      const [id,d]=k.split("/");
+      return go(A,nav(id,{practice:+d}),A.esc(byId[id].title)+" · "+["Beginner","Intermediate","Advanced"][d]+"<small>"+r.mode+" / "+(r.due<=Date.now()?"Review now":new Date(r.due).toLocaleDateString())+"</small>");
+    }).join("")}</div></section>`);
+  }
+  function missions(A){
+    const done=A.read("mission23",{});
+    $("stage20").innerHTML=`<div class="over20">Design studio &nbsp; / &nbsp; ${Object.keys(done).length} of 8</div><h1>Field challenges</h1>
+    <p>Change the model to meet a design brief. Check the result, then describe your reasoning and save it to your portfolio.</p>
+    <div class="missionGrid23">${tests.map(([id,name,brief],i)=>{
+      const l=byId[id],v=done[id]||l.defaults;
+      return `<article class="panel20"><div class="model23">${Scene20(l,v,{},true)}</div><div class="over20" style="color:var(--accent)">0${i+1} / ${dept[i][1]}</div><h2>${name}</h2><p>${brief}</p>
+      ${go(A,nav(id,{mission:true,p0:v[0],p1:v[1],p2:v[2]}),done[id]?"✓ Revisit design":"Start challenge","primary")}</article>`;
+    }).join("")}</div>`;
+  }
+  function lab(A,l,get,camera,pinned){
+    const mission=tests.find(t=>t[0]===l.id);
+    const stage=$("stage20");
+    const show=A.state().v.mission===true;
+    if(mission){
+      const [id,title,brief,pass,hint]=mission;
+      stage.querySelector(".labgrid20").insertAdjacentHTML("beforebegin",`<details class="brief23" ${show?"open":""}><summary>Design brief &nbsp; / &nbsp; ${title}</summary><p>${brief}</p>${button("checkDesign23","Check design","primary")} ${go(A,"missions","All challenges")} <span role="status" id="result23"></span></details>`);
+      $("checkDesign23").onclick=()=>{
+        const v=get(),success=pass(v,l.run(...v));
+        const saved=success&&A.write("mission23",{...A.read("mission23",{}),[id]:v});
+        $("result23").textContent=success?(saved?"✓ Design passed and saved. Add it to your portfolio.":"Design passed. Storage unavailable."):"Try again. "+hint;
+      };
+    }
+    $("meters20").insertAdjacentHTML("afterend",`<details class="brief23" id="twins23"><summary>3D comparison · rotate both models together</summary>
+    <div class="twin23"><div><small id="baseTitle23"></small><div id="baseline23"></div></div><div><small>Live model</small><div id="live23"></div></div></div><p id="delta23"></p></details>`);
+    Experience23.refresh=()=>{
+      if(!$("twins23")?.open)return;
+      const v=get(), ref=pinned()||l.defaults, x=l.run(...ref),y=l.run(...v);
+      $("baseTitle23").textContent=pinned()?"Pinned trial":"Default model";
+      $("baseline23").innerHTML=Scene20(l,ref,camera(),true);
+      $("live23").innerHTML=Scene20(l,v,camera(),true);
+      $("delta23").textContent=l.outputs.map(([n,u],i)=>"Δ "+n+" "+fmt(y[i]-x[i])+" "+u).join(" · ");
+    };
+    $("twins23").ontoggle=Experience23.refresh;
+    for(const id of ["pin21","remove21","try21"])$(id).addEventListener("click",Experience23.refresh);
+    $("reflection20").parentElement.insertAdjacentHTML("afterend",`<div class="row20">${button("journal23","Save to portfolio","primary")}${go(A,"portfolio","View portfolio")}</div>`);
+    $("journal23").onclick=()=>{
+      const items=A.read("portfolio23",[]);
+      if(items.length>=80)return A.toast("Portfolio full. Export it and remove an entry first.");
+      if(A.write("portfolio23",[{id:l.id,date:Date.now(),values:[...get()],text:$("reflection20").value},...items]))A.toast("Experiment saved to portfolio");
+    };
+    if([0,1,2].includes(A.state().v.practice))requestAnimationFrame(()=>$("quiz20")?.scrollIntoView({block:"center"}));
+  }
+  function portfolio(A){
+    const items=A.read("portfolio23",[]), root=$("stage20");
+    function entry(x,i,print){
+      const l=byId[x.id], out=l.run(...x.values);
+      const fields=(fields,values)=>fields.map(([n,u],j)=>n+" = "+fmt(values[j])+" "+u).join(" · ");
+      return `<article class="panel20"><div class="over20">${new Date(x.date).toLocaleString()}</div><h2>${l.title}</h2><div class="model23">${Scene20(l,x.values,{},true)}</div>
+      <p>${fields(l.inputs,x.values)}</p><strong>${fields(l.outputs,out)}</strong><p style="white-space:pre-wrap">${A.esc(x.text||"No reflection added")}</p>
+      ${print?"":go(A,Learning23.taskLink(l.id,x.values),"Reopen model","primary")+' <button class="mvb" data-remove23="'+i+'">Remove</button>'}</article>`;
+    }
+    root.innerHTML=`<div class="over20">Personal journal &nbsp; / &nbsp; ${items.length} of 80</div><h1>Portfolio</h1>
+    <p>Each entry preserves a model, its readings and your reflection. Check for private information before sharing.</p>
+    ${items.length?button("export23","Export portfolio","primary"):'<section class="panel20"><h2>Start with one experiment</h2><p>Open a lab, change a parameter and write a conclusion under Observations. Select Save to portfolio.</p>'+go(A,"missions","Choose a challenge","primary")+"</section>"}
+    <div class="missionGrid23">${items.map((x,i)=>entry(x,i,false)).join("")}</div>`;
+    if(items.length)$("export23").onclick=()=>A.download("MathVerse-23-portfolio.html",
+      '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MathVerse portfolio</title><style>body{font:16px/1.6 system-ui;max-width:780px;margin:auto;padding:20px;color:#173349}article{break-inside:avoid;border-top:2px solid #198477;padding:22px 0;overflow-wrap:anywhere}svg{max-width:100%;height:220px;background:#102031;border-radius:14px}</style><h1>MathVerse · Experiment portfolio</h1>'+items.map((x,i)=>entry(x,i,true)).join(""),"text/html");
+    root.querySelectorAll("[data-remove23]").forEach(b=>b.onclick=()=>{
+      if(confirm("Remove this entry from your portfolio?")&&A.write("portfolio23",items.filter((_,i)=>i!==+b.dataset.remove23)))portfolio(A);
+    });
+  }
+  // Each row contains the complete guided exercise, including feedback and report labels.
+  const copy=[
+    ["Five-minute lab · Where does the current go?","Use the mixed network. A 100 Ω resistor feeds two parallel paths of 300 Ω and 600 Ω. S1 removes the 600 Ω path. Predict R1 current before and after opening S1.","Source","Closed · mA","Open · mA","Why does the current change?","Check prediction","Enter both currents in milliamps.","Correct measurements.","Try again. Add the equivalent parallel resistance to the series resistor.","Opening S1 raises total resistance from 300 Ω to 400 Ω. R1 current falls. The remaining path still conducts.","Open this circuit","Export lesson","Hint","Compute the parallel resistance first, then use I = V/R.","Answer key","Your prediction","Change the voltage for another attempt."],
+    ["پانچ منٹ کا تجربہ · رو کہاں جاتی ہے؟","سو اوہم کی مزاحمت کے بعد تین سو اور چھ سو اوہم کی دو متوازی شاخیں ہیں۔ سوئچ کھولنے سے چھ سو اوہم والی شاخ الگ ہو جاتی ہے۔ دونوں حالتوں میں پہلی مزاحمت کی رو کا اندازہ لگائیں۔","وولٹیج","بند · ملی ایمپیئر","کھلا · ملی ایمپیئر","رو کیوں بدلتی ہے؟","جواب جانچیں","دونوں قدریں ملی ایمپیئر میں لکھیں۔","دونوں جواب درست ہیں۔","دوبارہ کوشش کریں۔ متوازی مزاحمت کو پہلی مزاحمت میں جمع کریں۔","سوئچ کھولنے سے کل مزاحمت تین سو سے چار سو اوہم ہو جاتی ہے۔ رو کم ہوتی ہے مگر دوسری شاخ سے گزرتی رہتی ہے۔","سرکٹ کھولیں","رپورٹ حاصل کریں","اشارہ","پہلے متوازی مزاحمت نکالیں، پھر وولٹیج کو کل مزاحمت سے تقسیم کریں۔","درست جواب","آپ کا اندازہ","دوبارہ مشق کے لیے وولٹیج بدلیں۔"],
+    ["Laboratorio de cinco minutos · ¿Adónde va la corriente?","Una resistencia de 100 Ω alimenta dos ramas en paralelo de 300 Ω y 600 Ω. S1 desconecta la de 600 Ω. Calcula la corriente en R1 antes y después de abrir S1.","Fuente","Cerrado · mA","Abierto · mA","¿Por qué cambia la corriente?","Comprobar","Escribe ambas corrientes en miliamperios.","Mediciones correctas.","Inténtalo otra vez. Suma la resistencia equivalente en paralelo y la resistencia en serie.","Al abrir S1 la resistencia total sube de 300 Ω a 400 Ω. La corriente en R1 baja y la otra rama sigue conduciendo.","Abrir circuito","Exportar informe","Pista","Calcula la resistencia en paralelo. Luego usa I = V/R.","Solución","Tu predicción","Cambia el voltaje para volver a intentarlo."],
+    ["تجربة في خمس دقائق · أين يمر التيار؟","تغذي مقاومة 100 أوم فرعين متوازيين بمقاومة 300 و600 أوم. يفصل المفتاح فرع 600 أوم. توقّع التيار في المقاومة الأولى قبل فتح المفتاح وبعده.","الجهد","مغلق · ملي أمبير","مفتوح · ملي أمبير","لماذا يتغير التيار؟","تحقق","أدخل التيارين بالملي أمبير.","القياسات صحيحة.","حاول مجدداً. اجمع المقاومة المكافئة للتوازي مع مقاومة التوالي.","ترتفع المقاومة الكلية من 300 إلى 400 أوم عند فتح المفتاح. ينخفض التيار ويستمر في الفرع المتبقي.","افتح الدائرة","تنزيل التقرير","تلميح","احسب المقاومة المكافئة للتوازي ثم اقسم الجهد على المقاومة الكلية.","الإجابة","توقعك","غيّر الجهد لمحاولة أخرى."]
+  ];
+  function lesson(A){
+    const index=+A.read("locale",0)||0, t=copy[index]||copy[0], rtl=index===1||index===3;
+    const saved=A.read("lesson23",{volts:12,answer:""});
+    $("dc22").querySelector(".dcTitle").insertAdjacentHTML("afterend",`<details class="brief23" id="lesson23" lang="${["en","ur","es","ar"][index]}" dir="${rtl?"rtl":"ltr"}" ${A.state().v.lesson?"open":""}>
+    <summary>${t[0]}</summary><p>${t[1]}</p><div class="answers23">
+    <label>${t[2]}<select dir="ltr" id="source23">${[12,9,6].map(v=>'<option value="'+v+'">'+v+' V</option>').join("")}</select></label>
+    <label>${t[3]}<input inputmode="decimal" dir="ltr" id="closed23"></label>
+    <label>${t[4]}<input inputmode="decimal" dir="ltr" id="open23"></label></div>
+    <label>${t[5]}<textarea maxlength="500" id="why23">${A.esc(saved.answer)}</textarea></label>
+    <div class="row20">${button("verify23",t[6],"primary")}${button("clue23",t[13])}${button("build23",t[11])}${button("printLesson23",t[12])}</div><p role="status" id="feedback23"></p></details>`);
+    const v=()=>+$("source23").value;
+    $("source23").value=saved.volts;
+    const store=()=>A.write("lesson23",{volts:v(),answer:$("why23").value});
+    $("why23").oninput=store;
+    $("source23").onchange=()=>{$("feedback23").textContent=$("closed23").value=$("open23").value="";store();};
+    $("clue23").onclick=()=>$("feedback23").textContent=t[14];
+    $("build23").onclick=()=>{
+      store();
+      A.go(nav("circuit-lab",{circuit:JSON.stringify(DC22.examples[0].rows.map(r=>r[0]==="V"?[...r.slice(0,3),v()]:r))}));
+    };
+    function check(report){
+      const entered=["closed23","open23"].map(k=>Experiments.parseNumber($(k).value.replace(/[٠-٩۰-۹]/g,n=>String(n.charCodeAt(0)&15)).replace("٫",".")));
+      if(!entered.every(Number.isFinite))return $("feedback23").textContent=t[7];
+      const expected=[1000*v()/300,1000*v()/400];
+      const pass=expected.every((n,i)=>Engineering.correct(entered[i],n));
+      $("feedback23").textContent=pass?t[8]+" "+t[10]+" "+t[17]:t[9];
+      store();
+      if(report)A.download("MathVerse-circuit.txt",[t[0],t[1],t[2]+" "+v()+" V",t[16],t[3]+" "+entered[0],t[4]+" "+entered[1],t[5],$("why23").value,t[15],t[3]+" "+fmt(expected[0]),t[4]+" "+fmt(expected[1]),t[10]].join("\n"));
+    }
+    $("verify23").onclick=()=>check(false);
+    $("printLesson23").onclick=()=>check(true);
+  }
+  function tutor(A,l){
+    if(!l)return "";
+    const v=l.inputs.map((x,i)=>Number($("pn"+i)?.value??x[2]));
+    const {steps,question,answer}=Experiments.explain(l,v);
+    const last=Object.entries(A.read("reviews23",{})).filter(([k])=>k.startsWith(l.id+"/")).sort((a,b)=>b[1].updated-a[1].updated)[0];
+    return `<div class="coach23"><strong>Offline coach</strong><p>${last&&last[1].mode!=="independent"?"Revisit "+l.outputs[+last[0].split("/")[1]][0]+". ":""}${A.esc(question)}</p>
+    <details><summary>Hint · identify the relationship</summary><p>${A.esc(l.formula)}</p></details>
+    <details><summary>Explain with these model inputs</summary><p>${A.esc(answer)}</p>${steps.map(s=>"<p>"+A.esc(s.title+" · "+s.equation+" = "+s.result)+"</p>").join("")}</details></div>`;
+  }
+  return {home,missions,portfolio,lab,lesson,reviews,validate,tests,tutor,refresh:null};
+})();
+
+</script>
+<script>
 globalThis.MV20 = (() => {
   const { dept, labs, byId } = Engineering;
   const $ = (id) => document.getElementById(id),
@@ -12807,6 +13230,34 @@ globalThis.MV20 = (() => {
     grades = {},
     plan;
   const translations = {
+    "Field challenges":["عملی مسائل","Retos prácticos","تحديات عملية"],
+    "Portfolio":["میرا کام","Portafolio","ملف الإنجاز"],
+    "Save to portfolio":["کام محفوظ کریں","Guardar en portafolio","حفظ في الملف"],
+    "View portfolio":["میرا کام دیکھیں","Ver portafolio","عرض الملف"],
+    "Start challenge":["شروع کریں","Empezar reto","ابدأ التحدي"],
+    "Export portfolio":["کام ڈاؤن لوڈ کریں","Exportar portafolio","تصدير الملف"],
+    "Design brief":["عملی سوال","Objetivo","هدف التصميم"],
+    "Check design":["ڈیزائن جانچیں","Verificar diseño","تحقق من التصميم"],
+    "New question":["نیا سوال","Nueva pregunta","سؤال جديد"],
+    "Try independently":["خود کوشش کریں","Intentar sin ayuda","حاول بنفسك"],
+    "Hint":["اشارہ","Pista","تلميح"],
+    "Check your understanding":["اپنی سمجھ جانچیں","Comprueba lo aprendido","اختبر فهمك"],
+    "Follow the current":["رو کا راستہ","Sigue la corriente","تتبّع التيار"],
+    "Predict the current through R1. Toggle the switch to test your prediction.":["پہلی مزاحمت میں رو کا اندازہ لگائیں اور سوئچ سے جواب جانچیں۔","Predice la corriente en R1 y cambia el interruptor para comprobarla.","توقّع التيار في المقاومة الأولى ثم غيّر وضع المفتاح للتحقق."],
+    "Open switch":["سوئچ کھولیں","Abrir interruptor","افتح المفتاح"],
+    "Close switch":["سوئچ بند کریں","Cerrar interruptor","أغلق المفتاح"],
+    "Battery current":["بیٹری کی رو","Corriente de batería","تيار البطارية"],
+    "Open":["کھلا","Abierto","مفتوح"],
+    "Closed":["بند","Cerrado","مغلق"],
+    "Measurements":["پیمائش","Mediciones","القياسات"],
+    "Pin current trial":["تجربہ محفوظ کریں","Fijar ensayo","تثبيت التجربة"],
+    "Saved work restored":["محفوظ کام بحال ہوا","Trabajo restaurado","تمت استعادة العمل"],
+    "Draft saved on this device":["مسودہ محفوظ ہو گیا","Borrador guardado aquí","تم حفظ المسودة محليًا"],
+    "Export lesson":["سبق محفوظ کریں","Exportar informe","تصدير الدرس"],
+    "Device privacy":["رازداری","Privacidad","خصوصية الجهاز"],
+    "Start disposable session":["عارضی نشست شروع کریں","Iniciar sesión temporal","بدء جلسة مؤقتة"],
+    "Clear session and exit":["نشست صاف کر کے نکلیں","Borrar sesión y salir","مسح الجلسة والخروج"],
+    "First try without hints earns credit. Help starts a guided attempt.":["بغیر اشارے کے پہلی کوشش پر نمبر ملتے ہیں۔","El primer intento sin pistas cuenta. Pedir ayuda inicia una práctica guiada.","تحتسب المحاولة الأولى دون مساعدة. التلميح يبدأ تدريبًا موجهًا."],
     "Engineering labs": ["انجینئرنگ لیبز", "Laboratorios", "مختبرات الهندسة"],
     Departments: ["شعبہ جات", "Departamentos", "الأقسام"],
     "Learning path": ["تعلیمی راستہ", "Plan de estudio", "مسار التعلم"],
@@ -12943,7 +13394,7 @@ globalThis.MV20 = (() => {
     A = api;
     locale = +A.read("locale", 0);
     if (![1, 2, 3].includes(locale)) locale = 0;
-    grades = A.read("mastery20", {});
+    grades = A.read("mastery23", {});
     plan = +A.read("plan20", 7);
     if (!dept[plan]) plan = 7;
     const register = (key, name, guide, priv = true) => {
@@ -12962,6 +13413,8 @@ globalThis.MV20 = (() => {
     A.labs["circuit-lab"].tags="Kirchhoff KCL KVL Ohm battery resistor multimeter switch circuit electricity voltage current wires branch engineering";
     register("subnets", "IPv4 subnetting", "Calculate a network, inspect its bits and plan subnets with VLSM.");
     Object.assign(A.labs.subnets,{tags:"IP address CIDR prefix mask broadcast computer networks host bits VLSM networking"});
+    register("missions","Field challenges","Design and test solutions to practical problems.");
+    register("portfolio","Portfolio","Review and export your experiment journal.");
     register("roadmap", "Learning path", "Choose a department and solve a new question at each level.");
     register("sheets", "Formula sheets", "Download the equations and the units for an entire department.");
     register("classroom", "Classroom", "Share a lab challenge and review submitted work.");
@@ -13000,6 +13453,8 @@ globalThis.MV20 = (() => {
     return (
       navLink("departments", "Engineering labs", "cube") +
       A.btn("calc20", "Calculator", "solve") +
+      navLink("missions","Field challenges","bolt") +
+      navLink("portfolio","Portfolio","book") +
       navLink("roadmap", "Learning path", "bars") +
       navLink("circuit-lab","Circuit laboratory","bolt") +
       navLink("subnets", "IPv4 subnetting", "graph") +
@@ -13024,6 +13479,7 @@ globalThis.MV20 = (() => {
     }
     if (cmd === "tutor20") {
       document.body.classList.remove("drawer");
+      if(quiz&&!quiz.finished)quiz.help=true;
       Campus20.tutor();
       return true;
     }
@@ -13054,6 +13510,7 @@ globalThis.MV20 = (() => {
     exitFocus();
     Calc20.close();
     current = null;
+    Experience23.refresh=null;
     bench = null;
     circuits = null;
     quiz = null;
@@ -13082,7 +13539,7 @@ globalThis.MV20 = (() => {
       $("canvas14")?.prepend(extra);
     }
     const title = $("rail").querySelector(".mbrand");
-    if (!title.querySelector("small")) title.insertAdjacentHTML("beforeend", "<small>22</small>");
+    if (!title.querySelector("small")) title.insertAdjacentHTML("beforeend", "<small>23</small>");
     translate();
   }
   function show() {
@@ -13092,12 +13549,17 @@ globalThis.MV20 = (() => {
     root.innerHTML = '<div id="stage20"></div>';
     root.scrollTop = 0;
     if (key === "departments") catalog();
-    else if (key === "roadmap") roadmap();
+    else if(key==="missions") Experience23.missions(A);
+    else if(key==="portfolio") Experience23.portfolio(A);
+    else if (key === "roadmap"){roadmap(); Experience23.reviews(A);}
     else if (key === "circuit-lab") circuits=CircuitLab.open(A,table);
     else if (key === "subnets") Subnets.open({A,header,table});
     else if (key === "sheets") sheets();
     else if (labNow()) labpage(labNow());
     else Campus20.display(key);
+    if(key==="circuit-lab")Experience23.lesson(A);
+    if(key==="departments"&&selection<0)Experience23.home(A);
+    if(StudyStore.shared())$("stage20").insertAdjacentHTML("afterbegin",'<div class="tag23">Disposable session · export before you leave '+link("account","Manage")+'</div>');
   }
   function choices(value) {
     return (
@@ -13112,15 +13574,12 @@ globalThis.MV20 = (() => {
     const stage = $("stage20");
     stage.innerHTML =
       header(
-        "MathVerse  /  Lab library",
+        "MathVerse &nbsp; / &nbsp; Lab library",
         "Engineering labs",
-        "8 departments &nbsp;·&nbsp; 32 experiments &nbsp;·&nbsp; Worked calculations and practice",
+        "Explore 32 models across 8 departments. Predict, test and review your results.",
       ) +
       (selection < 0 ? '<section id="featured22"></section>' : "") +
       (selection === 0 ? link("circuit-lab","Circuit laboratory","primary") : "") +
-      (selection < 0 ? '<div class="launch21">' +
-          [["beam?state=%7B%22axisY%22%3A2%7D","Civil","Calculate beam deflection"],["subnets","Networking","Split an IPv4 network"],["precision","Machine learning","Compare precision and recall"]].map(([id,field,task])=>
-            '<button data-do="go:'+id+'"><small>'+field+'</small><strong>'+task+'</strong></button>').join("")+'</div>' : "") +
       '<div class="section20"><h2>' +
       (selection < 0 ? "Departments" : localized(dept[selection][0])) +
       "</h2>" +
@@ -13154,6 +13613,9 @@ globalThis.MV20 = (() => {
             .join("") +
           "</div>"
         : choices(selection) + cards(labs.filter((l) => l.d === selection))) +
+      (selection < 0 ? '<div class="launch21">' +
+          [["circuit-lab?state=%7B%22lesson%22%3Atrue%7D","5-minute lesson","Where does the current go?"],["subnets","Networking","Split an IPv4 network"],["precision","Machine learning","Compare precision and recall"]].map(([id,field,task])=>
+            '<button data-do="go:'+id+'"><small>'+field+'</small><strong>'+task+'</strong></button>').join("")+'</div>' : "") +
       (selection < 0
         ? '<section class="hero20 robot22"><div class="heroCopy"><div class="over20"><i></i> Featured experiment &nbsp; / &nbsp; Robotics</div><h2>Robotic arm</h2><p>Bend the elbow. How high can you lift the gripper with the shoulder fixed at 58°?</p><label class="heroRange21" for="angle21"><span id="elbow21"></span><strong id="height21"></strong><input id="angle21" type="range" min="-98" max="-38" step="1" value="-68" aria-label="Elbow angle in degrees"></label><div>' +
           link("arm?state=%7B%22axisX%22%3A1%7D", "Open lab", "primary") +
@@ -13287,7 +13749,7 @@ globalThis.MV20 = (() => {
       done +
       '" max="12"></progress><p>' +
       (next
-        ? "Next up · " + next.title + " / " + levels[level(next)]
+        ? "Next up · " + next.title + " / " + levels[levels.findIndex((_,i)=>!grades[next.id]?.includes(i))]
         : "Path completed. Revisit any lab for a new problem.") +
       "</p>" +
       link(next?.id || list[0].id, next ? "Continue" : "Review", "primary") +
@@ -13464,11 +13926,12 @@ globalThis.MV20 = (() => {
       lab:l, A, table, stop, get:()=>values,
       set(nextValues){ stop(); values=nextValues; update(); }
     });
+    Experience23.lab(A,l,()=>values,()=>cam,()=>bench.pinned());
     wireOrbit($("scene20"), cam, paint);
     update();
     records();
     challenge(
-      Math.max(
+      [0,1,2].includes(v.practice)?v.practice:Math.max(
         0,
         levels.findIndex((_, i) => !grades[l.id]?.includes(i)),
       ),
@@ -13477,6 +13940,7 @@ globalThis.MV20 = (() => {
   function paint() {
     Object.assign(A.state().v, cam);
     $("scene20").innerHTML = Scene20(current, values, cam, A.state().lite);
+    Experience23.refresh?.();
   }
   function measurements(l, params) {
     const m = l.run(...params);
@@ -13506,6 +13970,7 @@ globalThis.MV20 = (() => {
       .map(([label, q]) => "<div><small>" + label + "</small><strong>" + q + "</strong></div>")
       .join("");
     bench.update();
+    if(quiz&&!quiz.finished&&quiz.params.every((x,i)=>x===values[i]))quiz.help=true;
   }
   const table = (labels, rows) =>
     '<div class="table20"><table><thead><tr>' +
@@ -13527,11 +13992,11 @@ globalThis.MV20 = (() => {
     stop();
     if ($("paste21").getAttribute("aria-invalid")==="true" &&
         !confirm("The readings contain an error. Download the report without them?")) return;
-    const title = "MathVerse 22 · " + l.title;
+    const title = "MathVerse 23 · " + l.title;
     const html =
       '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
       title +
-      "</title><style>body{max-width:800px;margin:auto;padding:24px;font:15px/1.6 system-ui;color:#123}svg{width:100%;max-width:550px;display:block;margin:auto;--accent:#008578;--base:#fff;--mark21:#932278}svg:first-of-type{background:#102035}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:5px;border-bottom:1px solid #cad7df}.table20{overflow:auto}h1{letter-spacing:-1px}h2{color:#006963} @media print{button{display:none}*{print-color-adjust:exact}}</style><body><b>MATHVERSE 22 / " +
+      "</title><style>body{max-width:800px;margin:auto;padding:24px;font:15px/1.6 system-ui;color:#123}svg{width:100%;max-width:550px;display:block;margin:auto;--accent:#008578;--base:#fff;--mark21:#932278}svg:first-of-type{background:#102035}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:5px;border-bottom:1px solid #cad7df}.table20{overflow:auto}h1{letter-spacing:-1px}h2{color:#006963} @media print{button{display:none}*{print-color-adjust:exact}}</style><body><b>MATHVERSE 23 / " +
       dept[l.d][0].toUpperCase() +
       "</b><h1>" +
       l.title +
@@ -13553,18 +14018,19 @@ globalThis.MV20 = (() => {
   }
   function challenge(d) {
     const l = current;
-    let params = l.defaults.slice();
-    for (let i = 0; i <= d; i++) {
-      let [, , init, min, max, step] = l.inputs[i],
-        n = Math.round((max - min) / step);
-      params[i] = +(min + Math.floor(Math.random() * (n + 1)) * step).toFixed(8);
+    const last=quiz?.d===d?quiz.result[d]:l.run(...values)[d];
+    quiz=Learning23.variant(l,d,last);
+    const {params,idx}=quiz;
+    if(d===2){
+      const [name,unit,,min,max]=l.inputs[0];
+      const next=+(params[0]===max?min:max).toFixed(8);
+      const changed=l.run(next,...params.slice(1))[0],initial=quiz.result[0];
+      quiz.direction=Experiments.near(changed,initial)?0:Math.sign(changed-initial);
+      quiz.transfer="If only "+name+" changes to "+next+" "+unit+", what happens to "+l.outputs[0][0].toLowerCase()+"?";
     }
-    let idx = d === 0 ? 0 : d === 1 ? 1 : 2;
-    const result = l.run(...params);
-    quiz = { d, params, idx, result };
     const labels = l.outputs[idx];
     $("quiz20").innerHTML =
-      '<div class="over20">Practice / ' +
+      '<div class="over20">Independent / ' +
       level(l) +
       ' of 3 levels</div><h2>Check your understanding</h2><div class="tabs20">' +
       levels.map((t, i) => b("level/" + i, t, i === d ? "picked20" : "")).join("") +
@@ -13575,12 +14041,12 @@ globalThis.MV20 = (() => {
       " " +
       (labels[1] ? "(" + labels[1] + ")" : "") +
       '<input id="guess20" placeholder="Number in the requested unit" inputmode="decimal"></label>' +
-      (d === 2 ? '<label>Explain your approach<textarea rows="2" id="explain20"></textarea></label>' : "") +
+      (d === 2 ? '<label>'+esc(quiz.transfer)+'<select id="direction23"><option value="">Choose a prediction</option><option value="1">Increases</option><option value="0">Stays the same</option><option value="-1">Decreases</option></select></label><label>Explain your approach for review<textarea rows="2" maxlength="1200" id="explain20"></textarea></label><small>The number and prediction are graded. Your explanation is saved for reflection.</small>' : "") +
       '<div class="row20">' +
       b("check", "Check answer", "primary") +
       b("hint", "Hint") +
       b("fresh", "New question") +
-      '</div><div id="feedback20" role="status"></div>';
+      '</div><div id="feedback20" role="status"><small>First try without hints earns credit. Help starts a guided attempt.</small></div>';
     $("guess20").onkeydown = (e) => {
       if (e.key === "Enter") operate("check");
     };
@@ -13591,8 +14057,13 @@ globalThis.MV20 = (() => {
       expected = result[idx],
       input = $("guess20").value.trim().replace(",", "."),
       el = $("feedback20");
-    if (d === 2 && $("explain20").value.trim().length < 8) {
-      el.textContent = "Include a short explanation for your own review. Only the number is graded.";
+    if(quiz.finished)return;
+    if(d===2&&!$("direction23").value){
+      el.textContent="Choose how the output changes first.";
+      return;
+    }
+    if (d === 2 && !$("explain20").value.trim()) {
+      el.textContent = "Include a short explanation for your own review.";
       return;
     }
     const raw = input.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)\s*(.*)$/i);
@@ -13602,6 +14073,7 @@ globalThis.MV20 = (() => {
     }
     let n = +raw[1],
       u = l.outputs[idx][1];
+    if(!Number.isFinite(n)){el.textContent="Use a finite number.";return;}
     if (raw[2] && raw[2] !== u) {
       try {
         n = math.unit(n, Calc20.clean(raw[2])).toNumber(Calc20.clean(u));
@@ -13610,27 +14082,28 @@ globalThis.MV20 = (() => {
         return;
       }
     }
-    if (Engineering.correct(n, expected)) {
-      grades[l.id] = [...new Set([...(grades[l.id] || []), d])];
-      A.write("mastery20", grades);
-      $("quiz20").querySelector(".over20").textContent = "Practice / " + level(l) + " of 3 levels";
-      if (d === 2)
-        A.write("explanations20", {
-          ...A.read("explanations20", {}),
-          [l.id]: $("explain20").value.slice(0, 1200),
-        });
-      el.innerHTML =
-        "<p>Correct · " +
-        fmt(expected) +
-        " " +
-        u +
-        "</p>" +
-        b("level/" + ((d + 1) % 3), d === 2 ? "Practice again" : "Next level") +
-        link("roadmap", "View progress");
-    } else
-      el.innerHTML =
-        "<p>Check the units and rounding. Use at least three significant figures.</p>" +
-        b("load", "Load these values in the model");
+    const predictionOK=d!==2||+$("direction23").value===quiz.direction;
+    const key=l.id+"/"+d, history=A.read("reviews23",{}), ok=Engineering.correct(n,expected)&&predictionOK;
+    const mode=ok?(quiz.help?"guided":"independent"):"retry";
+    history[key]=Learning23.schedule(history[key],mode);
+    const stored=A.write("reviews23",history);
+    if(ok) {
+      quiz.finished=true;
+      if(!quiz.help){
+        grades[l.id]=[...new Set([...(grades[l.id]||[]),d])];
+        A.write("mastery23",grades);
+      }
+      $("quiz20").querySelector(".over20").textContent="Independent · "+level(l)+" of 3 levels";
+      if(d===2)A.write("explanations20",{...A.read("explanations20",{}),[l.id]:$("explain20").value.slice(0,1200)});
+      el.innerHTML="<p>Correct · "+fmt(expected)+" "+u+"</p>"+
+        (quiz.help?"<p>Guided practice. Try a different question without help to earn independent credit.</p>"+b("fresh","Try independently","primary"):
+        "<p>Independent check passed. "+(stored?"Review "+new Date(history[key].due).toLocaleDateString():"Storage unavailable. Retry saving your work")+".</p>"+b("level/"+((d+1)%3),d===2?"Practice again":"Next level","primary"))+
+        link("roadmap","View progress");
+    } else {
+      quiz.help=true;
+      el.innerHTML="<p>"+esc(!predictionOK?"Revisit the direction of change. Hold the other two inputs fixed.":Learning23.hint(l,quiz,n))+"</p><small>Guided retry · use a new question for independent credit.</small><br>"+
+        b("load","Load these values in the model")+b("fresh","New question");
+    }
   }
   function stop() {
     clearInterval(tick);
@@ -13718,7 +14191,8 @@ globalThis.MV20 = (() => {
         break;
       }
       case "tutor":
-        Campus20.tutor();
+        if(quiz&&!quiz.finished)quiz.help=true;
+      Campus20.tutor();
         break;
       case "report":
         report();
@@ -13736,7 +14210,7 @@ globalThis.MV20 = (() => {
         d[l.id] = name === "record" ? [...(d[l.id] || []), values.slice()].slice(-12) : [];
         if (A.write("records20", d)) {
           records();
-          A.toast(name === "record" ? "Trial recorded" : "Trials cleared");
+          A.toast(name === "record" ? "Model trial recorded" : "Trials cleared");
         }
         break;
       }
@@ -13763,9 +14237,14 @@ globalThis.MV20 = (() => {
         challenge(quiz.d);
         break;
       case "hint":
-        $("feedback20").textContent = l.formula + " · " + l.note;
+        if(quiz.finished)return;
+        quiz.help=true;
+        quiz.tries++;
+        $("feedback20").textContent="Guided practice · "+(quiz.tries===1?l.note:quiz.tries===2?l.formula:"Use the worked steps below the graph, then try a fresh question.");
+        if(quiz.tries>2)$("feedback20").insertAdjacentHTML("beforeend","<br>"+b("load","Load these values in the model"));
         break;
       case "load":
+        quiz.help=true;
         stop();
         values = quiz.params.slice();
         update();
@@ -13817,14 +14296,14 @@ if (typeof document.querySelector === "function")
       lim = (v, a, b) => max(a, min(b, v));
     const read = (key, fallback) => {
       try {
-        return JSON.parse(localStorage.getItem("mv14." + key)) ?? fallback;
+        return JSON.parse(StudyStore.getItem("mv14." + key)) ?? fallback;
       } catch {
         return fallback;
       }
     };
     const write = (key, x) => {
       try {
-        localStorage.setItem("mv14." + key, JSON.stringify(x));
+        StudyStore.setItem("mv14." + key, JSON.stringify(x));
         return true;
       } catch {
         document.getElementById?.("saveAlert")?.removeAttribute("hidden");
@@ -14839,10 +15318,11 @@ if (typeof document.querySelector === "function")
         let nums = listNum(inp("matrix", "Matrix • row order", "3, 2, 1, 4"), 4, 4),
           [a, b, c, d] = nums,
           h = a * d - b * c;
-        const scale = max(abs(a), abs(b), abs(c), abs(d));
-        const normalized = scale ? (a / scale) * (d / scale) - (b / scale) * (c / scale) : 0;
+        const row1=max(abs(a),abs(b)), row2=max(abs(c),abs(d));
+        const normalized = row1&&row2 ? (a/row1)*(d/row2)-(b/row1)*(c/row2) : 0;
         const reliable = abs(normalized) > 1e-12 && Number.isFinite(h) && h !== 0;
-        if (abs(normalized) <= Number.EPSILON * 4) h = 0;
+        if (globalThis.Calc20) h=Calc20.matrix([[a,b],[c,d]],"Determinant");
+        else if(abs(h)<=Number.EPSILON*(abs(a*d)+abs(b*c)))h=0;
         step("01　Arrange the rows", matrix14([nums.slice(0, 2), nums.slice(2)]));
         step("02　Compute ad − bc", a + " × " + d + " − (" + b + " × " + c + ") = " + fix(h));
         step(
@@ -17753,7 +18233,7 @@ if (typeof document.querySelector === "function")
       if (!studyDays.includes(today)) studyDays.push(today);
       write("days", studyDays);
       try {
-        localStorage.setItem(recordKey, JSON.stringify([...completed]));
+        StudyStore.setItem(recordKey, JSON.stringify([...completed]));
       } catch {}
       reportProgress();
     }

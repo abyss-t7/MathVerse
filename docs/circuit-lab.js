@@ -62,7 +62,7 @@ globalThis.CircuitLab = (() => {
       const ring=first===pin?"#ffdf7b":red===pin?"#ff8088":black===pin?"#a8bfff":marked.includes(pin)?"#8affde":null;
       labels+=`<g transform="translate(${x} ${y})" ${control('data-pin="'+pin+'"',"Pin "+pin+(volt!=null?" "+V(volt):""))}>
         <title>${pin}${volt==null?"":" · "+V(volt)}</title>
-        <circle r="23" fill="transparent"/><circle r="${ring?17:14}" fill="${taken?"#153446":"#0f2135"}" stroke-width="${ring?3:1.6}" stroke="${ring|| (taken?"#6ecfc3":"#39516d")}" class="dcSocket"/>
+        <circle r="33" fill="transparent"/><circle r="${ring?17:14}" fill="${taken?"#153446":"#0f2135"}" stroke-width="${ring?3:1.6}" stroke="${ring|| (taken?"#6ecfc3":"#39516d")}" class="dcSocket"/>
         <text text-anchor="middle" y="5" font-size="14" font-weight="700" fill="${ring||(taken?"#dcfff7":"#98aecb")}">${pin}</text>
         ${showV&&volt!=null?text(-32,-20,V(volt),"#b6d9ff",13):""}
       </g>`;
@@ -115,8 +115,8 @@ globalThis.CircuitLab = (() => {
   function report(d,table){
     const nodes=d.groups.filter(g=>g.terms.length);
     return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>MathVerse 22 · DC circuit report</title><style>body{max-width:850px;margin:auto;padding:24px;color:#152942;font:16px/1.5 system-ui}h2{color:#066760}svg{display:block;max-width:650px;margin:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid #ccd5de;font-size:13px}.dcEquation{color:#036760;font-weight:bold}section,tr{break-inside:avoid}.table20{overflow:auto}@media print{svg{width:75%}body{font-size:12px}}</style>
-      <body><h1>DC circuit report</h1><p>MathVerse 22 · Ideal steady-state model · ${new Date().toLocaleDateString()}</p>
+      <title>MathVerse 23 · DC circuit report</title><style>body{max-width:850px;margin:auto;padding:24px;color:#152942;font:16px/1.5 system-ui}h2{color:#066760}svg{display:block;max-width:650px;margin:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid #ccd5de;font-size:13px}.dcEquation{color:#036760;font-weight:bold}section,tr{break-inside:avoid}.table20{overflow:auto}@media print{svg{width:75%}body{font-size:12px}}</style>
+      <body><h1>DC circuit report</h1><p>MathVerse 23 · Ideal steady-state model · ${new Date().toLocaleDateString()}</p>
       ${board(d.edges,{mini:true})}
       <p>White arrows show conventional current. The table uses signed references. Positive power is absorbed. A dash indicates no common voltage reference.</p>
       ${table(headings,outputTable(d))}<h2>1. Kirchhoff’s current law</h2>
@@ -135,13 +135,13 @@ globalThis.CircuitLab = (() => {
     function draw(){
       const rows=examples[0].rows.map(r=>r[0]==="S"?[...r.slice(0,3),+closed]:r);
       const d=solve(rows);
-      container.innerHTML=`<div><div class="over20">Electrical engineering &nbsp; / &nbsp; New in 22</div>
-        <h2>Circuit laboratory</h2>
-        <p>What happens to the battery current when you disconnect the 600 Ω branch?</p>
+      container.innerHTML=`<div><div class="over20">Interactive experiment &nbsp; / &nbsp; 01</div>
+        <h2>Follow the current</h2>
+        <p>Predict the current through R1. Toggle the switch to test your prediction.</p>
         <div class="dcStats"><span>Battery current <strong>${I(-d.vars[0].current)}</strong></span><span>Switch S1 <strong>${closed?"Closed":"Open"}</strong></span></div>
         <div class="dcRow">${A.btn("go:circuit-lab?state="+encodeURIComponent(JSON.stringify({circuit:JSON.stringify(rows)})),"Open circuit lab","","primary")}
         <button class="mvb" type="button" id="toggleHero22">${closed?"Open":"Close"} switch</button></div></div>
-        <div class="dcPreview">${board(d.edges,{mini:true})}</div>`;
+        <div class="dcPreview"><div class="scope23"><b>DC</b> &nbsp; Mixed network &nbsp; / &nbsp; 12 V</div>${board(d.edges,{mini:true})}</div>`;
       $("toggleHero22").onclick=()=>{closed=!closed;draw();$("toggleHero22").focus({preventScroll:true});};
     }
     draw();
@@ -178,6 +178,7 @@ globalThis.CircuitLab = (() => {
         <section class="dcCard dcMain">
           <div class="dcTools" role="group" aria-label="Circuit tools">${Object.entries(tools).map(([k,t])=>`<button type="button" data-tool22="${k}">${glyph(k)}${t}</button>`).join("")}</div>
           <div id="help22" role="status"></div>
+          <details id="pinPad23"><summary>Large pin controls · A–T</summary><p>Choose a tool above, then pick the same pins here as on the diagram.</p><div class="pins23">${pins.map(pin=>`<button class="mvb" data-socket="${pin}" aria-label="Pin ${pin}">${pin}</button>`).join("")}</div></details>
           <div id="window22"><div id="board22"></div></div>
           <div class="dcFoot"><div class="dcRow">${btn("undo22","Undo")}${btn("redo22","Redo")}${btn("zoom22","Enlarge")}</div>
           <div class="dcRow"><label><input type="checkbox" id="flow22" checked> Flow arrows</label><label><input type="checkbox" id="volts22"> Pin volts</label></div></div>
@@ -440,6 +441,7 @@ globalThis.CircuitLab = (() => {
         $("board22").querySelector(q)?.focus({preventScroll:true});
       }
     }
+    $("pinPad23").onclick=e=>{const pin=e.target.closest("[data-socket]")?.dataset.socket;if(pin)hit(pin);};
     $("board22").onclick=activate;
     $("board22").onkeydown=e=>{
       if(e.key==="Enter"||e.key===" "){e.preventDefault();activate(e);}

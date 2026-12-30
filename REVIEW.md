@@ -1,39 +1,25 @@
-# MathVerse 22 release review
+# MathVerse 23 release review
 
-Version 22 builds on the MathVerse 21 source ZIP. The new circuit laboratory uses its own route so old links to the DC circuits lesson keep working. [Circuit experiments](CIRCUITS.md) covers component limits, examples and meter conventions. [Verification](TESTING.md) describes the release checks.
+This project is based on the supplied V22 application. All original routes are retained. The internal file name platform22.js stays in place for continuity. The two new routes are #missions and #portfolio.
 
-The solver groups ideal connections, writes independent junction equations, builds a cycle basis for loop equations and solves for the battery and resistor currents with scaled pivoting. It reconstructs pin voltages and currents in ideal links, checks residuals and records row operations for teaching. Separate floating networks have separate voltage references. Ideal source conflicts and undetermined link currents give diagnostic messages.
+| Finding from V22 | Change in V23 | How to check |
+| --- | --- | --- |
+| Oscillatory integrals could alias on two regular grids | Composite Gauss–Legendre quadrature with independent panel counts, bounded refinement, domain sampling and explicit uncertainty | Integrate cos(3200*pi*x) and sin(1600*pi*x)^2 from 0 to 1. Expect approximately 0 and 0.5 |
+| A scaled determinant could silently become zero | Calculate determinants with decimal guard digits and separate the inverse conditioning check | Use diag(100000000,1,1). Expect 100000000 |
+| Reading a model result earned independent credit | Store guided work separately and offer a fresh question. Advanced practice requires a second, directional prediction | Try an incorrect answer in Beam bending, then copy the revealed reading |
+| Oscilloscope RMS never varied | Intermediate tasks now vary peak voltage | Try New question twice |
+| Pasted readings and comparisons vanished | Save pins by model and drafts by input and output pair. Include them in backups | Leave a lab, return and select Measurements |
+| Shared computers retained the previous learner’s workspace | Separate guest and signed-in profiles, add disposable sessions, include an upload preview and notify other signed-in tabs of logout | Register two accounts and compare their notes |
+| Teacher selector omitted two new tools | Add graded DC and IPv4 tasks with a model link, worksheet and resumable answer | Publish a mixed circuit and a subnet problem |
+| Mobile pins were small | Enlarge the pin hit regions and provide a separate 20-button pin pad | Select Probe, then choose H and M with the large controls |
+| Translation gaps | Add a complete four-language circuit activity including feedback and exported results, expand navigation labels | Switch language under Account and repeat the guided lesson |
 
-## Archive of the version 21 review
+## First pilot
 
-The starting point was the supplied MathVerse v20 archive. All 59 project files outside Git metadata were inventoried. The original standalone build reproduced byte for byte from its source before changes. Review focused on application code, calculations, navigation, packaging, study records and tests. The bundled library, fonts, icons and notices were checked as assets. This was not a line-by-line audit of third-party code or a penetration test.
+Invite two teachers and 20–30 volunteers. Use the mixed network with S1 closed and open. At 12 V, the current changes from 40 to 30 mA. At 9 V, ask for a prediction before showing the model. A week later use 6 V and ask students to explain the remaining path. The 9 V answers are 30 and 22.5 mA. The 6 V answers are 20 and 15 mA.
 
-## What changed for students
+Record aggregate counts and attendance with consent. Score one point for each current with units and one for explaining the rise in resistance. Suggested pilot targets are 80% finishing in five minutes and 70% of starters scoring three points unaided at follow-up. Check for lost work, accessibility barriers and teacher setup time before expanding. These targets have not been measured.
 
-| Earlier behavior | Change in this edition |
-| --- | --- |
-| Every lab showed only the first input against the first output. | Choose from nine combinations per lab. Playback, chart cursor, table, graph-to-calculator action and report follow the chosen axes. Shared lab links retain the pair. |
-| Sweeps could sample off the slider grid. | Each allowed slider position is evaluated. Digital and count data are shown as points. Use the exported CSV for all rows. |
-| A fixed formula left much of the numerical work to the student. | Three worked substitutions, live predictions and a conceptual question accompany each of 32 models. |
-| Students could adjust values by trial and error. | A target search finds the nearest allowed setting with the other two inputs fixed. It explains constant results, ties and impossible targets. |
-| Recorded trials required manual subtraction. | Pin a trial and compare changes in all six quantities. Zero baselines show no percentage. |
-| There was no direct way to test a lab against measurements. | Paste pairs, compare crosses with the model, and export signed errors. Reports identify generated sample data. |
-| Small but nonzero expected values could be graded as zero. | Practice and the optional classroom server now share a relative tolerance for nonzero results. Model calculations handle numerical noise at trigonometric zeros and tiny training residuals. |
-| Saved trial rows accepted any finite numbers on import. | Restored input ranges, increments and lab notes are checked before replacing local study records. |
-| Subnet boundaries were difficult to explore in the engineering catalog. | The new IPv4 lab shows the mask, octet operations, range, comparison, group allocations and randomized practice. |
+## Scope
 
-## Model limits
-
-A sweep samples the slider grid. A line between samples is visual interpolation. For a given target this tool varies one input at a time, and a narrow feature may lie between settings. Pasted continuous measurements may fall between slider stops within the model range. Integer counts, bits and discrete time steps must use legal settings. The sample generator adds illustrative variation and does not describe sensor uncertainty.
-
-The measurement comparison treats the two fixed parameters as shared across the whole dataset. If those parameters change, the predictions and errors update. RMSE is the square root of the average squared residual. MAE is the average absolute residual. Bias is the average signed residual. Each has the output unit. These comparisons are descriptive and do not establish causality.
-
-The subnet planner uses ordinary LANs with at least four addresses per allocation. It packs from the start of a free parent block and does not account for pre-existing reservations. Only the individual subnet calculator treats /31 as point-to-point and /32 as a single host route. No traffic is sent to the entered addresses. See [RFC 4632](https://www.rfc-editor.org/rfc/rfc4632) and [RFC 3021](https://www.rfc-editor.org/rfc/rfc3021).
-
-## Reach and privacy
-
-The guest version runs as a static site and as a standalone file. Existing browser storage keys, bookmarks and the v20 backup envelope remain compatible. Raw measurements and pinned settings are transient. Exported reports may contain student-written observations and pasted readings. Use anonymized measurements when sharing.
-
-English, Urdu, Spanish and Arabic navigation remain available. Additional experiment controls are localized. The new worked explanations and much of the detailed text remain in English. A good next step is an instructor-reviewed translation of the eight model collections.
-
-The optional single-process Node server has no production database bundled. Live class accounts, sync and the networked tutor need separate setup. Review institutional privacy, enrollment, backups, access control and capacity requirements before using the server with real student records. See [PUBLISH.md](PUBLISH.md) and [TESTING.md](TESTING.md).
+Coursework models simplify physics and use finite precision. Numerical estimates can miss isolated spikes, discontinuities and other difficult functions. The optional server is for a small teaching pilot. A production university deployment still needs institutional access controls, operational monitoring, recovery and privacy review. There is no identity verification or exam proctoring. No live site or API credentials are included.

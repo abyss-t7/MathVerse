@@ -20,7 +20,7 @@ Keep each numerical model independent of the DOM. For a new lesson, add a unique
 
 For the v14 tools, register each route in docs/studio.js and supply an English and Urdu learning cue. Keep user data out of HTML unless escaped. Test the controls and the model at the initial and final steps. Keep identifiers stable for saved experiments. Update tests/studio.test.cjs and check the standalone file with the browser offline. For changes to the cached files, check docs/sw.js and the versioned cache name.
 
-## MathVerse 22
+## MathVerse 23
 
 Define a new numerical model in docs/engineering.js. Give it a unique route, three parameter ranges, units, a formula, assumptions, three outputs and a prerequisite. Add its illustration in docs/models20.js. Every input drives a sweep. Keep the slider count practical because the solver checks every stop. In docs/experiments.js add the lab’s equations, question and explanation. In the templates @0 through @2 mean inputs and #0 through #2 mean calculated results. Keep the allowed range meaningful at all endpoints. Reuse existing controls and report generation in docs/platform22.js. Never change an older route to give a new lab the same name.
 

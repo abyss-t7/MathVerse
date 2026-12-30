@@ -170,6 +170,10 @@ globalThis.Subnets = (() => {
           (n===challenge.capacity?"Correct host count.":"Check the number of host bits and reserve two addresses.");
       }catch(e){$("checkMsg21").textContent=e.message;}
     };
+    const prefix=A.state().v.prefix;
+    if(Number.isInteger(prefix)&&prefix>=24&&prefix<=30){
+      $("ipAddress21").value="192.0.2.0";$("prefix21").value=prefix;
+    }
     update();question();
   }
   return {ip,dotted,block,plan,open};

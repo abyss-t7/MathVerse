@@ -1,8 +1,8 @@
-# Running and publishing MathVerse 22
+# Running and publishing MathVerse 23
 
 ## Option 1 · Personal or offline use
 
-Extract the entire ZIP. Open MathVerse-v22-Offline.html in a modern browser. You can copy that one file to a USB drive. Some school browsers disable local HTML or browser storage. In that case use the local server below. You can also open docs/index.html with the docs folder intact.
+Extract the entire ZIP. Open MathVerse-v23-Offline.html in a modern browser. You can copy that one file to a USB drive. Some school browsers disable local HTML or browser storage. In that case use the local server below. You can also open docs/index.html with the docs folder intact.
 
 ## Option 2 · Local accounts, classes and sync
 
@@ -11,7 +11,7 @@ Extract the entire ZIP. Open MathVerse-v22-Offline.html in a modern browser. You
 3. Visit [http://127.0.0.1:4173/](http://127.0.0.1:4173/). Leave the terminal open. The first run creates study.sqlite beside server.cjs. Keep this file private.
 4. Open **Account & backups**, choose a unique username of 3–30 letters, numbers, hyphens or underscores, and a password of at least 10 characters. Choose **Register**. Later use **Sign in**. This teaching server has no email recovery.
 5. **Upload study data** writes the local profile to your signed-in account after confirmation. On a second device connected to the same hosted server, sign in and choose **Restore from server**. Save a local JSON backup first. Sync is manual and replaces a whole copy. A version mismatch blocks a stale upload.
-6. **Sign out** ends the server session. Local notes, answers and history stay in the current browser. Use separate browser profiles on shared computers.
+6. **Sign out** ends the server session. Personal study data stays in a separate profile for that account. On a shared computer, use a private browser window, start a disposable session before studying, export first and sign out. Close every private window afterwards.
 7. Stop the server with Ctrl+C. Back up the SQLite file with the server stopped, including any journal files.
 
 Localhost refers to the computer opening the link. Sharing a localhost URL will not give other people access to your laptop. Use a deployed server for multiple computers.
@@ -39,7 +39,7 @@ Use a GitHub repository and publish the contents of docs/ through GitHub Pages. 
 
 ### Updating an existing Vercel project
 
-1. Keep a copy of your existing source. Check for changes made since the uploaded v20 archive.
+1. Keep a copy of your existing source. Check for changes made since the uploaded V22 archive.
 2. Place the contents of the extracted MathVerse folder at the project root. Keep your own Git history and local secrets. The root should contain vercel.json and docs/index.html.
 3. Use docs as the static output directory. The JavaScript and styles are already built. Check a preview first. Open the beam example, verify the 22.5 mm target, then open the IPv4 lab and export a plan.
 4. Promote the tested preview through your existing Vercel project when you are ready to update the public site. Keep the previous deployment available for rollback.

@@ -1,15 +1,28 @@
 // Lab workspace. Only model inputs and selected axes go in the shared URL.
-// Raw readings and pinned trials stay in this view until the student leaves it.
+// Persist graph-specific readings separately from model trials.
 globalThis.Workbench = (() => {
   "use strict";
   const {label,fmt,explain,series,solve,measure,parseNumber,near} = Experiments;
   const $ = id => document.getElementById(id);
+  // Keep unsaved drafts across in-app navigation when storage is full.
+  const temporary = new Map();
   function mount({lab,A,get,set,stop,table}) {
     const {inputs,outputs} = lab, state = A.state().v, esc=A.esc;
     const validAxis = v => [0,1,2].includes(v) ? v : 0;
     let i = validAxis(state.axisX), j = validAxis(state.axisY);
     let pin = null, data = null, cacheKey = "", sweep, candidate, sourceTag = "";
-    const drafts = new Map();
+    const saved=temporary.get(lab.id)||A.read("drafts23",{})[lab.id];
+    const drafts=new Map(Object.entries(saved?.items||{}));
+    if(saved){
+      pin=saved.pin;
+      if(state.axisX==null && state.axisY==null){i=saved.x;j=saved.y;}
+    }
+    function save(){
+      const current={items:Object.fromEntries(drafts),pin,x:i,y:j};
+      const ok=A.write("drafts23",{...A.read("drafts23",{}),[lab.id]:current});
+      if(ok)temporary.delete(lab.id);else temporary.set(lab.id,current);
+      $("draftStatus23").textContent=ok?(StudyStore.shared()?"Saved in this disposable session":"Draft saved on this device"):"Storage unavailable. Export your readings before leaving.";
+    }
     const unit = () => outputs[j][1].trim();
     const reading = n => fmt(n)+" "+unit();
     const options = items => items.map((item,n)=>`<option value="${n}">${esc(label(item))}</option>`).join("");
@@ -29,7 +42,7 @@ globalThis.Workbench = (() => {
         <div class="reading21" id="reading21"></div>
         <p id="trend21"></p>
         <div class="row20">${action("pin21","Pin current trial")}${action("csv21","Export sweep CSV")}</div>
-        <details><summary>View sample table</summary><div id="data20"></div></details>
+        <small id="draftStatus23" role="status">${temporary.has(lab.id)?"Temporary draft only. Export before reloading.":saved?"Saved work restored":"Pin a trial or enter readings to save a draft."}</small><details><summary>View sample table</summary><div id="data20"></div></details>
       </section>
       <section class="panel20 analysis21">
         <div class="tools21" role="group" aria-label="Experiment tools">${views.map(([id,name])=>`<button type="button" data-view="${id}" aria-controls="${id}21">${name}</button>`).join("")}</div>
@@ -70,7 +83,7 @@ globalThis.Workbench = (() => {
           <div id="fit21" role="status"></div>
           ${action("results21","Export residuals CSV")}
           <p>Residual = reading − model. RMSE gives more weight to larger misses. MAE is the mean absolute error. Bias is the mean signed error.</p>
-          <small>Readings for this graph appear in your lab report. Export before leaving the lab. They stay out of links and backups.</small>
+          <small>Readings are saved by graph and included in study backups, never in share links. Export the active graph with your report.</small>
         </section>
       </section>`;
     function select(view) {
@@ -102,7 +115,7 @@ globalThis.Workbench = (() => {
       $("cursor21").setAttribute("aria-label","Graph control for "+label(inputs[i]));
       update();
     }
-    $("input21").onchange=$("output21").onchange=()=>{stop();axes();};
+    $("input21").onchange=$("output21").onchange=()=>{stop();axes();save();};
     function change(x) {
       const values = [...get()];
       values[i]=x;
@@ -143,7 +156,7 @@ globalThis.Workbench = (() => {
       };
     }
     $("try21").onclick=()=>{
-      if(!pin)pin=[...get()];
+      if(!pin){pin=[...get()];save();}
       change(prediction.next);
       $("cursor21").focus({preventScroll:true});
       $("reading21").scrollIntoView({block:"nearest"});
@@ -158,9 +171,9 @@ globalThis.Workbench = (() => {
         return [label(item),fmt(a[k]),fmt(b[k]),fmt(delta),a[k]===0?"—":fmt(100*delta/Math.abs(a[k]))+"%"];
       }))+"<p>Percent change uses the magnitude of the pinned value. A dash means the baseline was zero.</p>";
     }
-    $("pin21").onclick=()=>{stop();pin=[...get()];select("compare");compare();};
+    $("pin21").onclick=()=>{stop();pin=[...get()];select("compare");compare();save();};
     $("restore21").onclick=()=>{if(pin)set([...pin]);};
-    $("remove21").onclick=()=>{pin=null;compare();};
+    $("remove21").onclick=()=>{pin=null;compare();save();};
     function target() {
       const field=$("wanted21"), goal=parseNumber(field.value);
       const [name,u]=inputs[i];
@@ -224,7 +237,7 @@ globalThis.Workbench = (() => {
     function edit(tag="") {
       sourceTag=tag;
       drafts.set(i+"-"+j,{text:$("paste21").value,tag});
-      fit();graph();
+      save();fit();graph();
     }
     $("paste21").oninput=()=>edit(sourceTag && $("paste21").value.trim() ? "Edited sample · " : "");
     $("erase21").onclick=()=>{$("paste21").value="";edit();};
@@ -291,7 +304,10 @@ globalThis.Workbench = (() => {
     }
     select("steps");
     axes();
-    return {update,report,x:()=>i,y:()=>j};
+    return {update,report,x:()=>i,y:()=>j,pinned:()=>pin};
   }
+  globalThis.addEventListener?.("beforeunload",e=>{
+    if(temporary.size){e.preventDefault();e.returnValue=true;}
+  });
   return {mount};
 })();

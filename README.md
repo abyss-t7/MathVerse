@@ -1,8 +1,17 @@
-# MathVerse 22
+# MathVerse 23
 
 Explore math and engineering by changing a model, predicting what happens and checking the numbers. The project includes the original math, physics, algorithms, statistics and machine learning collection, plus 32 engineering experiments across eight departments, an IPv4 networking lab and a hands-on DC circuit laboratory.
 
-**Start here.** Extract the ZIP and open [MathVerse-v22-Offline.html](MathVerse-v22-Offline.html) in a modern browser. Guest study needs no account, installer or network. The optional account and classroom server is described in [PUBLISH.md](PUBLISH.md).
+**Start here.** Extract the ZIP and open [MathVerse-v23-Offline.html](MathVerse-v23-Offline.html) in a modern browser. Guest study needs no account, installer or network. The optional account and classroom server is described in [PUBLISH.md](PUBLISH.md).
+
+## A first session in V23
+
+- **Try a five-minute circuit lesson.** Open Circuit laboratory and expand the exercise above the board. Predict the two currents, explain what changes, and export the answer sheet. The lesson, hints, results and report are available in English, Urdu, Spanish and Arabic.
+- **Solve a field challenge.** Each department has one design brief. Change the controls and check the design against its constraints. Open **3D comparison** to rotate the current and pinned models together and read numerical differences.
+- **Build a portfolio.** Under Observations, write a reflection and select **Save to portfolio**. Reopen the exact parameters or export your collection as printable HTML. The journal supports 80 snapshots. The portfolio shows the inputs, model outputs and your reflection. Use a lab report to include experimental readings.
+- **Return for review.** Learning path schedules independent answers for revision after 1, 3, 7, 14 and 30 days. Guided and missed attempts return immediately. The list updates inside the app. There are no push notifications.
+- **Use the tutor.** Request a relationship hint or a worked example with the current parameters. The offline coach uses authored explanations and calculations. The optional live tutor requires an account and a server-side OpenAI API key.
+- **Share an exercise.** Teachers can prepare worksheets offline and publish assignments with the optional server. There are 32 standard labs plus a mixed DC circuit with S1 open and an IPv4 subnet planning task. A student can load a task online, work offline and resume the most recent draft from Classroom on the same profile. Submit explicitly when reconnected.
 
 ## Try the circuit laboratory
 
@@ -12,7 +21,7 @@ Follow the [worked experiments](CIRCUITS.md) to connect a battery, change resist
 
 ## Try a civil engineering design problem
 
-Can a beam bend by 22.5 mm under the default load? Open **Calculate beam deflection** on the home page.
+Can a beam bend by 22.5 mm under the default load? Open **Civil engineering → Beam bending**. Reset the parameters and choose **Deflection** as the observed measurement.
 
 1. Check the chart. **Change** should be Span and **Observe** should be Deflection. The default load is 1,000 N and the rigidity is 200 kN·m².
 2. Check **Worked steps**. The 4 m span bends about 6.67 mm. Use **Pin current trial**.
@@ -32,7 +41,7 @@ Can a beam bend by 22.5 mm under the default load? Open **Calculate beam deflect
 | Measurements | Paste up to 200 pairs without headings. Separate columns with tabs or commas, or use semicolons for decimal commas. The first column uses the selected input unit and the second uses the selected output unit. |
 | IPv4 subnetting | Enter an address and prefix. Work through the binary mask, check a second address, allocate LANs by group size, export a plan or practise a random problem. |
 
-**Save readings before leaving a lab.** Pins and measurements last for the current visit. Each axis pair keeps its own readings during that visit. A lab report includes the current pair's valid readings and any active comparison. Export the full sweep or the residuals for a spreadsheet. Use the sample button only for demonstration. Saved lab links contain parameters and selected axes. The measurements and pin are omitted from those links and backups.
+**Draft recovery.** Pinned trials and pasted readings are saved per lab when browser storage works. Each input and output pair keeps its own readings. On storage failure keep the page open and export first. A lab report includes the current pair's valid readings and any active comparison. Export the full sweep or the residuals for a spreadsheet. Use the sample button only for demonstration. Saved lab links contain parameters and selected axes. Measurements and pins stay out of share links. Personal backups and optional manual sync include them.
 
 These simplified models support coursework. Use validated tools and appropriate professional review for construction, equipment or safety decisions.
 
@@ -51,7 +60,7 @@ These simplified models support coursework. Use validated tools and appropriate 
 
 Drag or use arrow keys with the 3D view focused. Zoom with a pinch, the mouse wheel or the plus and minus buttons. The viewing angle does not change the physics. **Play** sweeps the selected input. The chart initially uses the first input and reading unless a shortcut or saved link selects another pair. The table provides a text alternative. The model illustrations are schematic and some represent a device whose geometry stays fixed while its operating values change.
 
-**Learning path** remembers the selected department and the levels completed in this browser. Each lab has three parameterized levels, for 96 level checks in total. The advanced prompt asks for reasoning. The app checks only the numerical answer, within 0.5% for nonzero answers and within 1e−10 for a zero answer. The latest advanced reflection goes into the report. Use the separate **Practice & exams** area for the 40 foundation questions, timed attempts and revision. Use **Formula sheets** to browse, download or print equations and assumptions by department.
+**Learning path** remembers the selected department and the levels completed in this browser. Each lab has three parameterized levels, for 96 level checks in total. The advanced prompt checks both a number and a prediction about a second setting. A written explanation is saved for human review. Nonzero answers allow a 0.5% tolerance and a zero answer allows 1e−10. A first correct attempt without help earns independent practice credit. Using a hint, opening the tutor, matching the question in the model or retrying a wrong answer makes the attempt guided. A fresh question can earn credit. Older completion records are kept separate. Practice is self-directed and unsupervised. The latest advanced reflection goes into the report. Use the separate **Practice & exams** area for the 40 foundation questions, timed attempts and revision. Use **Formula sheets** to browse, download or print equations and assumptions by department.
 
 ## Calculator and mathematical keyboard
 
@@ -81,9 +90,11 @@ Find a topic with Ctrl+K or Command+K. Visit [the classroom worksheet](WORKSHEET
 
 ## Data and languages
 
+**Account separation.** Guest work and signed-in work use distinct storage areas. When registering, you can explicitly copy personal guest work. Personal work stays on that device after sign-out, hidden from other accounts in the UI. This is local storage, without encryption. On a school computer, open a private window and choose **Account & backups → Start disposable session** before working. Export work before signing in, signing out or clearing a disposable session. Close all private windows when done.
+
 Local storage is scoped to a browser profile and origin. Work in a file, on localhost and on a hosted site can be separate. In **Account & backups**, download JSON before moving to another device or changing the URL. Restore only your own backup. Restoring replaces the local study data. Saved experiments may include datasets. Protect exported files. Shared CSV lab links use sample data unless you choose to include the dataset. A link to a local file is not portable across devices.
 
-English, Urdu, Spanish and Arabic are available for core navigation. Urdu and Arabic support right-to-left navigation. The original 40 lessons have English and Urdu explanations. The new detailed lab instructions, many control labels and feedback messages are in English.
+English, Urdu, Spanish and Arabic are available for core navigation. Urdu and Arabic support right-to-left navigation. The original 40 lessons have English and Urdu explanations. The entire guided DC exercise supports all four languages. Many detailed technical explanations, challenge briefs and controls are still in English.
 
 ## Code and verification
 
